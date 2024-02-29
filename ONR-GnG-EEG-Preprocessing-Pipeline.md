@@ -5,7 +5,7 @@ Last updated on February 28th, 2024.
 The following scripts do the following to the GnG EEG data:
 1) does some standard general cleaning
 2) runs ICA and uses MARA to reject artifact components 
-3) renaming marker names
+3) renames marker names
 
 # Directories
 
@@ -604,6 +604,5 @@ end
 ```
 
 # Next Step: Creating ERPs
-
 
 
