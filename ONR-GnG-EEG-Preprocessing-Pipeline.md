@@ -1,5 +1,12 @@
 Last updated on February 28th, 2024.
 
+# Overview
+
+The following scripts do the following to the GnG EEG data:
+1) does some standard general cleaning
+2) runs ICA and uses MARA to reject artifact components 
+3) renaming marker names
+
 # Directories
 
 In order to efficiently automated several lines of code to multiple EEG data files (as in one by one), it is best to first set the directory where data will be pulled from and the directory where the transformed EEG file will be saved. Below I have the directories mentioned. Additionally, I also included some objects that can quickly change the parameters of the cleaning code as seen fit. 
@@ -596,10 +603,7 @@ end
 
 ```
 
+# Next Step: Creating ERPs
 
 
-
-
-
-  
 
