@@ -108,4 +108,6 @@ Below are the ERPs for 001 Day1. This looks promising?
 ![001 Day1 GnG ERPs](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/77f687a8-df7f-4c13-be72-84b30d64fd04)
 
 
+# Automating the previous steps
+
 
