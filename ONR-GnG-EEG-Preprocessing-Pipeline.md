@@ -298,10 +298,18 @@ Thus, some scripts were written to change the names of these markers to somethin
 
 The code below is very complex. It is first extracting all of the different marker names in an EEG file. Then it is isolating a subset of these markers that correspond to stimuli presentation (as opposed to including response markers). Then it creates a cell to differentiate between a stimulus marker and a block condition, since the names of these components in the marker overlap- thus we don't want to accidentally include a response marker because it contains 'G1' since this both represents a stimulus marker (Go trial) and a blockname condition (Colors and Shape condition; Don't ask me, I didn't decide on these marker names...). 
 
-It then takes the following markers that contain the following numbers (1, 5, 8, 12) and converts them into Go trials and the other numbers (2, 3, 4, 6, 7, 9, 10, 11) and converts them into NoGo trials. For more information on this, please visit the following link: [GnG marker codes](https://docs.google.com/spreadsheets/d/1v-XG8xvurUkYhsN1RZrDCtAJMTxHtzhMHxlToXUOems/edit)
+Part 1: It then takes the following markers that contain the following numbers (1, 5, 8, 12) and converts them into Go trials and the other numbers (2, 3, 4, 6, 7, 9, 10, 11) and converts them into NoGo trials. For more information on this, please visit the following link: [GnG marker codes](https://docs.google.com/spreadsheets/d/1v-XG8xvurUkYhsN1RZrDCtAJMTxHtzhMHxlToXUOems/edit)
 
-     goTrials = [1, 5, 8, 12];
-    noGoTrials = [2, 3, 4, 6, 7, 9, 10, 11];
+Part 2: It uses the information from the blockname portion of the stimuli marker to identifies the block conditions that we are interested in, which are five (does not including their practice version). The 'Unknown' category was added for quality control. 
+
+1) Colors and Shapes 
+2) Colors and Shapes fixed ISI
+3) Colors Shape Arrow
+4) Colors Shape Reverse Arrow
+5) Saber Color Matching
+6) Unknown 
+
+Part 3: Using a section of the response marker name to identify if the trial was done correctly or not. 
 
 ```
 for ii = 1:length(eegFiles)
@@ -585,7 +593,6 @@ for ii = 1:length(eegFiles)
     EEG = pop_saveset(EEG, 'filename',Save_FileName,'filepath',save_pathway);
     
 end
-
 
 ```
 
