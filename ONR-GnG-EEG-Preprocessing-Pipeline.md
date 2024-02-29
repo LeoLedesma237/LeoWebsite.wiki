@@ -605,4 +605,4 @@ end
 
 # Next Step: Creating ERPs
 
-
+[Creating GnG ERPs script](https://github.com/LeoLedesma237/LeoWebsite/wiki/ONR-GnG-EEG-ERP-Creation)
