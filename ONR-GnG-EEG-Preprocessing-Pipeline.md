@@ -3,7 +3,7 @@ Last updated on February 28th, 2024.
 # Overview
 
 The following scripts do the following to the GnG EEG data:
-1) does some standard general cleaning
+1) does some standard general cleaning (not include segmentation rejection)
 2) runs ICA and uses MARA to reject artifact components 
 3) renames marker names
 
