@@ -105,12 +105,7 @@ The next step is done by hand. We have to ERPLAB > Computer averaged ERPs. Then 
 
 Below are the ERPs for 001 Day1. This looks promising?
 
-```
-![001 Day1 GnG ERPs](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/a5bc65d0-111e-4b41-84ba-73e94738952b)
-
-
-```
-
+![001 Day1 GnG ERPs](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/77f687a8-df7f-4c13-be72-84b30d64fd04)
 
 
 
