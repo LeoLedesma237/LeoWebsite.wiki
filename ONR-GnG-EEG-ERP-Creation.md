@@ -110,4 +110,18 @@ Below are the ERPs for 001 Day1. This looks promising?
 
 # Automating the previous steps
 
+We will first start by creating a for loop that will take each EEG files with the correct marker names and do the following.
+
+1) Create an event list
+
+2) Create bins (two of them)
+
+3) Segment the data by the event markers of interest
+
+4) Identify segments to be removed for having artifacts
+
+5) Averaging all the segments to make ERPs (and save them)
+
+6) Extract the N2 values for each channel for the average of both Go and NoGo trials
+
 
