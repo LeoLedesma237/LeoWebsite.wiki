@@ -66,7 +66,7 @@ Color and Shape Go trial followed by correct response
 
 bin 2
 Color and Shape NoGo followed by correct response
-.{1}{21}
+.{2}{21}
 
 ```
 
@@ -74,7 +74,7 @@ And then the actual code to use this text document above to create the two bins
 
 ```
 EEG  = pop_binlister( EEG , 'BDF', 'M:\EEG_XDFs_Copy_2\binlister_demo_1.txt', ...
-    'IndexEL',  1, 'SendEL2', 'EEG', 'Voutput', 'EEG' ); % GUI: 29-Feb-2024 00:37:00
+    'IndexEL',  1, 'SendEL2', 'EEG', 'Voutput', 'EEG' ); % GUI: 29-Feb-2024 00:48:35
 
 ```
 
@@ -96,5 +96,21 @@ EEG  = pop_artmwppth( EEG , 'Channel',  1:16, 'Flag', [ 1 2], ...
     'LowPass',  -1, 'Threshold',  100, 'Twindow', [ -200 798], ...
     'Windowsize',  200, 'Windowstep',  100 );
 ```
+
+# Compute averaged ERPs
+
+The next step is done by hand. We have to ERPLAB > Computer averaged ERPs. Then we want to 'Exclude epochs marked during artifact detection (highly recommended)' and then save the dataset. 
+
+# View the ERPs
+
+Below are the ERPs for 001 Day1. This looks promising?
+
+```
+![001 Day1 GnG ERPs](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/a5bc65d0-111e-4b41-84ba-73e94738952b)
+
+
+```
+
+
 
 
