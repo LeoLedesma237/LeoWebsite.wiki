@@ -1,7 +1,7 @@
 # Overview
 As of right now, there is no way for me to automate the next steps. Thus they will be shown by hand.
 
-# Create an Event List
+# Creating an Event List
 
 We need to extract the information from our current markers and label each one with a numeric value. This has to happen for the following functions in ERPLAB to work. First, we will use the `pop_squeezevents(EEG)` function to know what the current marker names of our EEG data are and how many there are in the data. This should be the same for all subjects and the markers should add up to 1050 (including stimuli and response markers separately) since no segments have been rejected. 
 
@@ -32,4 +32,49 @@ The marker names will be associated with the following numbers (Go trials are od
 21 = Correct trial
 
 22 = Incorrect trial
+
+```
+% Create an event list - and modify marker string names to numeric
+EEG  = pop_creabasiceventlist( EEG , 'AlphanumericCleaning', 'on', ...
+    'BoundaryNumeric', { -99   1   2 3 4 5 6 7 8 9 10 21 22}, ...
+    'BoundaryString', { 'boundary  ' ...
+    'Colors_and_Shape_Go_trial  ' ...
+    'Colors_and_Shape_No_Go_trial' ...
+    'Colors_and_Shape_fixed_ISI_Go_trial' ...
+    'Colors_and_Shape_fixed_ISI_No_Go_trial' ...
+    'Colors_Shape_Arrow_Go_trial' ...
+    'Colors_Shape_Arrow_No_Go_trial' ...
+    'Colors_Shape_Reverse_Arrow_Go_trial' ...
+    'Colors_Shape_Reverse_Arrow_No_Go_trial' ...
+    'Saber_Color_Matching_Go_trial' ...
+    'Saber_Color_Matching_No_Go_trial' ...
+    'Correct_Response' ...
+    'Incorrect_Response'}, 'Eventlist', ...
+    'M:\EEG_XDFs_Copy_2\EventList\001_Day1_EventList.txt' ); % GUI: 29-Feb-2024 00:18:33
+
+```
+
+# Creating bins
+
+This is useful if you want to place multiple markers into two or more groups. In our case, we are only interested in two markers for correct trials. So both of our bins will contain only one marker type. We need to essentially do two things. The first create a text file that specifies which markers are going to go in which bins and whether they are conditional on the presence of another marker. We will be doing just that, and writing a code for only Color and Shape Go trials and Color and Shape NoGo trials (each in a separate bin) that were correct (21)
+
+The text document needed below:
+```
+bin 1
+Color and Shape Go trial followed by correct response
+.{1}{21}
+
+bin 2
+Color and Shape NoGo followed by correct response
+.{1}{21}
+
+```
+
+And then the actual code to use this text document above to create the two bins
+
+```
+EEG  = pop_binlister( EEG , 'BDF', 'M:\EEG_XDFs_Copy_2\binlister_demo_1.txt', ...
+    'IndexEL',  1, 'SendEL2', 'EEG', 'Voutput', 'EEG' ); % GUI: 29-Feb-2024 00:37:00
+
+```
 
