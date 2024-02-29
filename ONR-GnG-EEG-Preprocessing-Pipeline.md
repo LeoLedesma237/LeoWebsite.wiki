@@ -4,6 +4,8 @@ Last updated on February 28th, 2024.
 
 In order to efficiently automated several lines of code to multiple EEG data files (as in one by one), it is best to first set the directory where data will be pulled from and the directory where the transformed EEG file will be saved. Below I have the directories mentioned. Additionally, I also included some objects that can quickly change the parameters of the cleaning code as seen fit. 
 
+I have written several scripts and each have a version of this code below. In the interest of writing a succinct report, the code below will be shown only once. 
+
 ```
 % Load in EEGLAB
 cd("C:\Users\lledesma.TIMES\Documents\MATLAB\eeglab2022.0")
@@ -201,4 +203,41 @@ for ii = 1:length(eegFiles)
 end
 ```
 
+# Running ICA
+
+Now that our EEG data from above is pretty clean- we need to add our next cleaning procedure known as Independent Component Analysis. This is a complex procedure that takes the EEG signals and is able to use some fancy math to identify components that correspond to the electrical signals seen in the data. For example, it can identify all of the activity in the original signal that is coming strictly from eye or muscle movements, and other artifacts. Thus, ICA is primarily used for the identification of these components that are associated with noise and to remove them- then reconstructing the signal without them. The product is cleaner EEG data with no/fewer eye blinks or muscle artifacts present. 
+
+This process takes a very long time. Additionally, we ran ICA using Runica and incorporated the correct PCA number for each subject. 
+
+```
+for ii = 1:length(eegFiles)
+    Current_eegFile = eegFiles{ii} %MUST BE SQUIGGLY LINE FOR SEGMENTATION TO WORK!!!!
+    Pathway = [folder '\'];
+   
+    % Load in EXISTING EEG files
+    EEG = pop_loadset('filename',Current_eegFile,'filepath',Pathway);
+    
+    % Load in excel file of interest
+    Excel_fileName = [Current_eegFile(1:end-3), 'set'];
+    Load_Excel_file = [Excelfiles_folder '\' Excel_fileName '.csv'];
+    
+    Excel_variables = xlsread(Load_Excel_file);
+    Starting_Channels = Excel_variables(2);
+    Interpolation_Num = Excel_variables(3);
+    
+    PCA_number = Starting_Channels - Interpolation_Num - 2 % The minus two represents re-referencing to TP9 and TP10
+    
+    % Resample the data to 250 to make ICA faster
+    EEG = pop_resample( EEG, 250);
+    [ALLEEG, EEG, CURRENTSET] = eeg_store( ALLEEG, EEG, 0 );
+
+    % Run ICA
+    EEG = pop_runica(EEG, 'icatype', 'runica', 'extended',1,'pca',PCA_number,'interrupt','on');
+    
+    % Saving the EEG data with ICA ran
+    Save_FileName = strrep(Current_eegFile, '.set', '');
+    EEG = pop_saveset(EEG, 'filename',Save_FileName,'filepath',save_pathway);
+
+end
+```
 
