@@ -1,0 +1,2 @@
+This is my first page created (not including Home)
+<img width="958" alt="Screen Shot 2024-02-25 at 7 46 46 PM" src="https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/6bdd51f4-6b8b-44f0-a4c0-67a19d5e9998">
