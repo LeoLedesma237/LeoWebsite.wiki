@@ -78,3 +78,23 @@ EEG  = pop_binlister( EEG , 'BDF', 'M:\EEG_XDFs_Copy_2\binlister_demo_1.txt', ..
 
 ```
 
+# Extracting epochs
+
+Now we use the information above to extract epochs based on their bin category. This means that the continuous EEG data now becomes segmented. Additionally, we can pick the size of the segments. We decide to do -400 to 1,000 ms. 
+
+```
+% Extract the epochs
+EEG = pop_epochbin( EEG , [-400.0  1000.0],  'pre');
+```
+
+# Checking for artifacts
+
+There was a reason we did not do segmentation rejection in the earlier preprocessing script. This is because we do not want to accidently remove parts of the EEG data before epoching the data based on the markers, since doing so could result in disrupting the latency of the ERP. Thus, we will be doing it now and flagging any segments that should be removed for having activity larger than 100 microVolts.
+
+```
+EEG  = pop_artmwppth( EEG , 'Channel',  1:16, 'Flag', [ 1 2], ...
+    'LowPass',  -1, 'Threshold',  100, 'Twindow', [ -200 798], ...
+    'Windowsize',  200, 'Windowstep',  100 );
+```
+
+
