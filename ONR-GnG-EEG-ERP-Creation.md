@@ -10,16 +10,26 @@ We need to extract the information from our current markers and label each one w
 The marker names will be associated with the following numbers (Go trials are odd and NoGo are even):
 
 1 = Colors and Shape Go trial
+
 2 = Colors and Shape NoGo trial
+
 3 = Colors and Shape fixed IS Go trial
+
 4 = Colors and Shape fixed IS NoGo trial
+
 5 = Colors Shape Arrow Go trial
+
 6 = Colors Shape Arrow NoGo trial
+
 7 = Colors and Shape Reverse Arrow Go trial
+
 8 = Colors and Shape Reverse Arrow NoGo trial
+
 9 = Saber Color Matching Go trial
+
 10 = Saber Color Matching NoGo trial
 
 21 = Correct trial
+
 22 = Incorrect trial
 
