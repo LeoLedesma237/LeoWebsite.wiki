@@ -122,6 +122,93 @@ We will first start by creating a for loop that will take each EEG files with th
 
 5) Averaging all the segments to make ERPs (and save them)
 
-6) Extract the N2 values for each channel for the average of both Go and NoGo trials
+6) Extract the N2 values of averaged Go and NoGo trials for each channel
 
 
+Here are the objects at the top of the code
+```
+% 1. Set the folder with correct marker names
+folder = 'M:\EEG_XDFs_Copy_2\4_Fixed Markers Here'; % replace with the path to your folder
+
+% 2. Set the folder path that you want to save the overall ERP information
+save_pathway = 'M:\EEG_XDFs_Copy_2\5_GnG EEG ERPs';
+
+% 3. Set the pathway and file name of the bin lister text code to use
+binlister = 'M:\EEG_XDFs_Copy_2\binlister_demo_1.txt'
+
+% 3. Set a folder to save event lists created
+save_pathway_event = 'M:\EEG_XDFs_Copy_2\5.5_EventList'
+
+% 4. Set the folder path where you will save all of the N2 of the averaged
+% Go and NoGo trials.
+save_ERP_means_pathway = 'M:\EEG_XDFs_Copy_2\6_GnG_EEG ERPs means'
+
+```
+
+Followed by the main script
+
+```
+for ii = 1:length(eegFiles)
+    
+    Current_eegFile = eegFiles{ii}; %MUST BE SQUIGGLY LINE FOR SEGMENTATION TO WORK!!!!
+    Pathway = [folder '\'];
+    
+    fullpath = strcat(Pathway,Current_eegFile);
+    
+    % Load in EXISTING EEG files
+    EEG = pop_loadset('filename',Current_eegFile,'filepath',Pathway);
+
+    % Create a general name that does not include '.set'
+    % Create a pathway to save the 
+    Current_eegFileGeneral = erase(Current_eegFile, ".set")
+    EventList_save = [save_pathway_event '\' Current_eegFileGeneral '_EventList.txt']
+
+    % Create an event list - and modify marker string names to numeric
+    EEG  = pop_creabasiceventlist( EEG , 'AlphanumericCleaning', 'on', ...
+        'BoundaryNumeric', { -99   1   2 3 4 5 6 7 8 9 10 21 22}, ...
+        'BoundaryString', { 'boundary  ' ...
+        'Colors_and_Shape_Go_trial  ' ...
+        'Colors_and_Shape_No_Go_trial' ...
+        'Colors_and_Shape_fixed_ISI_Go_trial' ...
+        'Colors_and_Shape_fixed_ISI_No_Go_trial' ...
+        'Colors_Shape_Arrow_Go_trial' ...
+        'Colors_Shape_Arrow_No_Go_trial' ...
+        'Colors_Shape_Reverse_Arrow_Go_trial' ...
+        'Colors_Shape_Reverse_Arrow_No_Go_trial' ...
+        'Saber_Color_Matching_Go_trial' ...
+        'Saber_Color_Matching_No_Go_trial' ...
+        'Correct_Response' ...
+        'Incorrect_Response'}, 'Eventlist', ...
+        EventList_save);
+    
+    % Use the event list to create bins (two of them)
+    EEG  = pop_binlister( EEG , 'BDF', binlister, ...
+        'IndexEL',  1, 'SendEL2', 'EEG', 'Voutput', 'EEG' ); % GUI: 29-Feb-2024 00:48:35
+    
+    % Extract the epochs
+    EEG = pop_epochbin( EEG , [-400.0  1000.0],  'pre'); % GUI: 28-Feb-2024 21:47:57
+    
+    % Check for artifact epochs
+    EEG  = pop_artmwppth( EEG , 'Channel',  1:16, 'Flag', [ 1 2], ...
+        'LowPass',  -1, 'Threshold',  100, 'Twindow', [ -200 798], ...
+        'Windowsize',  200, 'Windowstep',  100 ); % GUI: 28-Feb-2024 21:50:57
+    
+    % Remove marked artifact segments and epoch the data
+    ERP = pop_averager(EEG, ...
+        'Criterion','good')
+    
+    % Give it the ERP a name
+    ERP.erpname = [Current_eegFileGeneral '_ERP']
+    
+    % Save this epoch data (must save for code to work)
+    pop_savemyerp(ERP, 'erpname', ERP.erpname, ...
+        'filename', [ERP.erpname '.erp'], ...
+        'filepath', save_pathway, 'warning', 'off');
+    
+    % Obtain ERP info
+    ALLERP = pop_geterpvalues( ERP, [ 150 250], [ 1 2],  1:30 , 'Baseline', 'pre', 'FileFormat', 'wide', ...
+        'Filename', [save_ERP_means_pathway '\' Current_eegFileGeneral '_measurements_written.txt'], ...
+        'Fracreplace', 'NaN', 'InterpFactor',  1, 'Measure', 'meanbl', 'PeakOnset',  1, 'Resolution',  3 );
+
+end
+```
