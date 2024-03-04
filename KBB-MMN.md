@@ -8,6 +8,6 @@ More specifically, the grant wants to 'investigate early auditory and language p
 
 - Real vs Pseudowords
 
-
+The grant states that this paradigm is likely to elicit the following: P1-N1 auditory ERP and the MMN. Analysis might be comparing ERP differences between groups, or something with finer detail.  
 
  
