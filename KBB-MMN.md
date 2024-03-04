@@ -1,0 +1,13 @@
+The Mismatch Negativity (MMN) task is designed to observe changes in brain activity as a result of the introduction of a rare deviant stimulus. The paradigm tends to follow this formula: Have two designated stimuli. One will appear frequently and the other will not. In our case, we are interested in auditory stimuli so we will be incorporating beeps, phonological sounds, and words. 
+
+More specifically, the grant wants to 'investigate early auditory and language processing' by implementing a passive listening MMN. This means that the subjects will be hearing sounds and will not be asked to press any keys or pay attention to any additional stimuli. We will have three versions (blocks) of this task and each one will be randomized for presentation. Each block will be made up of 550 trials (500 standard and 50 deviant). Thus, all trials added together for the task will be 1650 trials, which should take less than 30 minutes to complete. All three blocks will be presented to everyone in our sample (3-18 years old). 
+
+- 1000 Hz vs 1200 Hz
+
+- /Ba vs /Da
+
+- Real vs Pseudowords
+
+
+
+ 
