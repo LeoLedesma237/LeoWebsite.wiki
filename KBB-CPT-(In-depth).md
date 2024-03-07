@@ -20,7 +20,7 @@ There are 7 unique stimuli (all geometric shapes): a cross, triangle, square, pe
 
 Each stimulus will be shown for 0.25 seconds (250 milliseconds). This was decided based on a study that used the Conner's CPT-II (CPT-II) in a developmental population (Miranda et al., 2012). Additionally, a 250-millisecond stimulus duration for the CPT-II was also used in adult populations (Zane et al., 2016). Thus, this stimulus duration seems appropriate for our sample with ages ranged from 6-18 years old. '0.250' is the value used for the variable `Stimuli_duration`. 
 
-There are 6 blocks just as in the original CPT-II task. According to Conner and colleagues (2018), the CPT-II blocks contain 60 trials for a total of 360 trials. Each block is made up of 3 sub-blocks that have 20 trials with an ISI of 1, 2, or 4 seconds. [ISI](https://dictionary.apa.org/interstimulus-interval) refers to the duration of time that occurs between the end of a stimulus and the start of the preceding stimulus. The sub-blocks are shown in different orders in each of the 6 blocks to counterbalance the ISI. 
+There are 6 blocks just as in the original CPT-II task. According to Conner and colleagues (2018), the CPT-II blocks contain 60 trials for a total of 360 trials. Each block is made up of 3 sub-blocks that have 20 trials with an ISI of 1, 2, or 4 seconds. [ISI](https://dictionary.apa.org/interstimulus-interval) refers to the duration of time that occurs between the end of a stimulus and the start of the successive stimulus. The sub-blocks are shown in different orders in each of the 6 blocks to counterbalance the ISI. 
  
 | Block_Num  | Version_Num  | ISI (sec) |
 | ---------- |:------------:| ---------:|
