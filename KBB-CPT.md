@@ -5,3 +5,5 @@ This task will be administered to children 6 years and older and should take aro
 - Targets: Circle, Diamond, Hexagon, Pentagon, Square, and Triangle (6 shapes).
 
 - Non-target: Cross (a single shape).
+
+For more information, please see [KBB CPT (in depth)](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-CPT-(In-depth))
