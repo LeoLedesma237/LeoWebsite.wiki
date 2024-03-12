@@ -2,29 +2,47 @@ Our MMN task was created using PsycoPy-2023.2.3. This program is commonly used i
 
 However, instead of manually creating variables and their respective values in Excel, R scripts were used to create data frames that were saved as separate Excel files. Not only does this approach save time and allow for easy modifications to these variables in the future, but it also mitigates potential errors from manually entering values. Additionally, to verify that the R scripts and PsychoPy are producing the trials that we intended, a separate R script was created to report on the data quality of pilot data collection.
 
-# Initial R script
+# Initial R scripts
 
-The R scripts create a data frame with 4 variables and saves them as an excel file. The variables are as follows:
+The R scripts create a data frame with 5 variables and saves them as an excel file. The variables are as follows:
 
-- file_name
-- Stimuli_duration
-- SOA_start
-- SOA
-- Trial_Type
-
-Each MMN version was created by their respective R script. The `file_name` variable has two functions. It tells PsychoPy which stimulus to present and in which order, and it tells the program where to find the audio files locally on the directory. The `Stimuli_duration` indicates the max length of time the audio stimulus will be presented for. 
-
+- `file_name`
+- `Stimuli_duration`
+- `SOA`
+- `ISI_start`
+- `ISI`
+- `Trial_Type`
 
 
-The `SOA` variable is the stimulus onset asynchrony (SOA) of each trial. The SOA is defined as the duration of time between the start of a stimulus and the start of the next stimulus. For out study, we set the SOA to 850 milliseconds (ms) for the tone version, based on recommendations from other MMN studies in children and young adults (Cheour et al., 2000; ).
+Each MMN version was created by their respective R script. The `file_name` variable has two functions. It tells PsychoPy which stimulus to present and in which order, and it tells the program where to find the audio files in the local directory. The `Stimuli_duration` variable indicates the duration in milliseconds (ms) for the auditory stimulus. Each MMN version has a different stimulus duration, but the duration for all trial types within an MMN version are the same. The `SOA` is an abbreviation for [stimulus onset asynchrony](https://dictionary.apa.org/stimulus-onset-asynchrony). This is a commonly used term in MMN research that means the time between the start of a stimulus presentation and the start of the next stimulus presentation. When writing a paper that describes the methodology of the MMN, we must mention the SOA and not the [interstimulus interval](https://dictionary.apa.org/interstimulus-interval) `ISI`, which is the time between the end of the first stimulus and the start of the next stimulus. However, it is difficult to manually set an SOA in PsychoPy. Thus, another solution is to take our desired SOA, subtract the stimulus duration from it, giving us the ISI, and programming that variable into PsychoPy (SOA = stimulus_duration + ISI). The `ISI_start` variable will be set to 2 ms (.002 seconds); this is because there is a delay between when the trial starts and when the auditory sound is presented by 2 ms that has to be controlled for or else the ISI and SOA will be shorter than expected (This is more severe when presenting images). Lastly the `Trial_Type` variable will indicate whether the stimulus for a given trial is a Standard (shown 90% of the time) or a Deviant (presented 10% of the time). Each MMN version has 550 trials, with 500 standard stimuli and 50 deviant stimuli.
 
-
+Three versions of the MMN were created. 
 
 1) Tones 
-
 2) Phonemes
-
 3) Words
+
+
+## 1) Tones
+
+The `Stimuli_duration` for the MMN Tone version was set for 75 ms (.075 seconds) based on a similar study in adults (Näätänen et al., 2004). Additionally, the creation for the standard (1000 Hz) and deviant (1200 Hz) tones in MATLAB can be found [here.](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-MMN-Tone)
+
+We set the `SOA` for Tones to 500 ms (.500 seconds) based on findings from two studies. The first was mentioned in the introduction of Cheour and colleagues (2000) study. That study reported MMN's for a tone paradigm (1000 Hz vs 1100 Hz) that used SOAs of 450 and 800 ms in 11-year-old children. Additionally, a highly cited study in adults by Näätänen and colleagues (2004) created two MMN tasks, one with a SOA of 500 ms and the other with a SOA of 300 ms. Thus, since a SOA of 500 ms is in between the ranges used by Cheor and colleagues (2000) in their children's sample and a SOA of 500 ms was directly used by  Näätänen and colleagues (2004) in their adult sample, then we figured it was an appropriate SOA for this condition. 
+
+To produce an SOA of 500 ms, we programmed PsychoPy to have an `ISI` of 425 ms (.425 seconds). This is because our standard and deviant stimuli are both 75 ms. Thus, a trial with a 75 ms stimulus and an ISI of 425 ms produces a SOA of 500 ms. 
+
+## 2) Phonemes
+
+[WORK IN PROGRESS]
+
+The `Stimuli_duration` for vowels was set to.
+
+For a study that investigated different tone sounds of the vowel 'o,' they used an SOA of 700 ms (Čeponien et al., 2002).
+
+
+# Post R script (Quality Control)
+
+
 
 
 
@@ -32,6 +50,7 @@ The `SOA` variable is the stimulus onset asynchrony (SOA) of each trial. The SOA
 
 Cheour, M., Leppänen, P. H., & Kraus, N. (2000). Mismatch negativity (MMN) as a tool for investigating auditory discrimination and sensory memory in infants and children. Clinical neurophysiology, 111(1), 4-16.
  
+Čeponien, R., Yaguchi, K., Shestakova, A., Alku, P., Suominen, K., & Näätänen, R. (2002). Sound complexity and ‘speechness’ effects on pre-attentive auditory discrimination in children. International Journal of Psychophysiology, 43(3), 199-211.
 
-
+Näätänen, R., Pakarinen, S., Rinne, T., & Takegata, R. (2004). The mismatch negativity (MMN): towards the optimal paradigm. Clinical neurophysiology, 115(1), 140-144.
 
