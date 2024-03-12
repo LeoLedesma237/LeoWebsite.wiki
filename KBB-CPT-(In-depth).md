@@ -4,7 +4,7 @@ However, instead of manually creating variables and their respective values in E
 
 # Initial R script
 
-The R script creates a data frame with 7 variables and saves them as an excel file. The variables are as follows:
+The R script creates a data frame with 8 variables and saves them as an excel file. The variables are as follows:
 
 - `file_name`
 - `Stimuli_duration`
@@ -13,10 +13,11 @@ The R script creates a data frame with 7 variables and saves them as an excel fi
 - `ISI_start`
 - `ISI`
 - `file_pathway`
+- `Trial_Type`
 
 The variable `file_name` contains the name of each stimulus that will be presented to the participant. Each participant will be presented the same stimulus, in the same order, with the same interstimulus interval (ISI). 
 
-There are 7 unique stimuli (all geometric shapes): a cross, triangle, square, pentagon, hexagon, diamond, and a circle. They were all created from default shapes in Microsoft PowerPoint. One of these shapes, the cross, will function as a **non-target** and the other six shapes will function as **targets**. The non-target stimulus (cross) will be shown 10% of the time and the targets will be shown 90% of the time. When the target is shown, the subject will have a certain amount of time (1-4 sec) to press the spacebar. However, when the non-target is displayed, the participant must reframe from hitting the spacebar. Essentially, this task functions similarly to a Go/No-Go task. 
+There are 7 unique stimuli (all geometric shapes): a cross, triangle, square, pentagon, hexagon, diamond, and a circle. They were all created from default shapes in Microsoft PowerPoint. One of these shapes, the cross, will function as a **non-target** and the other six shapes will function as **targets**. The non-target stimulus (cross) will be shown 10% of the time and the targets will be shown 90% of the time. When the target is shown, the subject will have a certain amount of time (1-4 sec) to press the spacebar. However, when the non-target is displayed, the participant must reframe from hitting the spacebar. Essentially, this task functions similarly to a Go/No-Go task. Information on whether the trial presented a targer or non-target stimulus is saved in the `Trial_Type` variable. 
 
 Each stimulus will be shown for 0.25 seconds (250 milliseconds). This was decided based on a study that used the Conner's CPT-II (CPT-II) in a developmental population (Miranda et al., 2012). Additionally, a 250-millisecond stimulus duration for the CPT-II was also used in adult populations (Zane et al., 2016). Thus, this stimulus duration seems appropriate for our sample with ages ranged from 6-18 years old. '0.250' is the value used for the variable `Stimuli_duration`. 
 
