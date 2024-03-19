@@ -1,13 +1,18 @@
-## Intro
+## Goal of this page
+
+I am using Wiki in Github in conjunction with other sites to organize my Master's idea. I will be summarizing articles of relevance on this page and keeping track of articles read on an [excel sheet](https://uofh-my.sharepoint.com/:x:/r/personal/lledesma_cougarnet_uh_edu/_layouts/15/Doc.aspx?sourcedoc=%7B78599F73-FB56-47E4-9B49-3F95771D93CF%7D&file=All_Articles.xlsx&action=default&mobileredirect=true). I will be writing my actual master's on my personal computer using Scrivener. Lastly, code related to scoring and analyzing data for my master's will be available on my Github. The actual data is saved securely on a server in my local institution.   
 
 
+## Section1: Group differences between poor spelling children and typical controls (EEG power spectrum)
+#### This section summarizes the results of studies that look for group differences between spelling difficulties (including dyslexia) and typical controls in children. These results are only for power spectrum related analyses- meaning the outcome variables must be frequency-band related power. The stimuli presented can either be null (resting-state) or it can involve a task.  
 
-## Section on the relationship between poor spelling children and EEG
 
 A lot of research has focused on identifying EEG biomarkers of reading or spelling problems in children. A study by Lum and colleagues (2022) showed that rsEEG theta power negatively correlated with performance on a sentence repetition task (there was no correlation for the other frequency-bands). The authors argue that this relationship could indicate that children's language skills are associated with theta oscillation maturation. Other research has focused on investigating differences in rsEEG data between children with and without dyslexia. Schiavone and colleagues (2014) while not specifically mentioning they looked at dyslexics, instead at differences between fluent and non-fluent readers, found that there was lower amplitudes in the delta-1 frequency band and higher amplitude in the alpha-1 band in non-fluent readers compared to controls. Babiloni and colleagues (2012) did rsEEG comparisons between dyslexic children and controls. They found that dyslexic children had lower amplitudes for alpha 2 and alpha 3 in parietal, occipital, and temporal regions. Additionally, they showed that in dyslexics there was a negative correlation between alpha power and reading time.
 
 
-## Section on why this even matters, what does this even all mean?
+## Section2: Significance of power spectrum analysis between difficulty spelling and typical control groups.
+
+#### All research requires a reason for why doing it. You simply cannot just analyze data and call it a day. There must be a reason for doing this that is somewhat in-depth. Typically, researchers based their work of a theory or sort of copy what has already been done. As you are reading papers, figure out the reasoning for investigating power-spectrum differences in these two groups. What are the advantages if any?
 
 Lum and colleagues (2022) start the paper explaining that EEG activity is related to information processing. However, it is also firing when nothing is going on- jargon used is spontaneous synchronized neural activity. This is popular to study in children because it can help us understand the brain maturation process. They also cite other research showing that it is known that there is a decrease in delta and theta oscillatory power- these are called or known as slower frequencies. 
 
