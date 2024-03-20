@@ -2,6 +2,11 @@
 
 I am using Wiki in Github in conjunction with other sites to organize my Master's idea. I will be summarizing articles of relevance on this page and keeping track of articles read on an [excel sheet](https://uofh-my.sharepoint.com/:x:/r/personal/lledesma_cougarnet_uh_edu/_layouts/15/Doc.aspx?sourcedoc=%7B78599F73-FB56-47E4-9B49-3F95771D93CF%7D&file=All_Articles.xlsx&action=default&mobileredirect=true). I will be writing my actual master's on my personal computer using Scrivener. Lastly, code related to scoring and analyzing data for my master's will be available on my Github. The actual data is saved securely on a server in my local institution. The research articles used to write the following sections are saved locally on my computer.    
 
+## Section 0: Background knowledge of poor spellers
+
+Margolin and Abrams (2007) state that most research related to spelling in adults has to do with adults that have neurological damage- like in Alzheimer's disease. There is evidence that these individuals have problems with spelling, especially for longer words. However, there are very few studies that have investigated spelling in healthy older adults. Then the paper goes on a tangent about different ways to measure spelling performance (recognition vs retrieval). 
+
+Maughan and colleagues (2009) showed that 'poor readers almost three decades earlier continues to show major deficits in literacy skill.' Additionally, this poor ability to read (because they can't spell) leads to high levels of impairment for every-day life to life activities. 
 
 ## Section 1: Importance of investigating EEG power spectrum (rsEEG or not) between groups of poor spelling children and typical controls (tell me what the intro says). 
 
