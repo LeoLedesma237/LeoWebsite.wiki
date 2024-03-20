@@ -1,16 +1,37 @@
 ## Goal of this page
 
-I am using Wiki in Github in conjunction with other sites to organize my Master's idea. I will be summarizing articles of relevance on this page and keeping track of articles read on an [excel sheet](https://uofh-my.sharepoint.com/:x:/r/personal/lledesma_cougarnet_uh_edu/_layouts/15/Doc.aspx?sourcedoc=%7B78599F73-FB56-47E4-9B49-3F95771D93CF%7D&file=All_Articles.xlsx&action=default&mobileredirect=true). I will be writing my actual master's on my personal computer using Scrivener. Lastly, code related to scoring and analyzing data for my master's will be available on my Github. The actual data is saved securely on a server in my local institution.   
+I am using Wiki in Github in conjunction with other sites to organize my Master's idea. I will be summarizing articles of relevance on this page and keeping track of articles read on an [excel sheet](https://uofh-my.sharepoint.com/:x:/r/personal/lledesma_cougarnet_uh_edu/_layouts/15/Doc.aspx?sourcedoc=%7B78599F73-FB56-47E4-9B49-3F95771D93CF%7D&file=All_Articles.xlsx&action=default&mobileredirect=true). I will be writing my actual master's on my personal computer using Scrivener. Lastly, code related to scoring and analyzing data for my master's will be available on my Github. The actual data is saved securely on a server in my local institution. The research articles used to write the following sections are saved locally on my computer.    
 
 
-## Section1: Group differences between poor spelling children and typical controls (EEG power spectrum)
-#### This section summarizes the results of studies that look for group differences between spelling difficulties (including dyslexia) and typical controls in children. These results are only for power spectrum related analyses- meaning the outcome variables must be frequency-band related power. The stimuli presented can either be null (resting-state) or it can involve a task.  
+## Section 1: Importance of investigating EEG power spectrum (rsEEG or not) between groups of poor spelling children and typical controls (tell me what the intro says). 
 
+- Pinkerton and colleagues (1989) mention that it was suggested by Callaway (1975) that 'individual differences in basic cortical processing are manifested most clearly under resting or passive conditions.'
+
+- Brying and colleagues (1991) used children with spelling disabilities because they are very handicapped in school, and this applies even if they can read normally. Then they cite a study by Frith (1979) [added to future read list]
+
+- Papagiannopoulous and Lagopoulos (2016) stated that using EEG provides more information to already existing models that used different neuroimaging techniques. For example, in reading impaired populations (age not mentioned), fMRI studies showed different activation of brain regions compared to controls. Specifically, they found a lateralization differences. The results showed hypoactivation of the brain regions on the left size and brain regions on the right side in poor readers. Papagiannopoulous and Lagopoulos (2016) mention that most studies in the literature show that there is an attenuation of power in faster frequencies (alpha and gamma) and an increase in the power of slower frequencies (such as delta and theta) in pre-adolescent children with dyslexia. The authors argue that this represents maturational lag and 'possible cortical hypoarousal, as reflected by predominance of the slower frequencies.' 
+
+
+## Section2: Results between poor spelling children and typical controls (EEG power spectrum)
+#### This section summarizes the results of studies that look for group differences between spelling difficulties (including dyslexia) and typical controls in children. These results are only for power spectrum related analyses- meaning the outcome variables must be frequency-band related power. The stimuli presented can either be null (resting-state) or it can involve a task. Additionally, add information about the interpretation of the results by the author!  
+
+- Pinkerton and colleagues (1989) showed that children with reading problems (n=14) had elevated power in delta, theta, alpha, and beta compared to good readers (n=18). This occurred for both eyes open and closed conditions. For slower frequency bands (delta, and theta), this difference between groups was much more prominent in the eyes-closed condition than eyes open. [Future direction?]. Difficulty in interpreting the author's interpretation.. come back to this. 
+
+- Byring and colleagues (1991) reported a 'general excess of slow activity' in the children with spelling problems. They don't discuss this further- instead they focus on alpha and beta since that is what they found to be more interesting. 
+
+- Babilong and colleagues (2012) reported lower amplitudes in alpha 2 and alpha 3 sources in children with dyslexia. They used LORETA- not sure what this means. 
+
+- Papagiannopoulous and Lagopoulos (2016) mention a study by Duffy et al (1980) where children with dyslexia had higher delta and that in the left parieto-occipital regions compared to controls. Papagiannopolous and Lagopoulos (2016) did a between group hemispheric analysis and reported that children with dyslexia had higher Theta in the left hemisphere and lower Alpha and Beta in the right hemisphere compared to controls. Additionally, when they compared power in the frontal region, children with dyslexia had greater theta than controls. Their discussion mentions that power of rsEEG across topographical location gives it meaning. For example, high theta in the frontal region in dyslexics can show that this might be an issue with cognitive control, because of similar studies that reported similar findings in the same region when they were doing phonological tasks. In this study, they found higher theta in the frontal, broca's area, and in the left hemisphere, which are areas of the brain related to the processing of language related information. Thus this is evidence of an 'atypical linguistic network.'
 
 A lot of research has focused on identifying EEG biomarkers of reading or spelling problems in children. A study by Lum and colleagues (2022) showed that rsEEG theta power negatively correlated with performance on a sentence repetition task (there was no correlation for the other frequency-bands). The authors argue that this relationship could indicate that children's language skills are associated with theta oscillation maturation. Other research has focused on investigating differences in rsEEG data between children with and without dyslexia. Schiavone and colleagues (2014) while not specifically mentioning they looked at dyslexics, instead at differences between fluent and non-fluent readers, found that there was lower amplitudes in the delta-1 frequency band and higher amplitude in the alpha-1 band in non-fluent readers compared to controls. Babiloni and colleagues (2012) did rsEEG comparisons between dyslexic children and controls. They found that dyslexic children had lower amplitudes for alpha 2 and alpha 3 in parietal, occipital, and temporal regions. Additionally, they showed that in dyslexics there was a negative correlation between alpha power and reading time.
 
 
-## Section2: Significance of power spectrum analysis between difficulty spelling and typical control groups.
+## Section 3: How studies respond to contradictions
+
+- Babiloni and colleagues (2012) stated 'it can be speculated that these conflicting findings are due to some crucial methodological differences in the sptial and frequency analysis of cortical EEG rhythms'
+
+
+## Section3: Significance of power spectrum analysis between difficulty spelling and typical control groups. 
 
 #### All research requires a reason for why doing it. You simply cannot just analyze data and call it a day. There must be a reason for doing this that is somewhat in-depth. Typically, researchers based their work of a theory or sort of copy what has already been done. As you are reading papers, figure out the reasoning for investigating power-spectrum differences in these two groups. What are the advantages if any?
 
@@ -27,28 +48,9 @@ Schiavone and colleagues (2014) attempted to report on rsEEG difference between 
 Lui and colleagues (2021) while not doing rsEEG per se (instead they are doing graph analysis/network modularity) do report on a pretty good literature review on rsEEG and language abilities. They explain that there are inconsistencies for all of the bands in terms of group differences (delta, theta, alpha, beta, and gamma) but that alpha was the most inconsistent, with 5 studies favoring low alpha in reading disability children, 3 favoring higher alpha, and 7 of them reporting no differences. From quickly looking at table 1, it seems that Theta for the 15 studies reported had either negative or no differences, but there is no positive, which I think is a good thing. Delta for the most part is negative, but there are some no diff and positive. This reporting of negative means that there is a negative relationship between resting-state power and participants with reading disabilities. This means children with poor reading abilities had higher power for these slower frequency bands than children without reading disabilities. Alpha and beta look pretty bad. These are all from children with some adolescents mentioned in there. 
 
 
-## Section on relationship between poor spelling adults and EEG
+## Fun Facts
 
-
-
-## Section on any research using resting-state EEG
-
-
-
-## Section on what is still not known for sure in the literature
-
-
-
-## Section on what your study is about
-
-
-
-## Section on what you hope to accomplish and what your hypotheses are.
-
-
-
-## Methods
-
+- Papagiannopoulous and Lagopoulos (2016) we can call resting state EEG 'spontaneous oscillatory brain activity'.
 
 
 
