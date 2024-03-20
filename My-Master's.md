@@ -42,6 +42,9 @@ A lot of research has focused on identifying EEG biomarkers of reading or spelli
 
 - Fraga-Gonzales and colleagues (2021) showed that there differences group differences in theta connectivity during a reading task. Dyslexics had less theta connectivity compared to controls. The authors argue this reflects poorer long distance synchronization when they are during a reading task. They did include resting state but I think that was just so they can take that power and subtract it from the power obtained during the task. Their graph tho for rsEEG (no-stats) looks like there is more power for alpha in dyslexics than controls. 
 
+- Christodoulides and colleagues (2022) show that in dyslexia related research, about 6% of it is focused on adults, the rest is on children. Additionally, there is even less studies where neuroimaging is used, including EEG and this is important because the few EEG studies that exist do show that there are connectivity abnormalities that exist into adulthood. Anyway, they were more interested in taking in EEG spectral features from dyslexics and non-dyslexic adults and put it into a classifier. Their classifier was the highest in the model that used the entire brain (95%), followed by left hemisphere (93%). This was done for EEG recorded during auditory, visual recognition, and visual recognition with background music tasks not with rsEEG.
+
+
 ## Section 3: How studies respond to contradictions
 
 - Babiloni and colleagues (2012) stated 'it can be speculated that these conflicting findings are due to some crucial methodological differences in the sptial and frequency analysis of cortical EEG rhythms'
