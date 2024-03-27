@@ -33,12 +33,11 @@ To produce an SOA of 500 ms, we programmed PsychoPy to have an `ISI` of 425 ms (
 
 ## 2) Phonemes
 
-[WORK IN PROGRESS]
+The `Stimuli_duration` for vowels was set to 350 milliseconds (.350 seconds). Both speech stimuli (/ba/ and /da/) were created using Pratt and have a similar duration of less than 350 ms. Thus, we will set the variable of `Stimuli_duration` to 350 to help calculate the desired SOA.  
 
-The `Stimuli_duration` for vowels was set to.
+We set the SOA of speech to 900 ms (.900 seconds) based on findings from three studies. For a study that investigated different tone sounds of the vowel 'o,' they used an SOA of 700 ms (Čeponien et al., 2002). A study by Pettigrew and colleagues (2004) showed that using an SOA of 610 ms or 900 ms had no effect on the ability to obtain MMN responses to speech stimuli (/de/ vs /ge/). Another study by Pettigrew and colleagues (2005) also used an SOA of 900 ms for speech stimuli (/de/ vs /deI/). These speech sounds were created using the 'semisynthesised speech generation technique.' Since two of these studies (disclaimer: by the same researcher) used 900 ms and the one by Čeponien et al. (2002) used an SOA of 700 ms, then it would be inappropriate to use the SOA for tones of 500. It was decided to go with 900 ms since that seemed like the safe choice. 
 
-For a study that investigated different tone sounds of the vowel 'o,' they used an SOA of 700 ms (Čeponien et al., 2002).
-
+To produce an SOA of 900 ms, we programmed PsychoPy to have an `ISI` of 425 ms (.425 seconds). This is because our standard and deviant stimuli are both 350 ms. Thus, a trial with a 350 ms stimulus and an ISI of 550 ms produces a SOA of 900 ms. 
 
 # Post R script (Quality Control) - Tone
 
@@ -55,3 +54,6 @@ Cheour, M., Leppänen, P. H., & Kraus, N. (2000). Mismatch negativity (MMN) as a
 
 Näätänen, R., Pakarinen, S., Rinne, T., & Takegata, R. (2004). The mismatch negativity (MMN): towards the optimal paradigm. Clinical neurophysiology, 115(1), 140-144.
 
+Pettigrew, C. M., Murdoch, B. M., Kei, J., Chenery, H. J., Sockalingam, R., Ponton, C. W., ... & Alku, P. (2004). Processing of English words with fine acoustic contrasts and simple tones: a mismatch negativity study. Journal of the American Academy of Audiology, 15(01), 047-066.
+
+Pettigrew, C., Murdoch, B., Kei, J., Ponton, C., Alku, P., & Chenery, H. (2005). The mismatch negativity (MMN) response to complex tones and spoken words in individuals with aphasia. Aphasiology, 19(2), 131-163.
