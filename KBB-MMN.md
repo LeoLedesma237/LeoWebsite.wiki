@@ -10,4 +10,7 @@ More specifically, the grant wants to 'investigate early auditory and language p
 
 The grant states that this paradigm is likely to elicit the following: P1-N1 auditory ERP and the MMN. Analysis might be comparing ERP differences between groups, or something with finer detail. Lastly, we are likely to use a movie during the task to prevent subjects from getting bored and having their eyes wander around the room. Thus, we will either use the film from [Inscape](https://www.headspacestudios.org/inscapes) again as in rsEEG or use something else. 
 
+For more information, please see [KBB MMN (In depth)](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-MMN-(In-depth)) 
+
+To view the code for the triggers, [KBB MMN Triggers (PsychoPy)](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-MMN-Triggers-(PsychoPy))
  
