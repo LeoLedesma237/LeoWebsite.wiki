@@ -11,7 +11,7 @@ We start first by identifying which port name needs to be added into the code. O
 
 The next steps will almost be identically to those in the link mentioned above. [Sending triggers vial serial port](https://psychopy.org/hardware/serialPortInstr.html)
 
-In your routine, create a Code Component and give it a name. When opened, there are several tabs. The following codes needs to go into their respective tabs. 
+In your routine, create a Code Component and give it a name (ex: trigger.code1). When opened, there are several tabs. The following codes needs to go into their respective tabs. 
 
 ## Tone Task
 
@@ -71,5 +71,48 @@ if stimulus_pulse_started and not stimulus_pulse_ended:
 
 ## Speech Task
 
+Tab: Begin Experiment
+
+Leave this blanked since we already coded this information in the previous task
+
+```
+
+```
+
+Tab: Begin Routine
+
+```
+stimulus_pulse_started = False
+stimulus_pulse_ended = False
+
+```
+
+Tab: Each Frame
+
+```
+
+```
+
+## Word Task
+
+Tab: Begin Experiment
 
 
+```
+
+```
+
+Tab: Begin Routine
+
+```
+stimulus_pulse_started = False
+stimulus_pulse_ended = False
+
+```
+
+Tab: Each Frame
+
+```
+
+
+```
