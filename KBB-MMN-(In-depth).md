@@ -39,6 +39,19 @@ We set the SOA of speech to 900 ms (.900 seconds) based on findings from three s
 
 To produce an SOA of 900 ms, we programmed PsychoPy to have an `ISI` of 425 ms (.425 seconds). This is because our standard and deviant stimuli are both 350 ms. Thus, a trial with a 350 ms stimulus and an ISI of 550 ms produces a SOA of 900 ms. 
 
+
+## 3) Words (Incomplete)
+
+The words task is comprised of 25 unique two syllable real words (Standard) and 5 unique two syllable pseudo words (Deviant). Each standard word was presented 20 times (25 * 20 = 500) and each deviant word was presented 10 times (5*10 = 50) thus presenting 550 trials. A set seed was used to present each word without deviants following each other sequentially. 
+
+The `Stimuli_duration` for vowels was set to 800 milliseconds (.800 seconds). This will LATER BE CHANGED TO BE SPECIFIC FOR EACH STIMULI SINCE THEY ALL DIFFER IN DURATION. This number was chosen for convenience to obtain our desired SOA. 
+
+We set the SOA to 1000 ms (1 second) based on the findings of a few studies. First, Pettigrew and colleagues (2005) were interested in investigating MMN differences between the word Day (/deI/) and a similar sounding pseudoword (/de/). The SOA they chose was 900 ms. A very recent study by Jacobsen and colleagues (2021) used several real one syllable words and displayed their frequency and duration in a table. They used an SOA (called onset-to-onset interval) of 750 ms. Lastly, an interesting study by Partanen and colleagues (2011) were investigating differences between standard and deviant three syllable pseudowords. They used an SOA of 1 second. Therefore, the SOA we need to chose is one that is long enough to capture the longest duration auditory stimuli we have present. 
+
+To produce an SOA of 1000 ms, we programmed PsychoPy to have an `ISI` of 200 ms (.100 seconds). This is the max duration of our standard or deviant stimulus is 800 ms (HOWEVER I HAVENT CHECKED TO CONFIRM). Thus, a trial with a 800 ms stimulus and an ISI of 200 ms produces a SOA of 1000 ms. 
+
+I WILL NEED TO IDENTIFY THE LENGTH OF EACH STIMULI WE HAVE AND THEN USE THAT WITH A CHANGING ISI TO PRODUCE A SOA OF 1000 MS THAT IS CONSISTENT ACROSS TRIALS. 
+
 # Post R script (Quality Control) - Tone
 
 Below are the first 19 trials to the Tone version of the MMN. Calculating the variables for this PsychoPy task was a bit different than the calculations used for the KBB CPT counterpart. Unlike the CPT task, this task is presenting audio files instead of images. Thus, when comparing how long it took for a stimulus to be presented after the trial started, the delay was a miniscule 2 ms. However, we still controlled for it by adding it to the start of the ISI `ISI.start`. Overall, the programmed duration of the stimuli was meant to be 75 ms, however, it seems that PsychoPy presented the stimuli for 80 ms instead. There might be two reasons for this: 1) PsychoPy cannot go below 80 ms for an audio task (which is unlikely since it was able to do so for the first trial) or 2) PsychoPy did present it for 75 ms but there was a few ms delay in adding the time stamp for the end of the duration. Regardless, we will keep these data as is instead of changing the variable in the initial script to 70 ms in an attempt to result a 75 ms duration in the output. The next thing to note is that the stop of the ISI stimulus goes over what we wanted by 15 ms. This is evident in the `ISI.stop` variable. However, when we look at the duration of the whole trial (`trial.duration`), all of the trials are 500 ms as intended. On closer inspection of the `ISI.stop` column in the Excel file created by PsychoPy, it seems that the trial does end before the time stamp for the ISI stops. However, when manually checking the time stamps for the end of a trial to the start of the next trial, it is 0 ms, meaning that every trial is 500 ms and there is no delay between the end and start of upcoming trials. Thus, we can conclude that our task is performing as intended and that there is a minor bug for some reason with the time stamp of the ISI stop variable but in no way does it diminish the task.  
@@ -52,7 +65,10 @@ Cheour, M., Leppänen, P. H., & Kraus, N. (2000). Mismatch negativity (MMN) as a
  
 Čeponien, R., Yaguchi, K., Shestakova, A., Alku, P., Suominen, K., & Näätänen, R. (2002). Sound complexity and ‘speechness’ effects on pre-attentive auditory discrimination in children. International Journal of Psychophysiology, 43(3), 199-211.
 
+Jacobsen, T., Bäß, P., Roye, A., Winkler, I., Schröger, E., & Horváth, J. (2021). Word class and word frequency in the MMN looking glass. Brain and Language, 218, 104964.
 Näätänen, R., Pakarinen, S., Rinne, T., & Takegata, R. (2004). The mismatch negativity (MMN): towards the optimal paradigm. Clinical neurophysiology, 115(1), 140-144.
+
+Partanen, E., Vainio, M., Kujala, T., & Huotilainen, M. (2011). Linguistic multifeature MMN paradigm for extensive recording of auditory discrimination profiles. Psychophysiology, 48(10), 1372-1380.
 
 Pettigrew, C. M., Murdoch, B. M., Kei, J., Chenery, H. J., Sockalingam, R., Ponton, C. W., ... & Alku, P. (2004). Processing of English words with fine acoustic contrasts and simple tones: a mismatch negativity study. Journal of the American Academy of Audiology, 15(01), 047-066.
 
