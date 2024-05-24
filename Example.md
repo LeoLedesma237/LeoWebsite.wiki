@@ -1,1 +1,0 @@
-[page 1](https://github.com/LeoLedesma237/LeoWebsite/wiki/Page-1)
