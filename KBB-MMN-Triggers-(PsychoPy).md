@@ -69,6 +69,13 @@ if stimulus_pulse_started and not stimulus_pulse_ended:
 
 ```
 
+tab: End Experiment
+
+```
+port.close()
+
+```
+
 ## Speech Task
 
 Tab: Begin Experiment
@@ -88,6 +95,9 @@ stimulus_pulse_ended = False
 ```
 
 Tab: Each Frame
+
+
+For this task, the Sound Component is named Speech_Task, thus that was used for the first if statement in the code. The excel file that codes for the rows for this task also contains a column named Trial_Type that contains the values Deviant or Standard in each cell. Just like before, if the cell contains a Deviant value, then the trigger code will send the number 3. If not then the trigger code will send the number 4. 
 
 ```
 if Speech_Task.status == STARTED and not stimulus_pulse_started:
@@ -135,6 +145,11 @@ stimulus_pulse_ended = False
 ```
 
 Tab: Each Frame
+
+
+
+Same logic as the previous tasks apply. The Sound Component in this task is named Word_Task and the excel file that created it also contains a column named Trial_Type that is populated with Deviant and Standard cells. 
+
 
 ```
 if Word_Task.status == STARTED and not stimulus_pulse_started:
