@@ -297,7 +297,7 @@ end
 
 # Renaming the markers
 
-A huge challenge in cleaning ONR GnG data is the marker names chosen (events) to describe the presented stimulus. There are hundreds of them. Below shows a few of the marker names that show when using the `pop_squeezevents(EEG)` command.
+A huge challenge in cleaning ONR GnG data is the marker names chosen (events) to describe the presented stimulus. There are hundreds of them. Below shows a few of the marker names that show when using the `pop_squeezevents(EEG)` command. (Disclaimer: This function only works if you have ERPLAB installed). 
 
 ![original marker names](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/e4b221f1-21ea-4869-ae66-442e618db69f)
 
