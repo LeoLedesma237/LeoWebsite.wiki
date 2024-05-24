@@ -13,6 +13,8 @@ The next instructions will almost identically follow that mentioned in the [Send
 
 In your routine, create a Code Component and give it a name. When opened, there are several tabs. The following code needs to go into the respective tab. 
 
+## Tone Task
+
 Tab: Begin Experiment
 
 This is the tab where the name of the serial port goes.
@@ -37,7 +39,7 @@ stimulus_pulse_ended = FALSE
 Tab: Each Frame
 
 
-This is the chunk of code where most of the specifications in code are written in. For one, `Tone_Task` represents the name of the Sound Component in our routine. Thus the code is saying when the auditory stimuli is present do the following. The part of code inside this if statement is strictly for the trigger information. We created additional if statements that look into the excel file that was used to create this task. In that excel file, there is a column/variable named `Trial_Type` that is made up the values Deviant and Standard, with the former representing deviant tones (1200 Hz). When a stimulus is a deviant tone, then the trigger code that gets sent through is the number 1, else if it is not a deviant stimulus, then the trigger code that gets sent through is the number 2. 
+This is the chunk of code where most of the specifications in code are written in. For one, `Tone_Task` represents the name of the Sound Component in our routine. Thus the code is saying when the auditory stimuli is present do the following. The part of code inside this if statement is strictly for the trigger information. We created additional if statements that look into the excel file that was used to create this task. In that excel file, there is a column/variable named `Trial_Type` that is made up of the values Deviant and Standard, with the former representing deviant tones (1200 Hz). When a stimulus is a deviant tone, then the trigger code that gets sent through is the number 1, else if it is not a deviant stimulus (meaning it is a standard), then the trigger code that gets sent through is the number 2. 
 
 ```
 
@@ -66,5 +68,8 @@ if stimulus_pulse_started and not stimulus_pulse_ended:
         stimulus_pulse_ended = True
 
 ```
+
+## Speech Task
+
 
 
