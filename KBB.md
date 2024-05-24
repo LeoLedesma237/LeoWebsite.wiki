@@ -3,6 +3,8 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 
 ## Resting State
 
+- To learn an overview of rsEEG [KBB Resting-state EEG](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-Resting%E2%80%90state-EEG)
+
 ## Mismatch Negativity (MMN)
 
 - To learn an overview of the MMN [KBB MMN](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-MMN)
