@@ -10,3 +10,8 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 - To lean more in depth about the creation of the MMN [KBB MMN (In depth)](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-MMN-(In-depth))
 
 - To learn about the trigger codes used for the MMN [KBB MMN Triggers (PsychoPy)](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-MMN-Triggers-(PsychoPy))
+
+## Continuous Performance Task (CPT)
+
+## Preprocessing EEG
+
