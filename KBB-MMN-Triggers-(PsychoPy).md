@@ -6,25 +6,38 @@ Our MMN Task has three main routines that are presented in this order:
 2) Speech_trial
 3) words_trial
 
-Inside each routine, there is Custom Code Component that contains the code for sending the triggers named code_3. There are different tabs when this component is opened on the GUI. Below is an example of what it should like when the Begin Experiment tab is opened.
-
-
-<img width="737" alt="Code3 MMN" src="https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/d68bc256-345f-43c9-b048-2bfcbab4adfd">
-
 
 We start first by identifying which port name needs to be added into the code. Open 'Device Manager' and scroll to Ports (COM & LPT). Once there, remove and plug in the TriggerBox and notice which of the Ports disappears/reappears from this. That will be the name of your port to use. Ours is COM4.
 
+The next instructions will almost identically follow that mentioned in the [Sending triggers vial serial port](https://psychopy.org/hardware/serialPortInstr.html) link from above. 
+
+In your routine, create a Code Component and give it a name. When opened, there are several tabs. The following code needs to go into the respective tab. 
+
+Tab: Begin Experiment
+
+This is the tab where the name of the serial port goes.
 
 ```
-# Begin Experiment (code_3; Tone_trial)
-
 # Import the necessary libraries
 import serial
 
 # Open a connection to the serial port (replace 'COM1' with your actual port)
 ser = serial.Serial('COM4', baudrate=115200)
 
-# Each Frame (code_3; Tone_trial)
+```
+
+Tab: Begin Routine
+
+```
+stimulus_pulse_started = FALSE
+stimulus_pulse_ended = FALSE
+
+```
+
+Tab: Each Frame
+
+```
+
 
 if Tone_Task.status == STARTED and not stimulus_pulse_started:
     # Check if the current stimulus is the cross image
@@ -51,3 +64,5 @@ if stimulus_pulse_started and not stimulus_pulse_ended:
         stimulus_pulse_ended = True
 
 ```
+
+The `Tone_Task.status` represents the name of the component in the routine. For the MMN, we have a Sound Component 
