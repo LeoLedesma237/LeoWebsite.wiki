@@ -90,6 +90,30 @@ stimulus_pulse_ended = False
 Tab: Each Frame
 
 ```
+if Speech_Task.status == STARTED and not stimulus_pulse_started:
+
+    # Check if the current stimulus is the deviant or standard
+    if Trial_Type == 'Deviant':
+        trigger_code = '3'  # If it's deviant
+    else:
+        trigger_code = '4'  # If its standard
+    
+    # Send the trigger signal
+    win.callOnFlip(ser.write, str.encode(trigger_code))
+    
+    # Record the start time of the trigger pulse
+    stimulus_pulse_start_time = globalClock.getTime()
+    
+    # Mark that the trigger pulse has started
+    stimulus_pulse_started = True
+
+if stimulus_pulse_started and not stimulus_pulse_ended:
+    if globalClock.getTime() - stimulus_pulse_start_time >= 5:
+        # Send the trigger signal to end the pulse
+        win.callOnFlip(ser.write, str.encode('0'))
+        
+        # Mark that the trigger pulse has ended
+        stimulus_pulse_ended = True
 
 ```
 
@@ -113,6 +137,29 @@ stimulus_pulse_ended = False
 Tab: Each Frame
 
 ```
+if Word_Task.status == STARTED and not stimulus_pulse_started:
 
+    # Check if the current stimulus is the deviant or standard
+    if Trial_Type == 'Deviant':
+        trigger_code = '5'  # If it's deviant
+    else:
+        trigger_code = '6'  # If its standard
+    
+    # Send the trigger signal
+    win.callOnFlip(ser.write, str.encode(trigger_code))
+    
+    # Record the start time of the trigger pulse
+    stimulus_pulse_start_time = globalClock.getTime()
+    
+    # Mark that the trigger pulse has started
+    stimulus_pulse_started = True
+
+if stimulus_pulse_started and not stimulus_pulse_ended:
+    if globalClock.getTime() - stimulus_pulse_start_time >= 5:
+        # Send the trigger signal to end the pulse
+        win.callOnFlip(ser.write, str.encode('0'))
+        
+        # Mark that the trigger pulse has ended
+        stimulus_pulse_ended = True
 
 ```
