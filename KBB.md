@@ -13,5 +13,11 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 
 ## Continuous Performance Task (CPT)
 
+- To learn an overview of the CPT [KBB CPT](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-CPT)
+
+- To lean more in depth about the creation of the CPT [KBB CPT (In depth)](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-CPT-(In-depth))
+
+- To learn about the trigger codes used for the CPT [KBB CPT Triggers (PsychoPy)](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-CPT-Triggers-(PsychoPy))
+
 ## Preprocessing EEG
 
