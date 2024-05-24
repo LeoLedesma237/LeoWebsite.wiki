@@ -178,3 +178,25 @@ if stimulus_pulse_started and not stimulus_pulse_ended:
         stimulus_pulse_ended = True
 
 ```
+
+# Are the triggers sending?
+
+
+### Visual Inspection
+There are a couple of ways of checking whether the trigger codes are being transmitted as expected. The first and easiest is to open an EEG recording software such as PyCorder or BrainVision Record and physically look at your data. It does not have to be recording- just view your data in real time and see if any triggers are being embedded on to the data. Below is a picture to illustrate this.
+
+
+### Text File Inspection
+Another and more thorough way is to record brain activity using one of the softwares just mentioned. Using BrainVision Recorder, saving an EEG file will output three file types:
+
+1) .eeg
+2) .vhdr
+3) .vmrk
+
+We would be interested in opening the .vmrk file, which can be done with NotePad. Additionally, this information can be read into R using the read.csv function, however, you would have to delete some of the rows in this file to get it to work properly. This text file shows you the order and types of triggers that were received by the software and thus embedded into the EEG data. Additionally, these markers include the latency in milliseconds for each trigger (however you need to multiply this value by 2 if your sample rate is 500 Hz to convert them into this time value). 
+
+
+
+
+
+
