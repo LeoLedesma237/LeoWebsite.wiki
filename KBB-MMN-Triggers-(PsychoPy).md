@@ -39,12 +39,13 @@ Tab: Each Frame
 ```
 
 
+
 if Tone_Task.status == STARTED and not stimulus_pulse_started:
-    # Check if the current stimulus is the cross image
-    if Hz_file_names == 'audio/1200Hz_tone.wav':
-        trigger_code = '2'  # If it's the cross image
+    # Check if the current stimulus is the deviant or standard
+    if Trial_Type == 'Deviant':
+        trigger_code = '1'  # If it's deviant
     else:
-        trigger_code = '1'  # For other regular shapes
+        trigger_code = '2'  # If its standard
     
     # Send the trigger signal
     win.callOnFlip(ser.write, str.encode(trigger_code))
@@ -62,6 +63,7 @@ if stimulus_pulse_started and not stimulus_pulse_ended:
         
         # Mark that the trigger pulse has ended
         stimulus_pulse_ended = True
+
 
 ```
 
