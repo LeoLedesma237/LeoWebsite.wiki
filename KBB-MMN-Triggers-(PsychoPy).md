@@ -1,17 +1,17 @@
 Below is the code for the triggers in the MMN task. Triggers are signals sent by the software -in our case PsychoPy- that give information of the stimulus type and its latency. This is crucial for EEG research that incorporates event related potentials analysis. PsychoPy has code templates available for trigger sending via this link: [Sending triggers via serial port](https://psychopy.org/hardware/serialPortInstr.html). This will function for devices that have a serial port (like we do). 
 
-Our MMN Task has three main routines that are presented in this order:
+Our MMN Task is comprised of three routines that are presented in this order:
 
 1) Tone_trial
 2) Speech_trial
 3) words_trial
 
 
-We start first by identifying which port name needs to be added into the code. Open 'Device Manager' and scroll to Ports (COM & LPT). Once there, remove and plug in the TriggerBox and notice which of the Ports disappears/reappears from this. That will be the name of your port to use. Ours is COM4.
+We start first by identifying which port name needs to be added into the code. Open 'Device Manager' and scroll to Ports (COM & LPT). Once there, remove and plug in the TriggerBox from your computer's port and notice which port name disappears/reappears from this window. That will be the name of the port to write into the code. Ours is COM4.
 
-The next instructions will almost identically follow that mentioned in the [Sending triggers vial serial port](https://psychopy.org/hardware/serialPortInstr.html) link from above. 
+The next steps will almost be identically to those in the link mentioned above. [Sending triggers vial serial port](https://psychopy.org/hardware/serialPortInstr.html)
 
-In your routine, create a Code Component and give it a name. When opened, there are several tabs. The following code needs to go into the respective tab. 
+In your routine, create a Code Component and give it a name. When opened, there are several tabs. The following codes needs to go into their respective tabs. 
 
 ## Tone Task
 
@@ -23,7 +23,7 @@ This is the tab where the name of the serial port goes.
 # Import the necessary libraries
 import serial
 
-# Open a connection to the serial port (replace 'COM1' with your actual port)
+# Open a connection to the serial port (replace 'COM4' with your actual port)
 ser = serial.Serial('COM4', baudrate=115200)
 
 ```
@@ -39,11 +39,12 @@ stimulus_pulse_ended = FALSE
 Tab: Each Frame
 
 
-This is the chunk of code where most of the specifications in code are written in. For one, `Tone_Task` represents the name of the Sound Component in our routine. Thus the code is saying when the auditory stimuli is present do the following. The part of code inside this if statement is strictly for the trigger information. We created additional if statements that look into the excel file that was used to create this task. In that excel file, there is a column/variable named `Trial_Type` that is made up of the values Deviant and Standard, with the former representing deviant tones (1200 Hz). When a stimulus is a deviant tone, then the trigger code that gets sent through is the number 1, else if it is not a deviant stimulus (meaning it is a standard), then the trigger code that gets sent through is the number 2. 
+This is the chunk of code where most of the modifications for each researcher's study design can be written in. For starters, `Tone_Task` represents the name of the Sound Component in our routine. Therefore, you would want to change this to the name of your Component while keeping the .status that follows (ex: Image_Task.status). The if statements below this correspond to the name of the triggers you want to send to actiChamp. They must be numeric. We are telling PsychoPy specifically that we want our deviant stimuli to be coded in the EEG as the number 1 and our standard stimuli to be coded as the number 2. We can do this by using information already available in the excel sheet created to run the MMN task. One of these columns is named `Trial_Type` and contains the values Deviant or Standard for each cell. Thus, the information from that variable can be used to send the triggers we want to the EEG for later analysis. The remaining portion of the code should be left as is. 
 
 ```
 
 if Tone_Task.status == STARTED and not stimulus_pulse_started:
+
     # Check if the current stimulus is the deviant or standard
     if Trial_Type == 'Deviant':
         trigger_code = '1'  # If it's deviant
