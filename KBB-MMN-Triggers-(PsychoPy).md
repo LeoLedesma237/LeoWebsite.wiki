@@ -1,6 +1,6 @@
-Below is the code for the triggers in the MMN task. Triggers are signals sent by the software -in our case PsychoPy- that give information of the stimulus type and its latency. This is crucial for EEG research that incorporates event related potentials analysis. PsychoPy has code templates available for trigger sending via this link: [Sending triggers via serial port](https://psychopy.org/hardware/serialPortInstr.html). This will function for devices that have a serial port (like we do). 
+Below is the code for the triggers in the MMN task. Triggers are signals sent by software -in our case PsychoPy- that give information of the stimulus type and its latency. This is crucial for EEG research that incorporates event related potentials analysis. PsychoPy has code templates available for trigger sending via this link: [Sending triggers via serial port](https://psychopy.org/hardware/serialPortInstr.html). This will function for devices that have a serial port (like we do). 
 
-Our MMN Task is comprised of three routines that are presented in this order:
+Our MMN Task is comprised of three blocks/routines that are presented in this order:
 
 1) Tone_trial
 2) Speech_trial
@@ -80,7 +80,7 @@ port.close()
 
 Tab: Begin Experiment
 
-Leave this blanked since we already coded this information in the previous task
+Leave this blank since we already coded this information in the previous task
 
 ```
 
