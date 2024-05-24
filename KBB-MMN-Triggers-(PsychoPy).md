@@ -232,7 +232,7 @@ Mk18=Stimulus,S  2,3418,1,0
 
 # Quality Control
 
-Quality control can be done through the .vmrk file and through the .eeg recordings. The things we need to check are the inputs that we coded for initially in the creation of the MMN task [KBB MMN (In depth)](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-MMN-(In-depth)). For example, we created three MMN tasks, each with standard and deviation stimuli, SOA, and trial numbers. All of these inputs must be validated in the outputs from the .eeg and .vmrk files. 
+Quality control can be done through the .vmrk file and through the .eeg recordings. The things we need to check are the inputs that we coded for initially in the creation of the [MMN task](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-MMN-(In-depth)). For example, we created three MMN tasks, each with standard and deviation stimuli, SOA, and trial numbers. All of these inputs must be validated in the outputs from the .eeg and .vmrk files. 
 
 ### Stimulus Type
 
