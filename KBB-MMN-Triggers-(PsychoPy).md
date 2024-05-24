@@ -31,8 +31,8 @@ ser = serial.Serial('COM4', baudrate=115200)
 Tab: Begin Routine
 
 ```
-stimulus_pulse_started = FALSE
-stimulus_pulse_ended = FALSE
+stimulus_pulse_started = False
+stimulus_pulse_ended = False
 
 ```
 
