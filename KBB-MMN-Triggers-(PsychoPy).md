@@ -36,9 +36,10 @@ stimulus_pulse_ended = FALSE
 
 Tab: Each Frame
 
+
+This is the chunk of code where most of the specifications in code are written in. For one, `Tone_Task` represents the name of the Sound Component in our routine. Thus the code is saying when the auditory stimuli is present do the following. The part of code inside this if statement is strictly for the trigger information. We created additional if statements that look into the excel file that was used to create this task. In that excel file, there is a column/variable named `Trial_Type` that is made up the values Deviant and Standard, with the former representing deviant tones (1200 Hz). When a stimulus is a deviant tone, then the trigger code that gets sent through is the number 1, else if it is not a deviant stimulus, then the trigger code that gets sent through is the number 2. 
+
 ```
-
-
 
 if Tone_Task.status == STARTED and not stimulus_pulse_started:
     # Check if the current stimulus is the deviant or standard
@@ -64,7 +65,6 @@ if stimulus_pulse_started and not stimulus_pulse_ended:
         # Mark that the trigger pulse has ended
         stimulus_pulse_ended = True
 
-
 ```
 
-The `Tone_Task.status` represents the name of the component in the routine. For the MMN, we have a Sound Component 
+
