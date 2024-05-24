@@ -181,10 +181,10 @@ if stimulus_pulse_started and not stimulus_pulse_ended:
 
 # Are the triggers sending?
 
-
 ### Visual Inspection
-There are a couple of ways of checking whether the trigger codes are being transmitted as expected. The first and easiest is to open an EEG recording software such as PyCorder or BrainVision Record and physically look at your data. It does not have to be recording- just view your data in real time and see if any triggers are being embedded on to the data. Below is a picture to illustrate this. 
+There are a couple of ways of checking whether the trigger codes are being transmitted as expected. The first and easiest is to open an EEG recording software such as PyCorder or BrainVision Record and physically look at your data. It does not have to be recording- just view your data in real time and see if any triggers are being embedded on to the data. Below is a picture to illustrate this. The blue squares with an R4 underneath are Response Trigger Codes that are being received by BrainVision Recorder in real time. 
 
+![VisualMarkerInspection](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/7ef8f405-f0ce-4947-bcc1-e9617c31d6c2)
 
 ### Text File Inspection
 Another and more thorough way is to record brain activity using one of the softwares just mentioned. Using BrainVision Recorder, saving an EEG file will output three file types:
@@ -193,9 +193,48 @@ Another and more thorough way is to record brain activity using one of the softw
 2) .vhdr
 3) .vmrk
 
-We would be interested in opening the .vmrk file, which can be done with NotePad. Additionally, this information can be read into R using the read.csv function, however, you would have to delete some of the rows in this file to get it to work properly. This text file shows you the order and types of triggers that were received by the software and thus embedded into the EEG data. Additionally, these markers include the latency in milliseconds for each trigger (however you need to multiply this value by 2 if your sample rate is 500 Hz to convert them into this time value). 
+We would be interested in opening the .vmrk file, which can be done with NotePad. Additionally, this information can be read into R using the read.csv function, however, you would have to delete some of the top rows in this file to get it to work properly. This text file shows you the order and types of triggers that were received by the software and thus embedded into the EEG data. Additionally, these markers include the latency for each trigger (however to convert them into milliseconds you need to know your recording's sampling rate). 
 
+Below is an example of what a .vmrk file would look like. Notice there are stimulus (S) and response (R) triggers present. The numbers on the right side give information about the trigger. The first number represents the type of trigger code, for example, when looking at only rows with S, the values are either 1 or 2, which let us know if that stimulus was a deviant (number 1) or a standard (number 2). The numbers that follow it are the latency. To transform these values into milliseconds, they need to be multiplied by 1000 and divided by the sampling rate of the EEG system.  
 
+```
+BrainVision Data Exchange Marker File Version 1.0
+
+[Common Infos]
+Codepage=UTF-8
+DataFile=AllMarkersTest.eeg
+
+[Marker Infos]
+; Each entry: Mk<Marker number>=<Type>,<Description>,<Position in data points>,
+; <Size in data points>, <Channel number (0 = marker is related to all channels)>
+; Fields are delimited by commas, some fields might be omitted (empty).
+; Commas in type or description text are coded as "\1".
+Mk1=New Segment,,1,1,0,20240523231928094356
+Mk2=Response,R  7,2200,1,0
+Mk3=Stimulus,S  2,2200,1,0
+Mk4=Response,R  4,2206,1,0
+Mk5=Response,R  7,2418,1,0
+Mk6=Stimulus,S  2,2418,1,0
+Mk7=Response,R  4,2423,1,0
+Mk8=Response,R  7,2668,1,0
+Mk9=Stimulus,S  2,2668,1,0
+Mk10=Response,R  4,2673,1,0
+Mk11=Response,R  7,2918,1,0
+Mk12=Stimulus,S  2,2918,1,0
+Mk13=Response,R  4,2924,1,0
+Mk14=Response,R  7,3168,1,0
+Mk15=Stimulus,S  1,3168,1,0
+Mk16=Response,R  4,3174,1,0
+Mk17=Response,R  7,3418,1,0
+Mk18=Stimulus,S  2,3418,1,0
+
+```
+
+# Quality Control
+
+Quality control can be done through the .vmrk file and through the .eeg recordings. The things we need to check are the inputs that we coded for initially in the creation of the MMN task [KBB MMN (In depth)](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-MMN-(In-depth)). For example, we created three MMN tasks, each with standard and deviation stimuli, SOA, and trial numbers. All of these inputs must be validated in the outputs from the .eeg and .vmrk files. 
+
+### Stimulus Type
 
 
 
