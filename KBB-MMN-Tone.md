@@ -5,7 +5,7 @@ Below is the MATLAB code used to create the standard and deviant tones used for 
 fs = 44100;
 
 % Set the duration of the tone in seconds
-duration = .75; % 75 ms
+duration = .075; % 75 ms
 
 % Create two time vector
 t = 0:1/fs:duration-1/fs;
