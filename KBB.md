@@ -1,0 +1,12 @@
+This following page is to slowly organize the pages dedicated to KBB related work.
+
+
+## Resting State
+
+## Mismatch Negativity (MMN)
+
+- To learn an overview of the MMN [KBB MMN](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-MMN)
+
+- To lean more in depth about the creation of the MMN [KBB MMN (In depth)](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-MMN-(In-depth))
+
+- To learn about the trigger codes used for the MMN [KBB MMN Triggers (PsychoPy)](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-MMN-Triggers-(PsychoPy))
