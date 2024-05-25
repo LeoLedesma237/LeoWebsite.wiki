@@ -23,3 +23,5 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 
 ## Preprocessing EEG
 
+- Preprocessing resting-state EEG data: [KBB rsEEG Preprocessing](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-rsEEG-Preprocessing)
+
