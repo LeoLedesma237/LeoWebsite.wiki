@@ -9,6 +9,120 @@ We start first by identifying which port name needs to be added into the code. O
 
 The next steps will almost be identical to those in the link mentioned above. [Sending triggers via serial port](https://psychopy.org/hardware/serialPortInstr.html)
 
-There is a clear distinction in this task than is present in the [KBB MMN Triggers (PsychoPy)]()
+
+There is a clear distinction in this task than is present in the [KBB MMN Triggers (PsychoPy)](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-MMN-Triggers-(PsychoPy)) page. The biggest difference comes from this task not being passive- thus we need to also keep track of subject responses throughout the task.
+
+
+## Trigger Bit
+
+When working with software such as BrainVision Recorder, there is an option to check the Digital Port Settings of the amplifier. Doing this will bring up a table that contain eight bits (numbers 0 to 7) that have a corresponding trigger type (Stimulus or Response). This is very important because it limits what numeric values you can utilize in your code to represent either of these trigger types. To make sense of this we first need to learn a little bit of binary.
+
+![TriggerBits](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/ec085b8d-2fe7-4561-aa06-4a8e65838a6d)
+
+## Understanding Binary Numbers
+
+Binary numbers are another way to transfer numeric information by a string of 0's and 1's. Therefore, any number you can think of has a binary number counterpart. To understand how this works, we can create a table below where the first two rows of each column describe the name of the Bit and a corresponding numeric value associated with it. The Bit 0 is associated with the value 1. Bit 1 is equal to the value of Bit 0 x 2 (1 x 2 = 2). Bit 2 is equal to the value of Bit 1 x 2 (2 x 2 = 4), and this same pattern continues until Bit 7. Therefore, each Bit #'s value is the value of the previous Bit x 2. 
+
+To create a binary number, first we need to think of a regular numeric number, such as 6, and then identify which combination of 0's and 1's for each Bit value will create a sum of 6. These 0's and 1's function as coefficients to these Bit values. Thus, if we wanted the number 4 in binary, then we would give zeroes to Bit 7, 6, 5, 4, 3, 1, and 0, and give Bit 2 the value of 1 because 1 x 4  = 1. The same logic would apply to get the number 2, we would give zeroes to Bit 7, 6, 5, 4, 3, 2, and 0, and give Bit 1 the value of 1 because 1 x 2 = 2. Now then, to get the number 6, we would just give Bit 2 and Bit 1 the values of 1 (every other Bit gets zero), which returns the values 4 and 2. These values get added up to make 6. Thus, the binary number of 6 is 00000110 or we can also write 110. Below is a table showing more examples of numbers (green) and how they are expressed in binary.
+
+<img width="437" alt="Binary Table" src="https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/b3d73d5e-4b19-42b4-b559-2db7aad40e33">
+
+ 
+## Binary Numbers and Trigger Bits
+
+For later finish this part.
+
+
+## CPT Task
+
+Tab: Begin Experiment
+
+```
+# Import the necessary libraries
+import serial
+
+# Open a connection to the serial port (replace 'COM4' with your actual port)
+ser = serial.Serial('COM4', baudrate=115200)
+```
+
+Tab: Begin Routine
+
+```
+stimulus_pulse_started = False
+stimulus_pulse_ended = False
+
+response_pulse_started = False
+response_pulse_ended = False
+```
+
+Tab: Each Frame
+
+```
+if image_trial.status == STARTED and not stimulus_pulse_started:
+
+    # Check if the current stimulus is the deviant or standard
+    if Trial_Type_Spec == 'Target_1':
+        trigger_code = '2' 
+        
+    elif Trial_Type_Spec == 'Target_2':
+        trigger_code = '4' 
+        
+    elif Trial_Type_Spec == 'Target_4':
+        trigger_code = '6' 
+    
+    elif Trial_Type_Spec == 'Non-target_1':
+        trigger_code = '1' 
+    
+    elif Trial_Type_Spec == 'Non-target_2':
+        trigger_code = '3'
+    
+    else:
+        trigger_code = '5'
+        
+    # Send the trigger signal
+    win.callOnFlip(ser.write, str.encode(trigger_code))
+    
+    # Record the start time of the trigger pulse
+    stimulus_pulse_start_time = globalClock.getTime()
+    
+    # Mark that the trigger pulse has started
+    stimulus_pulse_started = True
+
+if stimulus_pulse_started and not stimulus_pulse_ended:
+    if globalClock.getTime() - stimulus_pulse_start_time >= 5:
+        # Send the trigger signal to end the pulse
+        win.callOnFlip(ser.write, str.encode('0'))
+        
+        # Mark that the trigger pulse has ended
+        stimulus_pulse_ended = True
+
+
+# code to send the trigger for a response
+if image_trial_response.keys == 'space' and not response_pulse_started:
+    
+    # Mark that the trigger pulse has started
+    response_pulse_started = True
+    
+    # Send the response code
+    ser.write([0x80])
+
+if CPT_ISI.status == FINISHED and not response_pulse_started:
+    
+    # Mark that the trigger pulse has started
+    response_pulse_started = True
+    
+    # Send the response code
+    ser.write([0xA0])
+```
+
+Tab: End Experiment
+
+```
+port.close()
+```
+
+# Are the triggers sending?
+
+
 
 
