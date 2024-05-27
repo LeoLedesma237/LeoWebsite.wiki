@@ -153,7 +153,74 @@ We are most interested in the .vmrk file, which specifically records the types o
 ![vmrk](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/dd17742a-669b-47f2-a32d-df1466078848)
 
 
-## Text File Inspection in R
+# Quality Control: Text File Inspection in R
 
-We can inspect the .vmrk file further by using R. First we will need to make a copy of the file and then delete the rows that come before Mk2, this will make the data into a table format, that can be read nicely into R. 
+We can inspect the .vmrk file further by using R. However, for the file to load in correctly, we must skip the first 12 rows. We can do this by adding it as an argument into the read.csv() function. The file inspection below gives us much more needed information about the task to ensure it is doing what initially was programmed.
+
+The R script below is doing the following. It only looks at the stimuli and response trigger codes of interest. It then calculates the latency of the trial in milliseconds and obtains the subject's reaction time for each trial. Additionally, it reports the number of trials, the counts for each type of stimulus presented, and the latency in milliseconds between trials. The outputs show that everything is working as intended. 
+
+This is a table showing the outputs from the script
+
+
+
+
+```
+# Load in packages
+library(tidyverse)
+library(psych)
+
+# Set the working directory
+setwd("C:/Users/uhonr/Desktop/EEG Testing")
+
+# Load in the data for the markers
+data <- read.csv("CPT - Copy.vmrk", header = F, skip = 12)
+
+# Get to know our data
+dim(data)
+
+# Rename the dataset
+names(data) <- c("Response", "Response.Abv", "Latency", "One", "Zero")
+
+# Remove unnecessary triggers
+data <- data %>%
+  filter(!(Response.Abv %in% c("R  4", "R  7")))
+  
+# Convert Latency into milliseconds by multipying it by 1000 divided by the sampling rate
+sampling.rate = 500
+data$Latency.ms <- data$Latency * 1000/sampling.rate
+
+# Keep the Response.Abv and the Latency.ms Column
+data <- data %>%
+  select(Response.Abv,Latency.ms)
+
+# Pair each stimulus and response trigger
+Stimulus.data <- data[seq(from = 1, to = nrow(data), by = 2),]
+Response.data <- data[seq(from = 2, to = nrow(data), by = 2),]
+
+Paired.data <- cbind(Stimulus.data, Response.data)
+
+# Rename the dataset again
+names(Paired.data) <- c("Stimulus", "S.Latency.ms", "Response", "R.Latency.ms")
+
+# Quality check
+unique(Paired.data$Stimulus)
+unique(Paired.data$Response)
+
+# Take the difference in latency to know trial length
+Paired.data$ReactionTime.ms <- Paired.data$R.Latency.ms - Paired.data$S.Latency.ms
+
+# Create a variable that records time between trials
+Paired.data$Latency.ms.Between.Trials <- c(NA ,Paired.data$S.Latency.ms[2:nrow(Paired.data)] - Paired.data$S.Latency.ms[1:nrow(Paired.data)-1])
+
+# Quality control of Latency between trials by stimulus type
+Paired.data %>%
+  group_by(Stimulus) %>%
+  summarise(Avg.Latency.ms = median(Latency.ms.Between.Trials, na.rm = TRUE))
+
+# Use the describe function to get more information 
+describeBy(Paired.data$Latency.ms.Between.Trials, Paired.data$Stimulus)
+
+# Obtain the count of responses
+table(Paired.data$Response)
+```
 
