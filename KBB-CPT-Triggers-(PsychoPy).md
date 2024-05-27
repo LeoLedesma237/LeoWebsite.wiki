@@ -130,6 +130,30 @@ port.close()
 
 # Are the triggers sending?
 
+## Visual Inspection
+
+Below we can see that there are blue boxes with R's. These indicate that response triggers, either by the pressing of the 'spacebar' or not are both being read by the EEG system. The red boxes indicate stimuli that are presented. Because the stimulus and response triggers overlap, it is difficult to understand exactly which one is being shown, however, their presence is a quick way to test that the signal is being by the EEG (sometimes at least). 
+
+![VisualMarkerInspection2](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/9e714dfb-23ff-4e0d-9628-9a8f863f6a3d)
 
 
+## Text File Inspection
+
+
+The next and more thorough approach is to record EEG data and view its files content. When recording brain data from BrainVision Recorder, three separate files are created. They are the following:
+
+1. .eeg
+2. .vhdr
+3. .vmrk
+
+
+We are most interested in the .vmrk file, which specifically records the types of triggers, their order of appearance, and their latency. Below is an image of the layout of the .vmrk file. We can see that there are triggers associated with the stimulus (S) and with the response (R). The S 4 indicates a target trial with an IS of two seconds, the R 12 represents the subject pressed the spacebar. R 4 represents when the spacebar can be pressed and R 7 represents when the spacebar can no longer be pressed (because that trial has ended). The response trigger R 14 appears when the spacebar was not pressed for that trial. These responses do not code for whether the trial was correct or not- but that can be determined in later stages of preprocessing. 
+
+
+![vmrk](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/dd17742a-669b-47f2-a32d-df1466078848)
+
+
+## Text File Inspection in R
+
+We can inspect the .vmrk file further by using R. First we will need to make a copy of the file and then delete the rows that come before Mk2, this will make the data into a table format, that can be read nicely into R. 
 
