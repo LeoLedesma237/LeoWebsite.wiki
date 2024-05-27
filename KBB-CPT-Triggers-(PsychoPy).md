@@ -159,9 +159,29 @@ We can inspect the .vmrk file further by using R. However, for the file to load 
 
 The R script below is doing the following. It only looks at the stimuli and response trigger codes of interest. It then calculates the latency of the trial in milliseconds and obtains the subject's reaction time for each trial. Additionally, it reports the number of trials, the counts for each type of stimulus presented, and the latency in milliseconds between trials. The outputs show that everything is working as intended. 
 
-This is a table showing the outputs from the script
+This frequency of stimulus and response triggers add up to 360 respectively. 
 
+| Trigger    | Frequency    |
+| ---------- |:------------:| 
+| S 1        | 12           | 
+| S 2        | 108          |  
+| S 3        | 12           |  
+| S 4        | 108          | 
+| S 5        | 12           |  
+| S 6        | 108          |  
+| R 12       | 334          |  
+| R 14       | 26           |  
 
+The median latency in ms between trials is below. This is as expected since they represent the coded ISI (1, 2, or 4 seconds) plus the duration of the stimulus (250 ms).
+
+| Trigger    | Avg Latency ms|
+| ---------- |:-------------:| 
+| S 1        | 1250          | 
+| S 2        | 1250          |  
+| S 3        | 2250          |  
+| S 4        | 2250          | 
+| S 5        | 4250          |  
+| S 6        | 4250          |  
 
 
 ```
@@ -219,6 +239,9 @@ Paired.data %>%
 
 # Use the describe function to get more information 
 describeBy(Paired.data$Latency.ms.Between.Trials, Paired.data$Stimulus)
+
+# Obtain the count of stimuli
+table(Paired.data$Stimulus)
 
 # Obtain the count of responses
 table(Paired.data$Response)
