@@ -184,6 +184,8 @@ The median latency in ms between trials is below. This is as expected since they
 | S 6        | 4250          |  
 
 
+This R script should work on any .vmrk file specifically for the CPT. It will only work as intended if the full EEG recording session was completed. 
+
 ```
 # Load in packages
 library(tidyverse)
