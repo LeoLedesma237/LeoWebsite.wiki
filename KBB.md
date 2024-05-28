@@ -3,7 +3,7 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 
 ## Screening
 
-_ A general summary of the scripts below and what they are doing:
+- A general summary of the scripts below and what they are doing:
 
 - An overview of the CFM2-4 and Bierbeck Epilepsy Scoring:
 
