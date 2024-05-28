@@ -364,25 +364,12 @@ CFM2_4$epilepsy <- unlist(epilepsy)
 To be assigned a DD status in accordance with the grant, a child must have at least some difficulty in one of the CFM domains (not including physical) and/or positive for epilepsy. This variable will label children as 'Yes' for having DD if they meet the criteria or 'No' if they do not.
 
 ```
-KBB_DD_status <- list()
-
-for(ii in 1:nrow(CFM2_4)) {
-  
-  if(CFM2_4$epilepsy[ii] == "Yes") {
-    KBB_DD_status[[ii]] <- "Yes"
-    
-  } else if(CFM2_4$KBB_DD_at_some[ii] != "No difficulty") {
-    
-    KBB_DD_status[[ii]] <- "Yes"
-  } else {
-    
-    KBB_DD_status[[ii]] <- "No"
-  }
-  
-}
-
-# Add this variable back into the 
-CFM2_4$KBB_DD_status <- unlist(KBB_DD_status)
+CFM2_4 <- CFM2_4 %>%
+  mutate(KBB_DD_status = case_when(
+    epilepsy == "Yes" ~ "Yes",
+    KBB_DD_at_some != "No difficulty" ~ "Yes",
+    TRUE ~ "No"
+  ))
 ```
 
 ## Part 8: Exclusion status (KBB_CFM)
