@@ -385,46 +385,59 @@ for(ii in 1:nrow(CFM2_4)) {
 CFM2_4$KBB_DD_status <- unlist(KBB_DD_status)
 ```
 
-## Part 8: Exclusion status
+## Part 8: Exclusion status (KBB_CFM)
 
+There are two different exclusion criteria, each corresponding to whether a child has DD or not. 
+
+DD Exclusion: Have at least one 'Cannot at all' for a physical related question
+
+Non-DD Exclusion: Have at least one 'Some difficulty' or more for a physical related question
+
+Ideally we are not interested in children that have physical disabilities, however, children with cognitive/behavioral difficulties will tend to have physical difficulties. Therefore, as long as their physical disability does not make testing too difficult (e.g. not being blind, deaf, or immobile) then they can be recruited as DD. For our non-DD children, we want them to have 'No difficulty' for every question asked. 
+
+The first chunk of the code will create a variable that identifies the severity of difficulty for the physical questions- specifically we are interested in those that are 'Cannot at all'. The next part of the code will take into account the child's DD/non-DD status and then label them as excluded or not ('Yes' or 'No') based on the severity of their physical disability if any.
 
 ```
 # Extract only the sensory questions
-CFM2_4_exclusion_questions <- CFM2_4 %>%
+CFM2_4_physical_questions <- CFM2_4 %>%
   select(CF3_Seeing,
          CF6_Hearing,
          CF10_Walking,
          CF11_Fine_Motor)
 
 # Some data cleaning
-CFM2_4_exclusion_questions[is.na(CFM2_4_exclusion_questions)] <- "No difficulty"
-
+CFM2_4_physical_questions[is.na(CFM2_4_physical_questions)] <- "No difficulty"
 
 # Create a for loop to obtain the rows that have "Cannot at all" for sensory or motor difficulties
-exclusion_list <- list()
+physical_difficulty_type <- list()
 
-for(ii in 1:nrow(CFM2_4_exclusion_questions)) {
-  current_row <- CFM2_4_exclusion_questions[ii,]
+for(ii in 1:nrow(CFM2_4_physical_questions)) {
+  current_row <- CFM2_4_physical_questions[ii,]
   
   if(any(current_row == "Cannot at all")) {
-    exclusion_list[[ii]] <- "Cannot at all"
+    physical_difficulty_type[[ii]] <- "Cannot at all"
     
   } else if (any(current_row == "A lot of Difficulty")){
-    exclusion_list[[ii]] <- "A lot of Difficulty"
+    physical_difficulty_type[[ii]] <- "A lot of Difficulty"
     
   } else if (any(current_row == "Some Difficulty")) {
-    exclusion_list[[ii]] <- "Some Difficulty"
+    physical_difficulty_type[[ii]] <- "Some Difficulty"
     
   } else {
-    exclusion_list[[ii]] <- "No difficulty"
+    physical_difficulty_type[[ii]] <- "No difficulty"
     
   }
   
 }
 
 
-CFM2_4$sen_mot_severity <- unlist(exclusion_list)
+CFM2_4$physical_difficulty_type <- unlist(physical_difficulty_type)
 
+# Create an exclusion variable
 CFM2_4 <- CFM2_4 %>%
-  mutate(sen_mot_difficulty = ifelse(sen_mot_severity == "No difficulty", "No", "Yes"))
+  mutate(Excluded = case_when(
+    KBB_DD_status == "Yes" & physical_difficulty_type == "Cannot at all" ~ "Yes",
+    KBB_DD_status == "No" & physical_difficulty_type != "No difficulty" ~ "Yes",
+    TRUE ~ "No"
+  ))
 ```
