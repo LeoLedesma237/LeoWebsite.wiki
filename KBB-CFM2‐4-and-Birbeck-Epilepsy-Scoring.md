@@ -311,4 +311,80 @@ CFM2_4$KBB_CFM_DD_type <- KBB_CFM_DD_type_list %>% unlist()
 
 ## Part 6: Scoring Epilepsy
 
-The Birbeck Epilepsy Questionnaire is comprised of 12 questions. T
+The Birbeck Epilepsy Questionnaire is comprised of 12 questions, each has a binary response (0 = negative; 1 = positive). The first 9 questions ask about an experience that could be likely to be explained by epilepsy. Thus, if at least one of the first 9 questions is answered with positive then the child is likely to have epilepsy.
+
+However, there are an additional 3 questions asked related to the frequency and whether the above occurred during an illness. If any of these three questions are responses with positive then the child will not be given the label of epilepsy.
+
+Therefore, for a child to have epilepsy according to this screener, the need to have at least one positive for the first 9 questions and only negative for the last 3 questions.
+
+```
+epilepsy_positive_questions <- CFM2_4 %>%
+  select(E1,
+         E2,
+         E3,
+         E4,
+         E5,
+         E6,
+         E7,
+         E8,
+         E9)
+
+epilepsy_negative_questions <- CFM2_4 %>%
+  select(EN10,
+         EN11,
+         EN12)
+
+# Any NA's present convert them into 0's
+epilepsy_positive_questions[is.na(epilepsy_positive_questions)] <- 0
+epilepsy_negative_questions[is.na(epilepsy_negative_questions)] <- 0
+
+# Score if epilepsy is present or not
+
+epilepsy <- list()
+
+for (ii in 1:nrow(epilepsy_positive_questions)) {
+  if(any(epilepsy_positive_questions[ii,] > 0)) {
+    if (any(epilepsy_negative_questions[ii,] == 1)) {
+      epilepsy[[ii]] <- "No"
+    } else {
+      epilepsy[[ii]] <- "Yes"
+    }
+  } else {
+    epilepsy[[ii]] <- "No"
+  }
+}
+
+# Add this back to the screener
+CFM2_4$epilepsy <- unlist(epilepsy)
+
+```
+
+## Part 7: Creating our final KBB DD status
+
+To be assigned a DD status in accordance with the grant, a child must have at least some difficulty in one of the CFM domains (not including physical) and/or positive for epilepsy. This variable will label children as 'Yes' for having DD if they meet the criteria or 'No' if they do not.
+
+```
+KBB_DD_status <- list()
+
+for(ii in 1:nrow(CFM2_4)) {
+  
+  if(CFM2_4$epilepsy[ii] == "Yes") {
+    KBB_DD_status[[ii]] <- "Yes"
+    
+  } else if(CFM2_4$KBB_DD_at_some[ii] != "No difficulty") {
+    
+    KBB_DD_status[[ii]] <- "Yes"
+  } else {
+    
+    KBB_DD_status[[ii]] <- "No"
+  }
+  
+}
+
+# Add this variable back into the 
+CFM2_4$KBB_DD_status <- unlist(KBB_DD_status)
+```
+
+## Part 8: Exclusion status
+
+
