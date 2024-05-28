@@ -355,7 +355,7 @@ for (ii in 1:nrow(epilepsy_positive_questions)) {
 }
 
 # Add this back to the screener
-CFM2_4$epilepsy <- unlist(epilepsy)
+CFM2_4$Epilepsy <- unlist(epilepsy)
 
 ```
 
@@ -418,13 +418,13 @@ for(ii in 1:nrow(CFM2_4_physical_questions)) {
 }
 
 
-CFM2_4$physical_difficulty_type <- unlist(physical_difficulty_type)
+CFM2_4$Physical_difficulty_type <- unlist(physical_difficulty_type)
 
 # Create an exclusion variable
 CFM2_4 <- CFM2_4 %>%
   mutate(Excluded = case_when(
-    KBB_DD_status == "Yes" & physical_difficulty_type == "Cannot at all" ~ "Yes",
-    KBB_DD_status == "No" & physical_difficulty_type != "No difficulty" ~ "Yes",
+    KBB_DD_status == "Yes" & Physical_difficulty_type == "Cannot at all" ~ "Yes",
+    KBB_DD_status == "No" & Physical_difficulty_type != "No difficulty" ~ "Yes",
     TRUE ~ "No"
   ))
 ```
