@@ -1,6 +1,19 @@
 This following page is to slowly organize the pages dedicated to KBB related work.
 
 
+## Screening
+
+_ A general summary of the scripts below and what they are doing:
+
+- An overview of the CFM2-4 and Bierbeck Epilepsy Scoring:
+
+- An overview of the CFM5-17 and Bierbeck Epilepsy Scoring:
+
+- An overview of both scored screeners being matched:
+
+
+
+
 ## Resting State
 
 - To learn an overview of rsEEG [KBB Resting-state EEG](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-Resting%E2%80%90state-EEG)
