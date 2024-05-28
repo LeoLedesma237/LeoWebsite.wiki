@@ -170,3 +170,15 @@ CFM2_4.CFM.labeled <- CFM2_4.HOH.ID %>%
          CF16_Controlling_Behavior = difficulty_type_fun(CF16))
 
 ```
+
+## Part 4: Scoring developmental DD from the CFM responses
+
+The section of the code labels a child by what their DD status according to the CFM. It could be as follows:
+
+1) No difficulty (No DD)
+2) Some Difficulty (DD)
+3) A lot of Difficulty (DD)
+4) Cannot at all (DD)
+
+
+
