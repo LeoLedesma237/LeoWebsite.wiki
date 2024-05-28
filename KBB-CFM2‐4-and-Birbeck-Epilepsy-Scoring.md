@@ -388,3 +388,43 @@ CFM2_4$KBB_DD_status <- unlist(KBB_DD_status)
 ## Part 8: Exclusion status
 
 
+```
+# Extract only the sensory questions
+CFM2_4_exclusion_questions <- CFM2_4 %>%
+  select(CF3_Seeing,
+         CF6_Hearing,
+         CF10_Walking,
+         CF11_Fine_Motor)
+
+# Some data cleaning
+CFM2_4_exclusion_questions[is.na(CFM2_4_exclusion_questions)] <- "No difficulty"
+
+
+# Create a for loop to obtain the rows that have "Cannot at all" for sensory or motor difficulties
+exclusion_list <- list()
+
+for(ii in 1:nrow(CFM2_4_exclusion_questions)) {
+  current_row <- CFM2_4_exclusion_questions[ii,]
+  
+  if(any(current_row == "Cannot at all")) {
+    exclusion_list[[ii]] <- "Cannot at all"
+    
+  } else if (any(current_row == "A lot of Difficulty")){
+    exclusion_list[[ii]] <- "A lot of Difficulty"
+    
+  } else if (any(current_row == "Some Difficulty")) {
+    exclusion_list[[ii]] <- "Some Difficulty"
+    
+  } else {
+    exclusion_list[[ii]] <- "No difficulty"
+    
+  }
+  
+}
+
+
+CFM2_4$sen_mot_severity <- unlist(exclusion_list)
+
+CFM2_4 <- CFM2_4 %>%
+  mutate(sen_mot_difficulty = ifelse(sen_mot_severity == "No difficulty", "No", "Yes"))
+```
