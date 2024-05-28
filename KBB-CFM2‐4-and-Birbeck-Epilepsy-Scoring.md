@@ -428,3 +428,17 @@ CFM2_4 <- CFM2_4 %>%
     TRUE ~ "No"
   ))
 ```
+
+## Part 9: Saving the data
+
+```
+# Set working directory to save the data
+setwd("~/KBB_new_2/1_screener/processed_data")
+
+# Save the data
+write.csv(CFM2_4, file = "CFM2_4_clean.csv")
+
+```
+
+# Quality Control
+
