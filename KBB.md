@@ -5,9 +5,9 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 
 - A general summary of the scripts below and what they are doing:
 
-- An overview of the CFM2-4 and Bierbeck Epilepsy Scoring: [KBB CFM2-4 and Birbeck Scoring](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-CFM2%E2%80%904-and-Birbeck-Epilepsy-Scoring)
+- In depth CFM2-4 and Bierbeck Epilepsy Scoring: [KBB CFM2-4 and Birbeck Scoring](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-CFM2%E2%80%904-and-Birbeck-Epilepsy-Scoring)
 
-- An overview of the CFM5-17 and Bierbeck Epilepsy Scoring: [KBB CFM5-17 and Birbeck Scoring](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-CFM5%E2%80%9017-and-Birbeck-Epilepsy-Scoring)
+- In depth CFM5-17 and Bierbeck Epilepsy Scoring: [KBB CFM5-17 and Birbeck Scoring](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-CFM5%E2%80%9017-and-Birbeck-Epilepsy-Scoring)
 
 - An overview of both scored screeners being matched:
 
