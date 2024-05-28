@@ -111,7 +111,7 @@ CFM2_4.HOH.ID <- CFM2_4.cleaned.date %>%
                         HOH_Date_of_Birth),
          Child_ID = paste(Child_First_Name,
                           Child_Last_Name,
-                          Child_age,
+                          Child_Date_of_Birth,
                           Child_Gender))
 ```
 
@@ -309,6 +309,6 @@ CFM2_4$KBB_CFM_DD_type <- KBB_CFM_DD_type_list %>% unlist()
 
 ```
 
-Part 6: Scoring Epilepsy
+## Part 6: Scoring Epilepsy
 
-
+The Birbeck Epilepsy Questionnaire is comprised of 12 questions. T
