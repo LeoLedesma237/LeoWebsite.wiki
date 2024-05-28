@@ -184,6 +184,8 @@ The type of DD label that is give is based on the severity, with the most severe
 
 **Disclaimer:** For our KBB study, we are interested in difficulties that are cognitive or behavioral- thus children with physical difficulties only will **not** be counted as DD (variable = KBB_CFM_DD). However, they will be counted as DD for another variable that will also be introduced into the dataset (variable = CFM_DD). 
 
+Lastly, to make a clear distinction between DD and non-DD in the children, we will introduced an at least 'Some Difficulty' variable into the dataset. 
+
 ```
 # Function to score difficulty type or status
 CFM_opr_fun <- function(...) {
@@ -224,6 +226,89 @@ CFM2_4 <- CFM2_4 %>%
                               CF14_Learning,
                               CF15_Playing,
                               CF16_Controlling_Behavior))
+
+# At least some difficulty
+CFM2_4 <- CFM2_4 %>%
+  mutate(CFM_DD_at_some = ifelse(CFM_DD == "No difficulty",CFM_DD,"Some Difficulty"))
+
+CFM2_4 <- CFM2_4 %>%
+  mutate(KBB_CFM_DD_at_some = ifelse(KBB_CFM_DD == "No difficulty",KBB_CFM_DD,"Some Difficulty")) 
+
 ```
+
+## Part 5: Listing all difficulties into one variable
+
+It might be difficulty to scan each column for each row to identify which difficulty a child has. An easier way is to have one column where each question that at least some difficulty was reported is present. The code below, while not pretty nor easy to interpret, does the following using for loops. It does this for both the CFM definition of DD and the KBB CFM definition of DD.
+
+
+```
+# First for CFM questions 
+CFM_data <- CFM2_4 %>% select(CF3_Seeing,
+                              CF6_Hearing,
+                              CF10_Walking,
+                              CF11_Fine_Motor,
+                              CF12_Understanding,
+                              CF13_Communicating,
+                              CF14_Learning,
+                              CF15_Playing,
+                              CF16_Controlling_Behavior)
+
+
+CFM_data[is.na(CFM_data)] <- "No difficulty"
+
+CFM_DD_type_list <- list()
+for(ii in 1:nrow(CFM_data)) {
+  current_row <- CFM_data[ii,]
+  current_row_name <- names(current_row)
+  current_CFM_DD_type_list <- list()
+  
+  for(iii in 1:length(current_row)) {
+    
+    if(current_row[[iii]] != "No difficulty") {
+      
+      current_CFM_DD_type_list[[iii]] <- current_row_name[iii]
+      
+    } 
+    
+    
+  }
+  CFM_DD_type_list[[ii]] <- paste(current_CFM_DD_type_list %>% unlist(), collapse="; ")
+}
+
+CFM2_4$CFM_DD_type <- CFM_DD_type_list %>% unlist()
+
+# Next for how KBB is operationalizing it 
+KBB_CFM_data <- CFM2_4 %>% select(CF12_Understanding,
+                              CF13_Communicating,
+                              CF14_Learning,
+                              CF15_Playing,
+                              CF16_Controlling_Behavior)
+
+
+KBB_CFM_data[is.na(KBB_CFM_data)] <- "No difficulty"
+
+KBB_CFM_DD_type_list <- list()
+for(ii in 1:nrow(KBB_CFM_data)) {
+  current_row <- KBB_CFM_data[ii,]
+  current_row_name <- names(current_row)
+  current_KBB_CFM_DD_type_list <- list()
+  
+  for(iii in 1:length(current_row)) {
+    
+    if(current_row[[iii]] != "No difficulty") {
+      
+      current_KBB_CFM_DD_type_list[[iii]] <- current_row_name[iii]
+      
+    } 
+    
+  }
+  KBB_CFM_DD_type_list[[ii]] <- paste(current_KBB_CFM_DD_type_list %>% unlist(), collapse="; ")
+}
+
+CFM2_4$KBB_CFM_DD_type <- KBB_CFM_DD_type_list %>% unlist()
+
+```
+
+Part 6: Scoring Epilepsy
 
 
