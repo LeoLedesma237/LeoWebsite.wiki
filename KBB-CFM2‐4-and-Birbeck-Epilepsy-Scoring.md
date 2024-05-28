@@ -1,15 +1,19 @@
 # Overview
 
-The following R script has been broken down to several parts to give quick overviews of how the data is being transformed. The original raw data contains information about the following:
+The function of this R script is to clean and score information from the CFM2-4 and the Bierbeck Epilepsy Questionnaire. The R script is broken down into chunks so it is easier to read and document. There are 9 parts to this script:
 
-- Location of where the data was collected from GPS units and Village
-- Information about the data collector
-- Information about the family such as head of household and respondent
-- Demographic information about the child
-- Responses for the 16 CFM Questions
-- Responses for the 12 Birbeck Epilepsy Questions
+- Part 1: General data cleaning
+- Part 2: Creating Screener ID's (for HOH and children)
+- Part 3: Transforming numeric values into strings
+- Part 4: Scoring DD from the CFM
+- Part 5: Creating one variable for all CFM difficulties
+- Part 6: Scoring Epilepsy
+- Part 7: Creating a KBB DD status (from CFM + Bierbeck)
+- Part 8: Creating an Exclusion status
+- Part 9: Saving the data
 
-**Goal:** Clean and score the data to make it more interpretable for each child screened. 
+There is also a **Quality Control** section where visual data inspection confirms the code from these chunks are functioning as intended.
+
 
 ## Part 1: General data cleaning
 
