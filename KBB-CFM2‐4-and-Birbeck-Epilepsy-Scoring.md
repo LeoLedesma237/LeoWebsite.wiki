@@ -121,22 +121,22 @@ There are up to 16 questions that could be asked from the CFM2-4 (this means not
 
 We will be changing these numeric values to these strings mentioned. Below are the questions asked and what their possible responses are (2 for binary responses; 4 for four responses):
 
-CF1: wearing glasses (2)
-CF2: difficulty seeing while wearing glasses (4; not asked universally)
-CF3: difficulty seeing (4)
-CF4: using a hearing aid (2)
-CF5: difficulty hearing while using a hearing aid (4; not asked universally)
-CF6: difficulty hearing (4)
-CF7: uses assistive equipment for walking (2)
-CF8: difficulty walking *without* using assistive equipment (4; not asked universally)
-CF9: difficulty walking *while* using assistive equipment (4; not asked universally) 
-CF10: difficulty walking (4)
-CF11: difficulty picking objects (4)
-CF12: difficulty understanding (4)
-CF13: difficulty being understood (4)
-CF14: difficulty learning (4)
-CF15: difficulty playing (4)
-CF16: difficulty with aggressive behaviors (4)
+- CF1: wearing glasses (2)
+- CF2: difficulty seeing while wearing glasses (4; not asked universally)
+- CF3: difficulty seeing (4)
+- CF4: using a hearing aid (2)
+- CF5: difficulty hearing while using a hearing aid (4; not asked universally)
+- CF6: difficulty hearing (4)
+- CF7: uses assistive equipment for walking (2)
+- CF8: difficulty walking *without* using assistive equipment (4; not asked universally)
+- CF9: difficulty walking *while* using assistive equipment (4; not asked universally) 
+- CF10: difficulty walking (4)
+- CF11: difficulty picking objects (4)
+- CF12: difficulty understanding (4)
+- CF13: difficulty being understood (4)
+- CF14: difficulty learning (4)
+- CF15: difficulty playing (4)
+- CF16: difficulty with aggressive behaviors (4)
 
 
 ```
@@ -180,5 +180,50 @@ The section of the code labels a child by what their DD status according to the 
 3) A lot of Difficulty (DD)
 4) Cannot at all (DD)
 
+The type of DD label that is give is based on the severity, with the most severe reporting determining the status type. Thus, if a child has many reported 'Some Difficulty' but one reported 'Cannot at all', then they will be labeled as 'Cannot at all'. A child needs some type of difficulty in at least one domain for them to be classified as having DD according to the CFM. 
+
+**Disclaimer:** For our KBB study, we are interested in difficulties that are cognitive or behavioral- thus children with physical difficulties only will **not** be counted as DD (variable = KBB_CFM_DD). However, they will be counted as DD for another variable that will also be introduced into the dataset (variable = CFM_DD). 
+
+```
+# Function to score difficulty type or status
+CFM_opr_fun <- function(...) {
+  
+  pmap_chr(list(...), function(...) {
+    if ("Cannot at all" %in% c(...)) {
+      return("Cannot at all")
+      
+    } else if ("A lot of Difficulty" %in% c(...)) {
+      return("A lot of Difficulty")
+      
+    } else if ("Some Difficulty" %in% c(...)) {
+      return("Some Difficulty")
+      
+    } else {
+      return("No difficulty")
+    }
+  })
+}
+
+# Add this variable using the criteria for the CFM definition of DD
+CFM2_4 <- CFM2_4.CFM.labeled %>%
+  mutate(CFM_DD = CFM_opr_fun(CF3_Seeing, 
+                              CF6_Hearing, 
+                              CF10_Walking, 
+                              CF11_Fine_Motor,
+                              CF12_Understanding,
+                              CF13_Communicating,
+                              CF14_Learning,
+                              CF15_Playing,
+                              CF16_Controlling_Behavior))
+
+
+# Add this variable using the criteria for the KBB definition of DD
+CFM2_4 <- CFM2_4 %>%
+  mutate(KBB_CFM_DD = CFM_opr_fun(CF12_Understanding,
+                              CF13_Communicating,
+                              CF14_Learning,
+                              CF15_Playing,
+                              CF16_Controlling_Behavior))
+```
 
 
