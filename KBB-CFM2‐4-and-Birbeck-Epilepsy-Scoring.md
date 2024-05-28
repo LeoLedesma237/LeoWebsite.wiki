@@ -99,3 +99,74 @@ age_weeks <- round(as.numeric(difftime(doe, dob, units = "weeks"))/52,1)
 age <- age_weeks/52
 CFM2_4.cleaned.date$Child_age <- round(age,1)
 ```
+
+## Part 2: Creating Screener IDs
+
+In further down processing scripts, we will need to keep track of which child is which. This is very important for the matching stage. Additionally, the children will need to be matched with other children that are within the same household. Thus, we will need to create a variable that function as this. We will create screener IDs for the households and for each child.
+
+```
+CFM2_4.HOH.ID <- CFM2_4.cleaned.date %>%
+  mutate(HOH_ID = paste(HOH_First_Name, 
+                        HOH_Last_Name, 
+                        HOH_Date_of_Birth),
+         Child_ID = paste(Child_First_Name,
+                          Child_Last_Name,
+                          Child_age,
+                          Child_Gender))
+```
+
+## Part 3: Transforming numeric value responses back to characters
+
+There are up to 16 questions that could be asked from the CFM2-4 (this means not everyone gets asked the same number of questions). Some of these questions have binary responses (0 = No; 1 = Yes), but the majority have four possible responses (1 = No Difficulty; 2 = Some Difficulty; 3 = A lot of Difficulty; 4 = Cannot at All). The questions not asked universally are the ones related to resources for their physical disability. 
+
+We will be changing these numeric values to these strings mentioned. Below are the questions asked and what their possible responses are (2 for binary responses; 4 for four responses):
+
+CF1: wearing glasses (2)
+CF2: difficulty seeing while wearing glasses (4; not asked universally)
+CF3: difficulty seeing (4)
+CF4: using a hearing aid (2)
+CF5: difficulty hearing while using a hearing aid (4; not asked universally)
+CF6: difficulty hearing (4)
+CF7: uses assistive equipment for walking (2)
+CF8: difficulty walking *without* using assistive equipment (4; not asked universally)
+CF9: difficulty walking *while* using assistive equipment (4; not asked universally) 
+CF10: difficulty walking (4)
+CF11: difficulty picking objects (4)
+CF12: difficulty understanding (4)
+CF13: difficulty being understood (4)
+CF14: difficulty learning (4)
+CF15: difficulty playing (4)
+CF16: difficulty with aggressive behaviors (4)
+
+
+```
+# Changing binary responses to strings 
+CFM2_4.HOH.ID <- CFM2_4.HOH.ID %>%
+  mutate(glasses = ifelse(CF1 == 1, "Yes", "No"),
+         hearing.aid = ifelse(CF4 == 1, "Yes", "No"),
+         walking.equipment = ifelse(CF7 == 1, "Yes", "No"))
+
+# Create a function to change numeric values to the associate difficulty severity
+difficulty_type_fun <- function(value) {
+  case_when(
+    value == 1 ~ "No difficulty",
+    value == 2 ~ "Some Difficulty",
+    value == 3 ~ "A lot of Difficulty",
+    value == 4 ~ "Cannot at all",
+    TRUE ~ as.character(value)
+  )
+}
+
+# Create new variables with these labels
+CFM2_4.CFM.labeled <- CFM2_4.HOH.ID %>%
+  mutate(CF3_Seeing = difficulty_type_fun(CF3),
+         CF6_Hearing = difficulty_type_fun(CF6),
+         CF10_Walking = difficulty_type_fun(CF10),
+         CF11_Fine_Motor = difficulty_type_fun(CF11),
+         CF12_Understanding = difficulty_type_fun(CF12),
+         CF13_Communicating = difficulty_type_fun(CF13),
+         CF14_Learning = difficulty_type_fun(CF14),
+         CF15_Playing = difficulty_type_fun(CF15),
+         CF16_Controlling_Behavior = difficulty_type_fun(CF16))
+
+```
