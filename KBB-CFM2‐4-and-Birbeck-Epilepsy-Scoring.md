@@ -99,7 +99,7 @@ CFM2_4.cleaned.date <- CFM2_4.removed.variables %>%
 dob <- ymd(CFM2_4.cleaned.date$Child_Date_of_Birth)
 doe <- ymd(CFM2_4.cleaned.date$Date_of_Evaluation)
 
-age_weeks <- round(as.numeric(difftime(doe, dob, units = "weeks"))/52,1)
+age_weeks <- as.numeric(difftime(doe, dob, units = "weeks"))
 age <- age_weeks/52
 CFM2_4.cleaned.date$Child_age <- round(age,1)
 ```
