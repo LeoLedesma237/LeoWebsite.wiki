@@ -446,3 +446,42 @@ write.csv(CFM2_4, file = "CFM2_4_clean.csv")
 
 # Quality Control
 
+These codes below can be added to the bottom of the main script but should be removed after testing. 
+
+## DD Status
+
+We need to verify that the code above was able to assign a DD status correctly. To check for this, we can create a smaller dataset of the one above that includes all questions from the CFM2_4, the Bierbeck Epilepsy Questionnaire questions, and the KBB_DD_status. Additionally, we can incorporate KBB_CFM_DD_type, which stores all reported difficulties into one variable.
+
+
+After visual inspection, the DD status children majorly had at least one report difficulty for a CFM question, a couple had epilepsy only, and a couple had both epilepsy and KBB CFM DD difficulties.
+
+```
+CFM2_4 %>%
+  select(CF3_Seeing:CF16_Controlling_Behavior, Epilepsy, KBB_CFM_DD_type, KBB_DD_status) %>%
+  filter(KBB_DD_status == "Yes") %>%
+  view()
+
+CFM2_4 %>%
+  select(CF3_Seeing:CF16_Controlling_Behavior, Epilepsy, KBB_DD_status) %>%
+  filter(KBB_DD_status == "No") %>%
+  view()
+
+``` 
+
+## Exclusion Status
+
+Now that we are certain the DD status was given correctly, we can check if the exclusion status was also assigned correctly. We can split the data into DD status and see if each were excluded or not correctly.
+
+After visual inspection, it seems to be working as inspected. It is for excluded non-DD since there were cases of non-DD having some difficulty for physical domains. For DD, no one was excluded (as of this time running the code). This is because no one had 'Cannot at all'
+
+```
+CFM2_4 %>%
+  select(CF3_Seeing:CF11_Fine_Motor,  KBB_DD_status, Excluded) %>%
+  filter(KBB_DD_status == "Yes") %>%
+  view()
+
+CFM2_4  %>%
+  select(CF3_Seeing:CF11_Fine_Motor,  KBB_DD_status, Excluded) %>%
+  filter(KBB_DD_status == "No") %>%
+  view()
+```
