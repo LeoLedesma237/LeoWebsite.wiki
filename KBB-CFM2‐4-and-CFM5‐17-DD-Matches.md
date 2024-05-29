@@ -183,6 +183,93 @@ Not.Excluded.Children.Mapped <- Not.Excluded.Children.Nested %>%
 HOH.Matches <- Not.Excluded.Children.Mapped[do.call(c,Not.Excluded.Children.Mapped$matches),]
 ```
 
-## Part 5: Matching biological siblings by age
+## Part 5: Matching potentially biological siblings by age
+
+The code below is pretty difficult to interpret. Essentially, it is taking potentially biological siblings (in reality just children within HOH) and is matching a DD child to a non-DD child while prioritizing those closet in age to each other. All children that were matched are present below. 
+
+```
+# Create two lists
+matched_names_per_household_DD_small <- list()
+matched_names_per_household_noDD_small <- list()
+
+# Match by closest of age
+for(i in 1:nrow(HOH.Matches)) {
+  
+  current_eligible_household <- HOH.Matches$data[[i]]
+  dd_df <- current_eligible_household %>% filter(KBB_DD_status == "Yes")
+  nodd_df <- current_eligible_household %>% filter(KBB_DD_status == "No")
+  
+  dd_df <- dd_df %>%
+    select(DD_Child = Child_ID,
+           Child_age)
+  
+  
+  nodd_df <- nodd_df %>%
+    select(nonDD_Child= Child_ID,
+           Child_age)
+  
+  DD_small_matched_names <- list()
+  noDD_small_matched_names <- list()
+  
+  
+  if(nrow(nodd_df) < nrow(dd_df)) {
+    for (ii in 1:nrow(nodd_df)) {
+      # Returns the observation of the DD child that is aged closest to noDD in que
+      DD_match <- dd_df[which.min(abs(dd_df$Child_age - nodd_df$Child_age[ii])), ] #needs ii
+      DD_match_no_age <- DD_match %>% select(-Child_age)
+      
+      # Returns the noDD child in que
+      noDD_match <- nodd_df[ii,] # needs ii
+      noDD_match_no_age <- noDD_match %>% select(-Child_age)
+      
+      # Convert into one observation
+      Final_match <- cbind(noDD_match_no_age,DD_match_no_age)
+      noDD_small_matched_names[[ii]] <- Final_match
+      
+      
+      # Remove the DD child chose for matching from the DD pool
+      dd_df <- dd_df[-which(dd_df$DD_Child == Final_match$DD_Child), ]
+      
+    }
+  } else if (nrow(nodd_df) >= nrow(dd_df)) {
+    for (ii in 1:nrow(dd_df)) {
+      ii = 1
+      # Returns the observation of the DD child that is aged closest to DD in que
+      noDD_match <- nodd_df[which.min(abs(nodd_df$Child_age - dd_df$Child_age[ii])), ] #needs ii
+      noDD_match_no_age <- noDD_match %>% select(-Child_age)
+      
+      # Returns the DD child in que
+      DD_match <- dd_df[ii,] # needs ii
+      DD_match_no_age <- DD_match %>% select(-Child_age)
+      
+      # Convert into one observation
+      Final_match <- cbind(noDD_match_no_age,DD_match_no_age)
+      DD_small_matched_names[[ii]] <- Final_match
+      
+      
+      # Remove the DD child chose for matching from the DD pool
+      nodd_df <- nodd_df[-which(nodd_df$nonDD_Child == Final_match$nonDD_Child), ]
+      
+    }
+  }
+  
+  matched_names_per_household_DD_small[[i]] <- do.call(rbind,DD_small_matched_names)
+  matched_names_per_household_noDD_small[[i]] <- do.call(rbind,noDD_small_matched_names) 
+  
+}
+
+# Bind all of the matched children into one dataset
+matched_data <- rbind(do.call(rbind,matched_names_per_household_DD_small),
+                      do.call(rbind,matched_names_per_household_noDD_small))
+
+# Convert it into long format
+matched_data.long <- matched_data %>%
+  pivot_longer(everything(),
+               names_to = "DD_Status",
+               values_to = "Child_ID")
+
+```
+
+Part 7: Data Cleaning
 
 
