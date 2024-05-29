@@ -358,6 +358,8 @@ KBB_data <- CFM5_17 %>% select(CF14_Self_care,
 
 KBB_data[is.na(KBB_data)] <- "No difficulty"
 
+`%nin%` = Negate(`%in%`
+
 KBB_DD_type_list <- list()
 for(ii in 1:nrow(KBB_data)) {
   current_row <- KBB_data[ii,]
