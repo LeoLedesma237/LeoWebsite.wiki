@@ -100,8 +100,17 @@ CFM5_17$Screener.Type <- rep("CFM5_17", nrow(CFM5_17))
 Binded.data <- rbind(CFM2_4, CFM5_17)
 ```
 
+## Part 2: Identify incorrect screener used
 
-## Part 2: Create a dataset without excluded children
+There is a small possibility that some of the children screened were done so with an incorrect screener. The code below check to see if that is the case. 
+
+```
+
+
+```
+
+
+## Part 3: Create a dataset without excluded children
 
 We need to match children within households that meet criteria. Thus, children with an excluded label from the previous scripts will not be saved in the object Not.Excluded.Children
 
@@ -111,7 +120,8 @@ Not.Excluded.Children <- Binded.data %>%
 
 ```
 
-## Part 3: Identify Households that have at least one match
+
+## Part 4: Identify Households that have at least one match
 
 
 From the children that do not have an exclusion label, we can nest our data by the HOH_IDs we created in previous scripts. This groups our data by HOH and allows us to run functions within these households. The code below is extracting households that have at least one DD and one non-DD pair. 
@@ -130,4 +140,7 @@ Not.Excluded.Children.Mapped <- Not.Excluded.Children.Nested %>%
 # Return only the households with matches
 HOH.Matches <- Not.Excluded.Children.Mapped[do.call(c,Not.Excluded.Children.Mapped$matches),]
 ```
+
+## Part 5: Matching biological siblings by age
+
 
