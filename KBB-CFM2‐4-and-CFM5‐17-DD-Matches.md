@@ -55,6 +55,7 @@ CFM2_4 <- CFM2_4 %>%
          KBB_CFM_DD_type,
          Epilepsy,
          KBB_DD_status,
+         Excluded,
          Child_ID)
 
 CFM5_17 <- CFM5_17 %>%
@@ -88,6 +89,7 @@ CFM5_17 <- CFM5_17 %>%
          KBB_CFM_DD_type,
          Epilepsy,
          KBB_DD_status,
+         Excluded,
          Child_ID)
 
 # Create a variable indicating the screener type
@@ -97,3 +99,35 @@ CFM5_17$Screener.Type <- rep("CFM5_17", nrow(CFM5_17))
 # Bind the datasets
 Binded.data <- rbind(CFM2_4, CFM5_17)
 ```
+
+
+## Part 2: Create a dataset without excluded children
+
+We need to match children within households that meet criteria. Thus, children with an excluded label from the previous scripts will not be saved in the object Not.Excluded.Children
+
+```
+Not.Excluded.Children <- Binded.data %>%
+  filter(Excluded == "No")
+
+```
+
+## Part 3: Identify Households that have at least one match
+
+
+We can nest our data by the HOH_IDs we created in previous scripts. This groups our data by HOH and allows us to run functions within these households. Below we are extracting households that have at least one DD and one non-DD pair. 
+
+```
+# Nest the data by HOH_IDs
+Not.Excluded.Children.Nested <- Not.Excluded.Children %>%
+  group_by(HOH_ID) %>%
+  nest()
+
+# Run a function using the map from Purr to see if there are DD and non-DD status
+Not.Excluded.Children.Mapped <- Not.Excluded.Children.Nested %>%
+  mutate(table = map(.x = data, .f = ~table(.x$KBB_DD_status))) %>%
+  mutate(matches = map(.x = table, .f = ~length(.x) == 2))
+
+# Return only the households with matches
+HOH.Matches <- Not.Excluded.Children.Mapped[do.call(c,Not.Excluded.Children.Mapped$matches),]
+```
+
