@@ -114,7 +114,7 @@ Not.Excluded.Children <- Binded.data %>%
 ## Part 3: Identify Households that have at least one match
 
 
-We can nest our data by the HOH_IDs we created in previous scripts. This groups our data by HOH and allows us to run functions within these households. Below we are extracting households that have at least one DD and one non-DD pair. 
+From the children that do not have an exclusion label, we can nest our data by the HOH_IDs we created in previous scripts. This groups our data by HOH and allows us to run functions within these households. The code below is extracting households that have at least one DD and one non-DD pair. 
 
 ```
 # Nest the data by HOH_IDs
