@@ -355,7 +355,7 @@ for(ii in 1:nrow(CFM_data)) {
 CFM5_17$CFM_DD_type <- CFM_DD_type_list %>% unlist()
 
 # Next for how KBB is operationalizing it 
-KBB_data <- CFM5_17 %>% select(CF14_Self_care,
+KBB_CFM_data <- CFM5_17 %>% select(CF14_Self_care,
                                CF15_Understood_Inside,
                                CF16_Understood_Outside,
                                CF17_Learning,
@@ -368,11 +368,11 @@ KBB_data <- CFM5_17 %>% select(CF14_Self_care,
                                CF24_Depression)
 
 
-KBB_data[is.na(KBB_data)] <- "No difficulty"
+KBB_CFM_data[is.na(KBB_CFM_data)] <- "No difficulty"
 
-KBB_DD_type_list <- list()
-for(ii in 1:nrow(KBB_data)) {
-  current_row <- KBB_data[ii,]
+KBB_CFM_DD_type_list <- list()
+for(ii in 1:nrow(KBB_CFM_data)) {
+  current_row <- KBB_CFM_data[ii,]
   current_row_name <- names(current_row)
   current_KBB_DD_type_list <- list()
   
@@ -386,10 +386,10 @@ for(ii in 1:nrow(KBB_data)) {
     
     
   }
-  KBB_DD_type_list[[ii]] <- paste(current_KBB_DD_type_list %>% unlist(), collapse="; ")
+  KBB_CFM_DD_type_list[[ii]] <- paste(current_KBB_DD_type_list %>% unlist(), collapse="; ")
 }
 
-CFM5_17$KBB_DD_type <- KBB_DD_type_list %>% unlist()
+CFM5_17$KBB_CFM_DD_type <- KBB_CFM_DD_type_list %>% unlist()
 
 ```
 
@@ -530,3 +530,63 @@ setwd("~/KBB_new_2/1_screener/processed_data")
 write.csv(CFM5_17, file = "CFM5_17_clean.csv")
 
 ```
+
+# Quality Control
+
+These codes below can be added to the bottom of the main script but should be removed after testing.
+
+
+## DD Status
+
+We need to verify that the code above was able to assign a DD status correctly. To check for this, we can create a smaller dataset of the one above that includes all questions from the CFM2_4, the Bierbeck Epilepsy Questionnaire questions, and the KBB_DD_status. Additionally, we can incorporate KBB_CFM_DD_type, which stores all reported difficulties into one variable.
+
+
+After visual inspection, the DD status children had 1) at least "some difficulty" in one or more cognitive/behavioral domains; 2) at least "weekly" in one or both affective domains; and/or 3) positive for epilepsy. The KBB_CFM_DD_type variable was a great help in verifying this. The Non-DD children did not have difficulties in the domains above and did not have epilepsy. However, some did have difficulties in physical domains, which is expected. This was not investigated visually but through code that outputted all unique values for each variable.
+
+```
+# Quality Control
+CFM5_17 %>%
+  select(CF3_Seeing:CF24_Depression, Epilepsy, KBB_CFM_DD_type, KBB_DD_status) %>%
+  filter(KBB_DD_status == "Yes") %>%
+  view()
+
+No.DD.Status <- CFM5_17 %>%
+  select(CF3_Seeing:CF24_Depression, Epilepsy, KBB_CFM_DD_type, KBB_DD_status) %>%
+  filter(KBB_DD_status == "No")
+
+do.call(cbind,sapply(No.DD.Status, unique))
+
+```
+
+## Exclusion Status
+
+Now that we are certain the DD status was given correctly, we can check if the exclusion status was also assigned correctly. We can split the data into DD status and see if each were excluded or not correctly.
+
+After visual inspection and looking at the unique combinations for each of the four groups created below. 1) Excluded DD children contained 'Cannot at all' for at least one of the physical domains; 2) Excluded non-DD children contained at least 'Some Difficulty' for at least one of the physical domains; 3) Not Excluded DD children did not contain 'Cannot at all'; and 4) Not Excluded non-DD children only contained no difficulty for all physical domains. 
+
+```
+# Quality Control
+CFM5_17.DD.Excluded <- CFM5_17 %>%
+  select(CF3_Seeing:CF13_Walking_500,  KBB_DD_status, Excluded) %>%
+  filter(KBB_DD_status == "Yes" & Excluded == "Yes")
+
+CFM5_17.DD.Not.Excluded <- CFM5_17 %>%
+  select(CF3_Seeing:CF13_Walking_500,  KBB_DD_status, Excluded) %>%
+  filter(KBB_DD_status == "Yes" & Excluded == "No")
+
+CFM5_17.Not.DD.Excluded <- CFM5_17  %>%
+  select(CF3_Seeing:CF13_Walking_500,  KBB_DD_status, Excluded) %>%
+  filter(KBB_DD_status == "No" & Excluded == "Yes")
+
+CFM5_17.Not.DD.Not.Excluded <- CFM5_17  %>%
+  select(CF3_Seeing:CF13_Walking_500,  KBB_DD_status, Excluded) %>%
+  filter(KBB_DD_status == "No" & Excluded == "No")
+
+# use the do.call function for these to get the unique values
+do.call(cbind,sapply(CFM5_17.DD.Excluded, unique))
+do.call(cbind,sapply(CFM5_17.DD.Not.Excluded, unique))
+do.call(cbind,sapply(CFM5_17.Not.DD.Excluded, unique))
+sapply(CFM5_17.Not.DD.Not.Excluded, unique)
+
+```
+
