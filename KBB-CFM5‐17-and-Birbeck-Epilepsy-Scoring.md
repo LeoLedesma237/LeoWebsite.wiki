@@ -541,7 +541,13 @@ These codes below can be added to the bottom of the main script but should be re
 We need to verify that the code above was able to assign a DD status correctly. To check for this, we can create a smaller dataset of the one above that includes all questions from the CFM2_4, the Bierbeck Epilepsy Questionnaire questions, and the KBB_DD_status. Additionally, we can incorporate KBB_CFM_DD_type, which stores all reported difficulties into one variable.
 
 
-After visual inspection, the DD status children had 1) at least "some difficulty" in one or more cognitive/behavioral domains; 2) at least "weekly" in one or both affective domains; and/or 3) positive for epilepsy. The KBB_CFM_DD_type variable was a great help in verifying this. The Non-DD children did not have difficulties in the domains above and did not have epilepsy. However, some did have difficulties in physical domains, which is expected. This was not investigated visually but through code that outputted all unique values for each variable.
+After visual inspection, the DD status children had 
+
+1) at least "some difficulty" in one or more cognitive/behavioral domains; and/or
+2) at least "weekly" in one or both affective domains; and/or 
+3) positive for epilepsy.
+
+The KBB_CFM_DD_type variable was a great help in verifying this. The Non-DD children did not have difficulties in the domains above and did not have epilepsy. However, some did have difficulties in physical domains, which is expected. This was not investigated visually but through code that outputted all unique values for each variable.
 
 ```
 # Quality Control
@@ -562,7 +568,11 @@ do.call(cbind,sapply(No.DD.Status, unique))
 
 Now that we are certain the DD status was given correctly, we can check if the exclusion status was also assigned correctly. We can split the data into DD status and see if each were excluded or not correctly.
 
-After visual inspection and looking at the unique combinations for each of the four groups created below. 1) Excluded DD children contained 'Cannot at all' for at least one of the physical domains; 2) Excluded non-DD children contained at least 'Some Difficulty' for at least one of the physical domains; 3) Not Excluded DD children did not contain 'Cannot at all'; and 4) Not Excluded non-DD children only contained no difficulty for all physical domains. 
+After visual inspection and looking at the unique combinations for each of the four groups created below. 
+1) Excluded DD children contained 'Cannot at all' for at least one of the physical domains;
+2) Excluded non-DD children contained at least 'Some Difficulty' for at least one of the physical domains; 
+3) Not Excluded DD children did not contain 'Cannot at all'; and 
+4) Not Excluded non-DD children only contained no difficulty for all physical domains. 
 
 ```
 # Quality Control
