@@ -295,4 +295,226 @@ CFM5_17 <- CFM5_17 %>%
 
 ```
 
+## Part 5: Listing all difficulties into one variable
 
+It might be difficulty to scan each column for each row to identify which difficulty a child has. An easier way is to have one column where each question that at least some difficulty was reported is present. The code below, while not pretty nor easy to interpret, does the following using for loops. It does this for both the CFM definition of DD and the KBB CFM definition of DD.
+
+
+```
+# First for CFM questions 
+CFM_data <- CFM5_17 %>% select(CF3_Seeing, 
+                               CF6_Hearing, 
+                               CF12_Walking_100, 
+                               CF13_Walking_500,
+                               CF14_Self_care,
+                               CF15_Understood_Inside,
+                               CF16_Understood_Outside,
+                               CF17_Learning,
+                               CF18_Remembering,
+                               CF19_Concentrating,
+                               CF20_Accepting_Challenge,
+                               CF21_Controlling_Behavior,
+                               CF22_Making_Friends,
+                               CF23_Anxiety,
+                               CF24_Depression)
+
+
+CFM_data[is.na(CFM_data)] <- "No difficulty"
+
+CFM_DD_type_list <- list()
+for(ii in 1:nrow(CFM_data)) {
+  current_row <- CFM_data[ii,]
+  current_row_name <- names(current_row)
+  current_CFM_DD_type_list <- list()
+  
+  for(iii in 1:length(current_row)) {
+    
+    if(current_row[[iii]] %nin% c("No difficulty", "Never", "A few times a year", "Monthly" )) {
+      
+      current_CFM_DD_type_list[[iii]] <- current_row_name[iii]
+      
+    } 
+  }
+  CFM_DD_type_list[[ii]] <- paste(current_CFM_DD_type_list %>% unlist(), collapse="; ")
+}
+
+
+
+CFM5_17$CFM_DD_type <- CFM_DD_type_list %>% unlist()
+
+# Next for how KBB is operationalizing it 
+KBB_data <- CFM5_17 %>% select(CF14_Self_care,
+                               CF15_Understood_Inside,
+                               CF16_Understood_Outside,
+                               CF17_Learning,
+                               CF18_Remembering,
+                               CF19_Concentrating,
+                               CF20_Accepting_Challenge,
+                               CF21_Controlling_Behavior,
+                               CF22_Making_Friends,
+                               CF23_Anxiety,
+                               CF24_Depression)
+
+
+KBB_data[is.na(KBB_data)] <- "No difficulty"
+
+KBB_DD_type_list <- list()
+for(ii in 1:nrow(KBB_data)) {
+  current_row <- KBB_data[ii,]
+  current_row_name <- names(current_row)
+  current_KBB_DD_type_list <- list()
+  
+  for(iii in 1:length(current_row)) {
+    
+    if(current_row[[iii]] %nin% c("No difficulty", "Never", "A few times a year", "Monthly" )) {
+      
+      current_KBB_DD_type_list[[iii]] <- current_row_name[iii]
+      
+    } 
+    
+    
+  }
+  KBB_DD_type_list[[ii]] <- paste(current_KBB_DD_type_list %>% unlist(), collapse="; ")
+}
+
+CFM5_17$KBB_DD_type <- KBB_DD_type_list %>% unlist()
+
+```
+
+## Part 6: Scoring Epilepsy
+
+The Birbeck Epilepsy Questionnaire is comprised of 12 questions, each has a binary response (0 = negative; 1 = positive). The first 9 questions ask about an experience that could be likely to be explained by epilepsy. Thus, if at least one of the first 9 questions is answered with positive then the child is likely to have epilepsy.
+
+However, there are an additional 3 questions asked related to the frequency and whether the above occurred during an illness. If any of these three questions are responses with positive then the child will not be given the label of epilepsy.
+
+Therefore, for a child to have epilepsy according to this screener, the need to have at least one positive for the first 9 questions and only negative for the last 3 questions.
+
+
+```
+epilepsy_positive_questions <- CFM5_17 %>%
+  select(E1,
+         E2,
+         E3,
+         E4,
+         E5,
+         E6,
+         E7,
+         E8,
+         E9)
+
+epilepsy_negative_questions <- CFM5_17 %>%
+  select(EN10,
+         EN11,
+         EN12)
+
+# Any NA's present convert them into 0's
+epilepsy_positive_questions[is.na(epilepsy_positive_questions)] <- 0
+epilepsy_negative_questions[is.na(epilepsy_negative_questions)] <- 0
+
+# Score if epilepsy is present or not
+
+epilepsy <- list()
+
+for (ii in 1:nrow(epilepsy_positive_questions)) {
+  if(any(epilepsy_positive_questions[ii,] > 0)) {
+    if (any(epilepsy_negative_questions[ii,] == 1)) {
+      epilepsy[[ii]] <- "No"
+    } else {
+      epilepsy[[ii]] <- "Yes"
+    }
+  } else {
+    epilepsy[[ii]] <- "No"
+  }
+}
+
+# Add this back to the screener
+CFM5_17$Epilepsy <- unlist(epilepsy)
+
+```
+
+
+## Part 7: Creating our final KBB DD status
+
+To be assigned a DD status in accordance with the grant, a child must have at least some difficulty in one of the CFM domains (not including physical), at weekly in an affective domain and/or positive for epilepsy. This variable will label children as 'Yes' for having DD if they meet the criteria or 'No' if they do not.
+
+```
+CFM5_17 <- CFM5_17 %>%
+  mutate(KBB_DD_status = case_when(
+    Epilepsy == "Yes" ~ "Yes",
+    KBB_CFM_DD != "No difficulty" ~ "Yes",
+    DD_mental %in% c("Daily", "Weekly") ~ "Yes",
+    TRUE ~ "No"
+  ))
+
+```
+
+
+## Part 8: Exclusion status (KBB_CFM)
+
+There are two different exclusion criteria, each corresponding to whether a child has DD or not.
+
+DD Exclusion: Have at least one 'Cannot at all' for a physical related question
+
+Non-DD Exclusion: Have at least one 'Some difficulty' or more for a physical related question
+
+Ideally we are not interested in children that have physical disabilities, however, children with cognitive/behavioral difficulties will tend to have physical difficulties. Therefore, as long as their physical disability does not make testing too difficult (e.g. not being blind, deaf, or immobile) then they can be recruited as DD. For our non-DD children, we want them to have 'No difficulty' for every question asked.
+
+The first chunk of the code will create a variable that identifies the severity of difficulty for the physical questions- specifically we are interested in those that are 'Cannot at all'. The next part of the code will take into account the child's DD/non-DD status and then label them as excluded or not ('Yes' or 'No') based on the severity of their physical disability if any.
+
+```
+# Extract only the sensory questions
+CFM5_17_physical_questions <- CFM5_17 %>%
+  select(CF3_Seeing,
+         CF6_Hearing,
+         CF12_Walking_100,
+         CF13_Walking_500)
+
+# Some data cleaning
+CFM5_17_physical_questions[is.na(CFM5_17_physical_questions)] <- "No difficulty"
+
+
+# Create a for loop to obtain the rows that have "Cannot at all" for sensory or motor difficulties
+physical_difficulty_type <- list()
+
+for(ii in 1:nrow(CFM5_17_physical_questions)) {
+  current_row <- CFM5_17_physical_questions[ii,]
+  
+  if(any(current_row == "Cannot at all")) {
+    physical_difficulty_type[[ii]] <- "Cannot at all"
+    
+  } else if (any(current_row == "A lot of Difficulty")){
+    physical_difficulty_type[[ii]] <- "A lot of Difficulty"
+    
+  } else if (any(current_row == "Some Difficulty")) {
+    physical_difficulty_type[[ii]] <- "Some Difficulty"
+    
+  } else {
+    physical_difficulty_type[[ii]] <- "No difficulty"
+    
+  }
+  
+}
+
+CFM5_17$Physical_difficulty_type <- unlist(physical_difficulty_type)
+
+# Create an exclusion variable
+CFM5_17 <- CFM5_17 %>%
+  mutate(Excluded = case_when(
+    KBB_DD_status == "Yes" & Physical_difficulty_type == "Cannot at all" ~ "Yes",
+    KBB_DD_status == "No" & Physical_difficulty_type != "No difficulty" ~ "Yes",
+    TRUE ~ "No"
+  ))
+
+```
+
+## Part 9: Saving the data
+
+
+```
+# Set working directory to save the data
+setwd("~/KBB_new_2/1_screener/processed_data")
+
+# Save the data
+write.csv(CFM5_17, file = "CFM5_17_clean.csv")
+
+```
