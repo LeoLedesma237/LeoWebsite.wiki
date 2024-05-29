@@ -151,6 +151,66 @@ We will be changing these numeric values to these strings mentioned. Below are t
 
 
 ```
+CFM5_17.HOH.ID <- CFM5_17.HOH.ID %>%
+  mutate(glasses = ifelse(CF1 == 1, "Yes", "No"),
+         hearing.aid = ifelse(CF4 == 1, "Yes", "No"),
+         walking.equipment = ifelse(CF7 == 1, "Yes", "No"))
 
+# Create a function to change numeric values to the associate difficulty severity
+difficulty_type_fun <- function(value) {
+  case_when(
+    value == 1 ~ "No difficulty",
+    value == 2 ~ "Some Difficulty",
+    value == 3 ~ "A lot of Difficulty",
+    value == 4 ~ "Cannot at all",
+    TRUE ~ as.character(value)
+  )
+}
+
+# This is for the mental health related questions 
+mental_health_freq_fun <- function(value) {
+  case_when(
+    value == 1 ~ "Daily",
+    value == 2 ~ "Weekly",
+    value == 3 ~ "Monthly",
+    value == 4 ~ "A few times a year",
+    value == 0 ~ "Never",
+    TRUE ~ as.character(value)
+  )
+}
+
+# Create new variables with these labels
+CFM5_17.CFM.labeled <- CFM5_17.HOH.ID %>%
+  mutate(CF3_Seeing = difficulty_type_fun(CF3),
+         CF6_Hearing = difficulty_type_fun(CF6),
+         CF12_Walking_100 = difficulty_type_fun(CF12),
+         CF13_Walking_500 = difficulty_type_fun(CF13),
+         CF14_Self_care = difficulty_type_fun(CF14),
+         CF15_Understood_Inside = difficulty_type_fun(CF15),
+         CF16_Understood_Outside = difficulty_type_fun(CF16),
+         CF17_Learning = difficulty_type_fun(CF17),
+         CF18_Remembering = difficulty_type_fun(CF18),
+         CF19_Concentrating = difficulty_type_fun(CF19),
+         CF20_Accepting_Challenge = difficulty_type_fun(CF20),
+         CF21_Controlling_Behavior = difficulty_type_fun(CF21),
+         CF22_Making_Friends = difficulty_type_fun(CF22),
+         CF23_Anxiety = mental_health_freq_fun(CF23),
+         CF24_Depression = mental_health_freq_fun(CF24)) 
 
 ```
+
+## Part 4: Scoring DD from the CFM responses
+
+This part is complex because not only are we group children by severity of difficulty type, but we also need to introduce the responses that come from the affective questions. Therefore we can have the following four groups + one of the five responses for the affective questions.
+
+1. No difficulty
+2. Some Difficulty
+3. A lot of Difficulty
+4. Cannot at all 
+
+
++
+
+Affective: Daily, Weekly, Monthly, A few times a year or Never.
+
+
