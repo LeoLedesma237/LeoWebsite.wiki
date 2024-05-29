@@ -527,7 +527,7 @@ CFM5_17 <- CFM5_17 %>%
 setwd("~/KBB_new_2/1_screener/processed_data")
 
 # Save the data
-write.csv(CFM5_17, file = "CFM5_17_clean.csv")
+write_csv(CFM5_17, file = "CFM5_17_clean.csv")
 
 ```
 
