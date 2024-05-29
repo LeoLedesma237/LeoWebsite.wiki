@@ -100,7 +100,7 @@ CFM5_17$Screener.Type <- rep("CFM5_17", nrow(CFM5_17))
 Binded.data <- rbind(CFM2_4, CFM5_17)
 ```
 
-## Part 2: Identify incorrect screener used
+## Part 2: Identify incorrect CFM screener used
 
 There is a small possibility that some of the children screened were done so with an incorrect screener. The code below check to see if that is the case. Only those with correct screeners will be saved for further data processing since their data is reliable. We created a function that used if else statements to see if each CFM screener had the age expected range. To do this we implemented `mapply` function in conjunction with `mutate`. 
 
