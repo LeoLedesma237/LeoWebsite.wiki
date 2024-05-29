@@ -321,6 +321,8 @@ CFM_data <- CFM5_17 %>% select(CF3_Seeing,
 
 CFM_data[is.na(CFM_data)] <- "No difficulty"
 
+`%nin%` = Negate(`%in%`)
+
 CFM_DD_type_list <- list()
 for(ii in 1:nrow(CFM_data)) {
   current_row <- CFM_data[ii,]
@@ -357,8 +359,6 @@ KBB_data <- CFM5_17 %>% select(CF14_Self_care,
 
 
 KBB_data[is.na(KBB_data)] <- "No difficulty"
-
-`%nin%` = Negate(`%in%`
 
 KBB_DD_type_list <- list()
 for(ii in 1:nrow(KBB_data)) {
