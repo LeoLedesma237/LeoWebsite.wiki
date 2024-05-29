@@ -175,7 +175,7 @@ CFM2_4.CFM.labeled <- CFM2_4.HOH.ID %>%
 
 ```
 
-## Part 4: Scoring developmental DD from the CFM responses
+## Part 4: Scoring DD from the CFM responses
 
 The section of the code labels a child by what their DD status according to the CFM. It could be as follows:
 
