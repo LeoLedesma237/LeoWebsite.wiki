@@ -99,7 +99,20 @@ CFM5_17$Screener.Type <- rep("CFM5_17", nrow(CFM5_17))
 # Bind the datasets
 Binded.data <- rbind(CFM2_4, CFM5_17)
 ```
+## Part 1.5: (Optional) Manipulating the time of the data
 
+This could be used if we want to reconstruct reports from earlier times. Be very careful with this code- if forgotten that it is in place it will prevent new numbers from being processed by the following code chunks. 
+
+```
+# Halt children after this date
+Day = '10'
+Month = '09'
+Year =  '2023'
+
+#Binded.data <- Binded.data %>% 
+#  filter(Date_of_Evaluation < paste(Year, Month, Day, sep="-"))
+
+```
 ## Part 2: Identify incorrect CFM screener used
 
 There is a small possibility that some of the children screened were done so with an incorrect screener. The code below check to see if that is the case. Only those with correct screeners will be saved for further data processing since their data is reliable. We created a function that used if else statements to see if each CFM screener had the age expected range. To do this we implemented `mapply` function in conjunction with `mutate`. 
@@ -270,6 +283,24 @@ matched_data.long <- matched_data %>%
 
 ```
 
-Part 7: Data Cleaning
+## Part 7 Using the
 
 
+
+
+## Part 8: Saving the data for . 
+
+We need to start making sense of all of our data in order to create reports to share with other researchers. From all of the datasets we created from different preprocessing stages, we can use them for the following purposes.
+
+
+1) Binded.data = a number that informs on the total number of screened children
+2) Incorrect Screener table = a table that indicates the frequency of tester error for the screeners
+3) Correct.Screeners = a dataset used for the main reporting of our DD/noDD numbers
+4) Excluded Children table = a table of excluded and not excluded children by their DD status
+5) HOH_Matches = a number that gives us the total number of HOH that will be asked to be recruited
+6) matched_data.long = all children that were able to be matched
+
+```
+
+
+```
