@@ -209,8 +209,90 @@ This part is complex because not only are we group children by severity of diffi
 4. Cannot at all 
 
 
-+
+in combination with
 
-Affective: Daily, Weekly, Monthly, A few times a year or Never.
+1. Never
+2. A few times a year
+3. Monthly
+4. Weekly
+5. Daily
+
+
+Two variables will be created categorizing both respectively. In accordance with the grant, the KBB study is defining DD as having at least 'Some Difficulty' in a cognitive/behavioral domain and or at least 'Weekly' in an affective domain. They are not interested in children with only physical difficulties. Thus, half of the code below is in place to capture the KBB definition of DD and the other half is defining DD the way the CFM does, with having physical difficulties only being categorized as DD. 
+
+```
+# Weird ChatGPT function
+CFM_opr_fun <- function(...) {
+  # Use pmap to iterate over rows
+  pmap_chr(list(...), function(...) {
+    if ("Cannot at all" %in% c(...)) {
+      return("Cannot at all")
+      
+    } else if ("A lot of Difficulty" %in% c(...)) {
+      return("A lot of Difficulty")
+      
+    } else if ("Some Difficulty" %in% c(...)) {
+      return("Some Difficulty")
+      
+    } else {
+      return("No difficulty")
+    }
+  })
+}
+
+# Weird ChatGPT function
+mental_health_opr_fun <- function(...) {
+  # Use pmap to iterate over rows
+  pmap_chr(list(...), function(...) {
+    if ("Daily" %in% c(...)) {
+      return("Daily")
+      
+    } else if ("Weekly" %in% c(...)) {
+      return("Weekly")
+      
+    } else if ("Monthly" %in% c(...)) {
+      return("Monthly")
+      
+    } else if ("A few times a year" %in% c(...)) {
+      return("A few times a year")
+      
+    } else {
+      return("Never")
+    }
+  })
+}
+
+CFM5_17 <- CFM5_17.CFM.labeled %>%
+  mutate(CFM_DD = CFM_opr_fun(CF3_Seeing, 
+                              CF6_Hearing, 
+                              CF12_Walking_100, 
+                              CF13_Walking_500,
+                              CF14_Self_care,
+                              CF15_Understood_Inside,
+                              CF16_Understood_Outside,
+                              CF17_Learning,
+                              CF18_Remembering,
+                              CF19_Concentrating,
+                              CF20_Accepting_Challenge,
+                              CF21_Controlling_Behavior,
+                              CF22_Making_Friends))
+
+CFM5_17 <- CFM5_17 %>%
+  mutate(KBB_CFM_DD = CFM_opr_fun(CF14_Self_care,
+                              CF15_Understood_Inside,
+                              CF16_Understood_Outside,
+                              CF17_Learning,
+                              CF18_Remembering,
+                              CF19_Concentrating,
+                              CF20_Accepting_Challenge,
+                              CF21_Controlling_Behavior,
+                              CF22_Making_Friends))
+
+
+CFM5_17 <- CFM5_17 %>%
+  mutate(DD_mental = mental_health_opr_fun(CF23_Anxiety,
+                                           CF24_Depression))
+
+```
 
 
