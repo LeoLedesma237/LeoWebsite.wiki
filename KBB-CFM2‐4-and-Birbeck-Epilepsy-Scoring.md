@@ -370,7 +370,7 @@ To be assigned a DD status in accordance with the grant, a child must have at le
 ```
 CFM2_4 <- CFM2_4 %>%
   mutate(KBB_DD_status = case_when(
-    epilepsy == "Yes" ~ "Yes",
+    Epilepsy == "Yes" ~ "Yes",
     KBB_CFM_DD_at_some != "No difficulty" ~ "Yes",
     TRUE ~ "No"
   ))
