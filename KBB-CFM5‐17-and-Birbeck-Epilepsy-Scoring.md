@@ -201,7 +201,7 @@ CFM5_17.CFM.labeled <- CFM5_17.HOH.ID %>%
 
 ## Part 4: Scoring DD from the CFM responses
 
-This part is complex because not only are we group children by severity of difficulty type, but we also need to introduce the responses that come from the affective questions. Therefore we can have the following four groups + one of the five responses for the affective questions.
+This part is complex because not only are we grouping children by severity of difficulty type, but we also need to introduce the responses that come from the affective questions. Therefore we can have the following four groups + one of the five responses for the affective questions.
 
 1. No difficulty
 2. Some Difficulty
@@ -218,7 +218,7 @@ in combination with
 5. Daily
 
 
-Two variables will be created categorizing both respectively. In accordance with the grant, the KBB study is defining DD as having at least 'Some Difficulty' in a cognitive/behavioral domain and or at least 'Weekly' in an affective domain. They are not interested in children with only physical difficulties. Thus, half of the code below is in place to capture the KBB definition of DD and the other half is defining DD the way the CFM does, with having physical difficulties only being categorized as DD. 
+Two variables will be created categorizing both respectively. In accordance with the grant, the KBB study is defining DD as having at least 'Some Difficulty' in a cognitive/behavioral domain and or at least 'Weekly' in an affective domain. They are not interested in children with only physical difficulties. Thus, half of the code below is in place to capture the KBB definition of DD and the other half is defining DD the way the CFM does, with having only physical difficulties also being categorized as DD. 
 
 ```
 # Weird ChatGPT function
