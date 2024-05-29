@@ -157,7 +157,7 @@ Correct.Screeners <- Binded.data %>%
 We need to match children within households that meet criteria. Thus, children with an excluded label from the previous scripts will not be saved in the object Not.Excluded.Children
 
 ```
-Not.Excluded.Children <- Binded.data %>%
+Not.Excluded.Children <- Correct.Screeners %>%
   filter(Excluded == "No")
 
 ```
