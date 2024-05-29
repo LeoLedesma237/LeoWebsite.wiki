@@ -102,10 +102,52 @@ Binded.data <- rbind(CFM2_4, CFM5_17)
 
 ## Part 2: Identify incorrect screener used
 
-There is a small possibility that some of the children screened were done so with an incorrect screener. The code below check to see if that is the case. 
+There is a small possibility that some of the children screened were done so with an incorrect screener. The code below check to see if that is the case. Only those with correct screeners will be saved for further data processing since their data is reliable. We created a function that used if else statements to see if each CFM screener had the age expected range. To do this we implemented `mapply` function in conjunction with `mutate`. 
 
 ```
+# Correct screener used?
+Screener.Test.fun <- function(Age, Screener.Type) {
+  
+  if(is.na(Age)) {
+    return("Age is missing")
+    
+  }
+  
+  if(Screener.Type == "CFM2_4") {
+    
+    if(between(Age,1.8,5)) {
+      return("Correct: CFM2-4")
+    } else if(Age > 5) {
+      return("Incorrect: Should have used CFM5-17")
+    } else {
+      return("Incorrect: Too young for the study")
+    }
+    
+    
+  } else if(Screener.Type == "CFM5_17") {
+    
+    if(between(Age,4.5,19)) {
+      return("Correct: CFM5-17")
+    } else if(Age > 19) {
+      return("Incorrect: Too old for the study")
+      
+    } else {
+      return("Incorrect: Should have used CFM5-17")
+      
+    }
+  }
+  
+}
 
+Binded.data <- Binded.data %>%
+  mutate(Screener.Test = mapply(Screener.Test.fun, Child_age, Screener.Type))
+
+# Print a data frame with the frequency of screener errors
+data.frame(Frequency = cbind(table(Binded.data$Screener.Test)))
+
+# Save the correct screeners 
+Correct.Screeners <- Binded.data %>%
+  filter(Screener.Test %in% c("Correct: CFM2-4", "Correct: CFM5-17"))
 
 ```
 
