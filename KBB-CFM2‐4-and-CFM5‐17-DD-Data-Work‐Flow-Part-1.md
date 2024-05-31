@@ -1,6 +1,22 @@
 # Overview
 
+The goal of this script is to essentially clean the data before **visual matching**. This makes the process much easier and categorizes children by how far they make it down the pipeline. Screened data would end up falling into one of these 4 categories:
 
+- Incorrect Screeners
+- Excluded 
+- HOH No Matches
+- HOH at least one **potential** match
+
+There are 5/6 parts to the script.
+
+- Part 1: General data cleaning
+- Part 1.5: (Optional) Manipulating the time of the data
+- Part 2: Identifying correct/incorrect CFM screener used
+- Part 3: Creating datasets with/without excluded children
+- Part 4: Identify HOH with no matches and with at least one potential match
+- Part 5: Save each data respectively (each is mutually exclusive)
+
+There is also a **Quality Control** section where visual data inspection confirms the code from these chunks are functioning as intended. 
 
 ## Visualizing the WorkFlow
 
@@ -241,3 +257,29 @@ write.xlsx(list(data = HOH.Potential.Matches.unnested), file =  "4) HOH Potentia
 
 # Quality Control
 
+## Mutual Exclusive Datasets
+
+The four mutually exclusive datasets were reconstructed and compared to the original 'Binded.data'. The reconstructed dataset contained no duplicates for Child_ID and had the same number of rows as 'Binded.data'. 
+
+```
+# The number of rows for the original binded dataset
+nrow(Binded.data)
+
+# Bind the mutually exclusive datasets back into one
+reconstructed.data <- rbind(Incorrect.Screeners,
+                            Excluded.Children,
+                            HOH.No.Matches.unnested,
+                            HOH.Potential.Matches.unnested)
+
+# Obtain their row numbers- should match Binded.data
+nrow(reconstructed.data)
+
+# Check for duplicates for the Binded Child IDs
+sum(duplicated(Binded.data$Child_ID))
+
+# Check for duplicates in the reconstructed data
+sum(duplicated(reconstructed.data$Child_ID))
+
+# Check for any missing data for Child ID
+sum(is.na(Binded.data$Child_ID))
+```
