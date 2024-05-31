@@ -11,6 +11,19 @@
 
 ## Part 2: Load in the mutual exclusive datasets and the Final ID Tracker datasets
 
+We are going to be loading the four mutually exclusive datasets
+
+- Incorrect Screener
+- Excluded
+- HOH No Matches
+- HOH Potential Matches
+
+Additionally, we will be loading datasets from the Final ID Tracker. These are the categories that children were placed into after visual inspection.
+
+- Siblings
+- Half-Siblings
+- Other (Unable to match)
+
 ```
 # Set the working directory
 setwd("~/KBB_new_2/1_screener/final_data")
@@ -32,6 +45,8 @@ Other <- read_excel("Final ID Tracker.xlsx", sheet= "Other")
 
 ## Part 3: Partialling out IDs from mutual exclusive datasets that are in the Final ID Tracker tabs  
 
+We need to remove the children that have already been categorized/grouped by the Final ID Tracker datasets from the screeners. We are mostly interested in partialling out IDs from potential matches because the output will be potential matches that yet to be visually categorized. For the other datasets, we need to partial out IDs as well because even though the code was designed to produce mutually exclusive datasets, some children that were supposed to be excluded or were screened incorrectly made it to the Final ID Tracker dataset. 
+
 ```
 # Combine these ID's into accounted for IDs
 accounted.for.IDs <- c(Siblings$Child_ID, Half_Siblings$Child_ID, Other$Child_ID)
@@ -52,6 +67,8 @@ HOH.Potential.Matches.unnested.final <- HOH.Potential.Matches.unnested %>%
 
 ## Part 4: Save the HOH Potential Matches dataset
 
+We save this dataset now that it has been partialled out and investigate if there any children present. If so then they will be categorized in the Final ID Tracker excel sheet. When the HOH Potential Matches dataset is empty we can go to the next step.
+
 ```
 # Set working directory
 setwd("~/KBB_new_2/matched_siblings")
@@ -64,3 +81,5 @@ HOH.Potential.Matches.unnested.final.shorted <- HOH.Potential.Matches.unnested.f
 # Save the dataset
 write.xlsx(list(data = HOH.Potential.Matches.unnested.final.shorted), file =  "Subjects that need an ID.xlsx")
 ```
+
+##
