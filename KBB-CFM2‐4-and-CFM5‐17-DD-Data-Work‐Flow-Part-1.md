@@ -4,7 +4,7 @@
 
 ## Visualizing the WorkFlow
 
-![KBB WorkFlow](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/17d85482-0269-4662-a27e-35e62e5457b8)
+![KBB WorkFlow](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/7b19b22b-2bcd-4682-b0a2-1b41eeafd84a)
 
 
 ## Part 1: General data cleaning
@@ -119,9 +119,9 @@ Year =  '2023'
 #  filter(Date_of_Evaluation < paste(Year, Month, Day, sep="-"))
 
 ```
-## Part 2: Identify incorrect CFM screener used
+## Part 2: Identify correct/incorrect CFM screener used
 
-There is a small possibility that some of the children screened were done so with an incorrect screener. The code below check to see if that is the case. Only those with correct screeners will be saved for further data processing since their data is reliable. We created a function that used if else statements to see if each CFM screener had the age expected range. To do this we implemented `mapply` function in conjunction with `mutate`. 
+There is a small possibility that some of the children screened were done so with an incorrect CFM screener. The code below checks to see if that is the case. Only those with correct screeners will continue with further data processing since their data is reliable. Both correct and incorrect entries will be saved in respective objects. We created a function that used if else statements to see if each CFM screener had the age expected range. To do this we implemented `mapply` function in conjunction with `mutate`. 
 
 ```
 # Correct screener used?
@@ -168,24 +168,30 @@ data.frame(Frequency = cbind(table(Binded.data$Screener.Test)))
 Correct.Screeners <- Binded.data %>%
   filter(Screener.Test %in% c("Correct: CFM2-4", "Correct: CFM5-17"))
 
+# Save the incorrect screeners
+Incorrect.Screeners <- Binded.data %>%
+  filter(!(Screener.Test %in% c("Correct: CFM2-4", "Correct: CFM5-17")))
 ```
 
 
-## Part 3: Create a dataset without excluded children
+## Part 3: Create a datasets with/without excluded children
 
-We need to match children within households that meet criteria. Thus, children with an excluded label from the previous scripts will not be saved in the object Not.Excluded.Children
+Children that have a 'Yes' for the excluded label will be saved in one object and those with a 'No' will be saved in another. The latter will go to the next step.
 
 ```
+# Save excluded children
+Excluded.Children <- Correct.Screeners %>%
+  filter(Excluded == "Yes")
+
+# Save only children that do not have an excluded status
 Not.Excluded.Children <- Correct.Screeners %>%
   filter(Excluded == "No")
-
 ```
 
 
-## Part 4: Identify HOH with no matches and with at least one match
+## Part 4: Identify HOH with no matches and with at least one potential match
 
-
-From the children that do not have an exclusion label, we can nest our data by the HOH_IDs we created in previous scripts. This groups our data by HOH and allows us to run functions within these households. The code below is extracting households that have at least one DD and one non-DD pair. 
+From the children that do not have an exclusion label, we can nest our data by the HOH_IDs we created in previous scripts. This groups our data by HOH and allows us to run functions within these households. The code below is identifying households that have at least one DD and one non-DD pair and those that do not. These pairs are potential matches since they need to be investigated visually to see if they are half-siblings or full siblings.  
 
 ```
 # Nest the data by HOH_IDs
@@ -215,8 +221,24 @@ HOH.No.Matches.unnested <- select(HOH.No.Matches.unnested, -c(table, matches))
 
 ## Part 5: Save each data respectively (each is mutually exclusive)
 
-```
-# Set a save directory
-
+Each of these datasets are mutually exclusive, meaning that a child in one dataset will not (hopefully) be present in any the other datasets. The variable 'Overall.Summary' was created to describe which category a child belongs to. Additionally, potential matches have "To be Determined" since their classification will be done by hand in the next script:
 
 ```
+## Add an overall summary to each of the datasets
+Incorrect.Screeners$Overall.Summary <- "Incorrect Screener"
+Excluded.Children$Overall.Summary <- "Excluded Children"
+HOH.No.Matches.unnested$Overall.Summary <- "Unable to Match"
+HOH.Potential.Matches.unnested$Overall.Summary <- "To be Determined"
+
+# Set the save directory
+setwd("~/KBB_new_2/1_screener/final_data")
+
+# Save level one datasets
+write.xlsx(list(data = Incorrect.Screeners), file =  "1) Incorrect Screeners (level 1).xlsx")
+write.xlsx(list(data = Excluded.Children), file =  "2) Excluded Children (level 1).xlsx")
+write.xlsx(list(data = HOH.No.Matches.unnested), file =  "3) HOH No Matches (level 1).xlsx")
+write.xlsx(list(data = HOH.Potential.Matches.unnested), file =  "4) HOH Potential Matches (level 1).xlsx")
+```
+
+# Quality Control
+
