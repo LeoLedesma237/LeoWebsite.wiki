@@ -4,7 +4,7 @@
 
 ## Visualizing the WorkFlow
 
-![KBB WorkFlow](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/c23952e0-f07e-45c2-baae-c5c1c7c463ec)
+![KBB WorkFlow](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/17d85482-0269-4662-a27e-35e62e5457b8)
 
 
 ## Part 1: General data cleaning
@@ -213,7 +213,7 @@ HOH.Matches.unnested <- select(HOH.Matches.unnested, -c(table, matches))
 HOH.No.Matches.unnested <- select(HOH.No.Matches.unnested, -c(table, matches))
 ```
 
-## Part 5: Save each data respectively (each mutually exclusive)
+## Part 5: Save each data respectively (each is mutually exclusive)
 
 ```
 # Set a save directory
