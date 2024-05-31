@@ -1,6 +1,12 @@
 # Overview
 
 
+
+## Visualizing the WorkFlow
+
+![KBB WorkFlow](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/c23952e0-f07e-45c2-baae-c5c1c7c463ec)
+
+
 ## Part 1: General data cleaning
 
 The script below will be
@@ -176,7 +182,7 @@ Not.Excluded.Children <- Correct.Screeners %>%
 ```
 
 
-## Part 4: Identify Households that have at least one match
+## Part 4: Identify HOH with no matches and with at least one match
 
 
 From the children that do not have an exclusion label, we can nest our data by the HOH_IDs we created in previous scripts. This groups our data by HOH and allows us to run functions within these households. The code below is extracting households that have at least one DD and one non-DD pair. 
@@ -192,115 +198,25 @@ Not.Excluded.Children.Mapped <- Not.Excluded.Children.Nested %>%
   mutate(table = map(.x = data, .f = ~table(.x$KBB_DD_status))) %>%
   mutate(matches = map(.x = table, .f = ~length(.x) == 2))
 
-# Return only the households with matches
+# Return household with at least one potential match 
 HOH.Matches <- Not.Excluded.Children.Mapped[do.call(c,Not.Excluded.Children.Mapped$matches),]
+
+# Return households with no matches
+HOH.No.Matches <- Not.Excluded.Children.Mapped[!do.call(c,Not.Excluded.Children.Mapped$matches),]
+
+# Unnest bothdatasets so they can be saved as CSVs
+HOH.Matches.unnested <- unnest(HOH.Matches, data)
+HOH.No.Matches.unnested <- unnest(HOH.No.Matches, data)
+
+# Remove unneeded variables
+HOH.Matches.unnested <- select(HOH.Matches.unnested, -c(table, matches))
+HOH.No.Matches.unnested <- select(HOH.No.Matches.unnested, -c(table, matches))
 ```
 
-## Part 5: Matching potentially biological siblings by age
-
-The code below is pretty difficult to interpret. Essentially, it is taking potentially biological siblings (in reality just children within HOH) and is matching a DD child to a non-DD child while prioritizing those closet in age to each other. All children that were matched are present below. 
+## Part 5: Save each data respectively (each mutually exclusive)
 
 ```
-# Create two lists
-matched_names_per_household_DD_small <- list()
-matched_names_per_household_noDD_small <- list()
-
-# Match by closest of age
-for(i in 1:nrow(HOH.Matches)) {
-  
-  current_eligible_household <- HOH.Matches$data[[i]]
-  dd_df <- current_eligible_household %>% filter(KBB_DD_status == "Yes")
-  nodd_df <- current_eligible_household %>% filter(KBB_DD_status == "No")
-  
-  dd_df <- dd_df %>%
-    select(DD_Child = Child_ID,
-           Child_age)
-  
-  
-  nodd_df <- nodd_df %>%
-    select(nonDD_Child= Child_ID,
-           Child_age)
-  
-  DD_small_matched_names <- list()
-  noDD_small_matched_names <- list()
-  
-  
-  if(nrow(nodd_df) < nrow(dd_df)) {
-    for (ii in 1:nrow(nodd_df)) {
-      # Returns the observation of the DD child that is aged closest to noDD in que
-      DD_match <- dd_df[which.min(abs(dd_df$Child_age - nodd_df$Child_age[ii])), ] #needs ii
-      DD_match_no_age <- DD_match %>% select(-Child_age)
-      
-      # Returns the noDD child in que
-      noDD_match <- nodd_df[ii,] # needs ii
-      noDD_match_no_age <- noDD_match %>% select(-Child_age)
-      
-      # Convert into one observation
-      Final_match <- cbind(noDD_match_no_age,DD_match_no_age)
-      noDD_small_matched_names[[ii]] <- Final_match
-      
-      
-      # Remove the DD child chose for matching from the DD pool
-      dd_df <- dd_df[-which(dd_df$DD_Child == Final_match$DD_Child), ]
-      
-    }
-  } else if (nrow(nodd_df) >= nrow(dd_df)) {
-    for (ii in 1:nrow(dd_df)) {
-      ii = 1
-      # Returns the observation of the DD child that is aged closest to DD in que
-      noDD_match <- nodd_df[which.min(abs(nodd_df$Child_age - dd_df$Child_age[ii])), ] #needs ii
-      noDD_match_no_age <- noDD_match %>% select(-Child_age)
-      
-      # Returns the DD child in que
-      DD_match <- dd_df[ii,] # needs ii
-      DD_match_no_age <- DD_match %>% select(-Child_age)
-      
-      # Convert into one observation
-      Final_match <- cbind(noDD_match_no_age,DD_match_no_age)
-      DD_small_matched_names[[ii]] <- Final_match
-      
-      
-      # Remove the DD child chose for matching from the DD pool
-      nodd_df <- nodd_df[-which(nodd_df$nonDD_Child == Final_match$nonDD_Child), ]
-      
-    }
-  }
-  
-  matched_names_per_household_DD_small[[i]] <- do.call(rbind,DD_small_matched_names)
-  matched_names_per_household_noDD_small[[i]] <- do.call(rbind,noDD_small_matched_names) 
-  
-}
-
-# Bind all of the matched children into one dataset
-matched_data <- rbind(do.call(rbind,matched_names_per_household_DD_small),
-                      do.call(rbind,matched_names_per_household_noDD_small))
-
-# Convert it into long format
-matched_data.long <- matched_data %>%
-  pivot_longer(everything(),
-               names_to = "DD_Status",
-               values_to = "Child_ID")
-
-```
-
-## Part 7 Using the
-
-
-
-
-## Part 8: Saving the data for . 
-
-We need to start making sense of all of our data in order to create reports to share with other researchers. From all of the datasets we created from different preprocessing stages, we can use them for the following purposes.
-
-
-1) Binded.data = a number that informs on the total number of screened children
-2) Incorrect Screener table = a table that indicates the frequency of tester error for the screeners
-3) Correct.Screeners = a dataset used for the main reporting of our DD/noDD numbers
-4) Excluded Children table = a table of excluded and not excluded children by their DD status
-5) HOH_Matches = a number that gives us the total number of HOH that will be asked to be recruited
-6) matched_data.long = all children that were able to be matched
-
-```
+# Set a save directory
 
 
 ```
