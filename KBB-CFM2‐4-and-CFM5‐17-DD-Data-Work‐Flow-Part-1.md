@@ -4,8 +4,7 @@
 
 ## Visualizing the WorkFlow
 
-![KBB WorkFlow](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/7b19b22b-2bcd-4682-b0a2-1b41eeafd84a)
-
+![KBB WorkFlow](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/4009699a-cb88-48dc-99f8-c3b2b01dece4)
 
 ## Part 1: General data cleaning
 
