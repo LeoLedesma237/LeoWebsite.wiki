@@ -91,7 +91,7 @@ We save this dataset now that it has been partialled out and investigate if ther
 # Set working directory
 setwd("~/KBB_new_2/matched_siblings")
 
-#
+# Save the partialled out HOH Potential Matches
 HOH.Potential.Matches.unnested.final.shorted <- HOH.Potential.Matches.unnested.final %>%
   select(HOH_ID, Name_of_the_Village, Date_of_Evaluation, HOH_First_Name, HOH_Last_Name, Respondant_First_Name, Respondant_Last_Name, Respondant_relationship, BF, BM, Child_First_Name, Child_Last_Name, Child_Date_of_Birth, Child_age, Child_Gender, Epilepsy, KBB_DD_status, Child_ID, Overall.Summary) %>%
   arrange(HOH_ID)
@@ -114,3 +114,41 @@ Matched siblings share the same biological mother and father. They will be given
 # There is no code for this chunk
 ```
 
+## Part 6: Combining all datasets into a Final Dataset
+
+```
+# Creating a final dataset
+Manual.Groupings <- rbind(Siblings,
+                    Half_Siblings,
+                    Other)
+
+# Bind the mutually exclusive datasets back into one
+Reconstructed.data.final <- rbind(Incorrect.Screeners.final,
+                                  Excluded.Children.final,
+                                  HOH.No.Matches.unnested.final,
+                                  HOH.Potential.Matches.unnested.final)
+
+# Give it an empty variable that represents ID
+Reconstructed.data.final$ID <- NA
+
+# Keep the same variables in the same order as ID. Tracker
+Reconstructed.data.final <- Reconstructed.data.final[, c(names(Manual.Groupings))]
+
+# Merge everything into one Final Dataset
+Final.Data <- rbind(Manual.Groupings,
+                    Reconstructed.data.final)
+
+# Set the order of the overall summary
+Final.Data <- Final.Data %>%
+  mutate(Overall.Summary = factor(Overall.Summary,
+                                  levels = c("Incorrect Screener",
+                                             "Excluded Children",
+                                             "No Matches Within HOH",
+                                             "Recruited With Incorrect Screener",
+                                             "Control for Incorrect Screener",
+                                             "Should have been Excluded",
+                                             "Control for Excluded Child",
+                                             "Manual: Unable to Match",
+                                             "Manual: Match Half-Siblings",
+                                             "Manual: Matched Siblings")))
+```
