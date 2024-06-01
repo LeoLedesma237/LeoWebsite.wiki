@@ -1,6 +1,16 @@
 # Overview
 
+This script has a main manual component where that matching between DD and non-DD pairs occurs by hand. The first few chunks of code get the data prepared for visual inspection and categorization. Once that is done and saved, this script is rerun to create a comprehensive scored screener. This will be the dataset used for any future descriptive statistic plans of the sample.
 
+- Part 1: Running previous scripts
+- Part 2: Loading in mutually exclusive datasets
+- Part 3: Partialling out IDs from the datasets above by the categorizations in the Final ID Tracker
+- Part 4: Saving the partialled out HOH potential matches dataset
+- Part 5: Visual inspection and categorization of children
+- Part 6: Combining all datasets into one dataset
+- Part 7: Saving the created comprehensive screener
+
+There is also a **Quality Control** section where visual data inspection confirms the code from these chunks are functioning as intended.
 
 ## Visualizing the WorkFlow
 
@@ -15,7 +25,7 @@ You can view each one in more depth by clicking on the following:
 - [KBB CFM2‐4 and CFM5‐17 DD Data Work‐Flow Part 1](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-CFM2%E2%80%904-and-CFM5%E2%80%9017-DD-Data-Work%E2%80%90Flow-Part-1)
  
 ```
-# Run Previous Scripts
+# Part 1: Run Previous Scripts
 setwd("~/GitHub/LeoWebsite/KBB.Scripts")
 
 source("CFM2_4.Scoring.R")
