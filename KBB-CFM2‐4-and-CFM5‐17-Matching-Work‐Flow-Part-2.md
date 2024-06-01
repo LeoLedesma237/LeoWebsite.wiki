@@ -100,4 +100,17 @@ HOH.Potential.Matches.unnested.final.shorted <- HOH.Potential.Matches.unnested.f
 write.xlsx(list(data = HOH.Potential.Matches.unnested.final.shorted), file =  "Subjects that need an ID.xlsx")
 ```
 
-##
+## Part 5: Manually grouping children
+
+We need to open the 'Subjects that need an ID.xlsx' excel file and categorize any of the children there into the following groups:
+
+1) Matched Siblings
+2) Matched Half-Siblings
+3) Unable to Match
+
+Matched siblings share the same biological mother and father. They will be given an ID and recruited into the study. Matched Half-Siblings will be available as back-ups if we run into issues with recruitment of biological siblings. Lastly, any child that was unable to be matched from this dataset will be placed in the unable to match (Other) category. This information is saved in 'Final ID Tracker.xlsx'
+
+```
+# There is no code for this chunk
+```
+
