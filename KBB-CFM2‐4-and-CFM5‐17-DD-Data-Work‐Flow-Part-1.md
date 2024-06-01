@@ -238,6 +238,8 @@ HOH.No.Matches.unnested <- select(HOH.No.Matches.unnested, -c(table, matches))
 
 Each of these datasets are mutually exclusive, meaning that a child in one dataset will not (hopefully) be present in any the other datasets. The variable 'Overall.Summary' was created to describe which category a child belongs to. Additionally, potential matches have "To be Determined" since their classification will be done by hand in the next script:
 
+We will also save all of the children in CFM2-4 and CFM5-4 dataset binded before any data manipulation to use as quality control for the next script. 
+
 ```
 ## Add an overall summary to each of the datasets
 Incorrect.Screeners$Overall.Summary <- "Incorrect Screener"
@@ -253,6 +255,7 @@ write.xlsx(list(data = Incorrect.Screeners), file =  "1) Incorrect Screeners (le
 write.xlsx(list(data = Excluded.Children), file =  "2) Excluded Children (level 1).xlsx")
 write.xlsx(list(data = HOH.No.Matches.unnested), file =  "3) HOH No Matches (level 1).xlsx")
 write.xlsx(list(data = HOH.Potential.Matches.unnested), file =  "4) HOH Potential Matches (level 1).xlsx")
+write.xlsx(list(data = Binded.data), file = "All Children.xlsx")
 ```
 
 # Quality Control
