@@ -152,3 +152,38 @@ Final.Data <- Final.Data %>%
                                              "Manual: Match Half-Siblings",
                                              "Manual: Matched Siblings")))
 ```
+
+## Part 7: Save the Final Dataset
+
+This saved dataset contains almost all of the information needed to write a report. Use this dataset to do descriptive statistics on your data. The best variable by far is Overall.Summary.
+
+```
+# Set the working directory
+setwd("~/KBB_new_2")
+
+# Save the data
+write.xlsx(list(data = Final.Data), file =  "Comprehensive Screener Scoring.xlsx")
+```
+
+# Quality Control
+
+Check for duplicates
+
+```
+## Quality Control
+sum(duplicated(Final.Data$Child_ID))
+```
+
+## All initial children present in final
+
+```
+# Set the save directory
+setwd("~/KBB_new_2/1_screener/final_data")
+
+# Load in data
+Binded.data <- read_excel("All Children.xlsx")
+
+# Compare ID's (should equal 0)
+setdiff(Final.Data$Child_ID, Binded.data$Child_ID)
+setdiff(Binded.data$Child_ID, Final.Data$Child_ID)
+```
