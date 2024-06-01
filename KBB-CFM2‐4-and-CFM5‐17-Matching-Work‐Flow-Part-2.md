@@ -2,10 +2,28 @@
 
 
 
-## Run the previous screener preprocessing scripts.
+## Visualizing the WorkFlow
 
+![KBB WorkFlow2](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/1eec1c15-dfdc-4cb5-8df5-8395e1561e04)
+
+
+## Part 1: Run the previous screener preprocessing scripts.
+
+You can view each one in more depth by clicking on the following:
+- [KBB CFM2‐4 and Birbeck Epilepsy Scoring](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-CFM2%E2%80%904-and-Birbeck-Epilepsy-Scoring)
+- [KBB CFM5‐17 and Birbeck Epilepsy Scoring](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-CFM5%E2%80%9017-and-Birbeck-Epilepsy-Scoring)
+- [KBB CFM2‐4 and CFM5‐17 DD Data Work‐Flow Part 1](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-CFM2%E2%80%904-and-CFM5%E2%80%9017-DD-Data-Work%E2%80%90Flow-Part-1)
+ 
 ```
+# Run Previous Scripts
+setwd("~/GitHub/LeoWebsite/KBB.Scripts")
 
+source("CFM2_4.Scoring.R")
+source("CFM5_17.Scoring.R")
+source("CFM.Before.Matching.R")
+
+# Remove all global environment objects to declutter
+rm(list=ls())
 
 ```
 
