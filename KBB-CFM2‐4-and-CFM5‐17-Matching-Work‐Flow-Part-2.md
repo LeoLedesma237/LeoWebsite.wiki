@@ -177,7 +177,7 @@ write.xlsx(list(data = Final.Data), file =  "Comprehensive Screener Scoring.xlsx
 
 # Quality Control
 
-Check for duplicates
+## Check for duplicates
 
 ```
 ## Quality Control
