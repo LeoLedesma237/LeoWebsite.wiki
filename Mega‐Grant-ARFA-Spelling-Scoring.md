@@ -28,6 +28,7 @@ ARFA.spelling <- read_excel("ARFA_Spelling_mistakes.xlsx")
 
 The 7 variables represent types of errors that were extracted for each item respectively. They were summed up for each subject. If there were 0 errors then they receive a score of 0, if there was 1 error they received a score of 1, and if there were 2 or more errors they received a score of 2. These scores were then added for each item give a composite score of spelling error. The possible min score for spelling errors is 0 and the max is 44. 
 
+The scoring for each individual item and for the composite were all saved in the same dataset. 
 
 ```
 # Items Spelling Error list
@@ -84,6 +85,7 @@ ARFA.spelling.scored <- cbind(ARFA.spelling,
 
 ## Part 3 Calculating Spelling Error Z-scores
 
+The `scale` function was used to calculate Z-scores for Spelling Error. This can also be done manually by subtracting each score from the mean of scores and then dividing it by the standard deviation of those scores. The outcome are values whose mean is equal to 0 and standard deviation equal to 1. Scores that are two or more standard deviations away from the mean could be considered problematic. 
 
 ```
 # Introduce Z scores into the dataset
