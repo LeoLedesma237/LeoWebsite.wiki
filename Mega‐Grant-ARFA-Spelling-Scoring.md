@@ -1,10 +1,16 @@
 # Overview
 
-The function of this script is to score information about the ARFA spelling portion. 
+The function of this script is to score information about the ARFA spelling portion. There are four parts to this script.
 
+- Part 1: Loading in the ARFA Spelling raw data
+- Part 2: Scoring the data
+- Part 3: Calculating Z-score performance
+- Part 4: Saving the scored data and poor performers
 
 
 ## Part 1: Loading in the data
+
+This dataset contains the spelling of 22 words/sentences in Russian from subjects. Each item was scored based on 7 different types of errors that could have occurred (I am not familiar with them). Additionally each item has a variable indicate whether the tester had to repeat themselves or not. 
 
 ```
 library(readxl)
@@ -19,6 +25,9 @@ ARFA.spelling <- read_excel("ARFA_Spelling_mistakes.xlsx")
 ```
 
 ## Part 2: Scoring Spelling Errors
+
+The 7 variables represent types of errors that were extracted for each item respectively. They were summed up for each subject. If there were 0 errors then they receive a score of 0, if there was 1 error they received a score of 1, and if there were 2 or more errors they received a score of 2. These scores were then added for each item give a composite score of spelling error. The possible min score for spelling errors is 0 and the max is 44. 
+
 
 ```
 # Items Spelling Error list
