@@ -73,7 +73,7 @@ ARFA.spelling.scored <- cbind(ARFA.spelling,
   tibble()
 ```
 
-## Part 3 Calculate Spelling Error Z-scores
+## Part 3 Calculating Spelling Error Z-scores
 
 
 ```
