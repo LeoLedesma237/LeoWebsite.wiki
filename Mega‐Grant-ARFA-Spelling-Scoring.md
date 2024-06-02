@@ -7,6 +7,7 @@ The function of this script is to score information about the ARFA spelling port
 - Part 3: Calculating Z-score performance
 - Part 4: Saving the scored data and poor performers
 
+There is also a **Quality Control** section where visual data inspection confirms the code from these chunks are functioning as intended.
 
 ## Part 1: Loading in the data
 
@@ -109,4 +110,31 @@ write_csv(ARFA.spelling.scored, file = "ARFA.Spelling.Errors.Scored.csv")
 
 # Save the tweaked version of Spelling performance
 write.xlsx(ARFA.spelling.scored.2SD, file = "ARFA.Spelling.Errors.Scored.2SD.xlsx")
+```
+
+# Quality Control
+
+
+## Checking for duplicate IDs
+
+
+```
+sum(duplicated(ARFA.spelling.scored$ID))
+
+``` 
+
+
+## Check to see if output IDs matched initial dataset
+
+```
+setdiff(ARFA.spelling.scored$ID, ARFA.spelling$ID)
+
+```
+
+
+## Check to see if there are NA's in Spelling Error
+
+
+```
+sum(is.na(ARFA.spelling.scored$Spelling_Error))
 ```
