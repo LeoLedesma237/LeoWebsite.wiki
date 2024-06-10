@@ -9,6 +9,7 @@ This script has a main manual component where that matching between DD and non-D
 - Part 5: Visual inspection and categorization of children
 - Part 6: Combining all datasets into one dataset
 - Part 7: Saving the created comprehensive screener
+- Part 8: Saving a version to send to colleagues
 
 There is also a **Quality Control** section where visual data inspection confirms the code from these chunks are functioning as intended.
 
