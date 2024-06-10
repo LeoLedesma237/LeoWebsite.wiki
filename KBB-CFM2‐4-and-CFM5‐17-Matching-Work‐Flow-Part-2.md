@@ -182,6 +182,7 @@ write.xlsx(list(data = Final.Data), file =  "Comprehensive Screener Scoring.xlsx
 ```
 ## Quality Control
 sum(duplicated(Final.Data$Child_ID))
+Final.Data$Child_ID[duplicated(Final.Data$Child_ID)]
 ```
 
 ## All initial children present in final
@@ -196,4 +197,38 @@ Binded.data <- read_excel("All Children.xlsx")
 # Compare ID's (should equal 0)
 setdiff(Final.Data$Child_ID, Binded.data$Child_ID)
 setdiff(Binded.data$Child_ID, Final.Data$Child_ID)
+
+# Same size (should be TRUE)
+length(Final.Data$Child_ID) == length(Binded.data$Child_ID)
 ```
+
+## Does every HOH recruited sibling have a pair?
+
+These should all be 0's
+```
+# Does every HOH Siblings have a DD and no DD pair?
+Siblings %>%
+  group_by(HOH_ID) %>%
+  transmute(n = n_distinct(KBB_DD_status)) %>%
+  filter(n <2)
+
+# Quality checker- a mismatch between DD and no DD
+Siblings %>%
+  group_by(HOH_ID) %>%
+  count(HOH_ID) %>%
+  filter(n %% 2 != 0)
+```
+
+## Were correct IDs given?
+
+These should all be 0's
+```
+## Quality Control
+sum(duplicated(Siblings$ID))
+Siblings$ID[duplicated(Siblings$ID)]
+
+# Compare ID's (should equal 0)
+setdiff(1:length(Siblings$Child_ID), Siblings$ID)
+```
+
+
