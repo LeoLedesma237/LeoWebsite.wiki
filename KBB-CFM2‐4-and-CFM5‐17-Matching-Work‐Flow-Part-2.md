@@ -176,6 +176,19 @@ setwd("~/KBB_new_2")
 write.xlsx(list(data = Final.Data), file =  "Comprehensive Screener Scoring.xlsx")
 ```
 
+## Part 8: Saving a version to send to colleagues
+
+```
+# Quick modification
+setwd("~/KBB_new_2/matched_siblings")
+Siblings.DOE.arranged <- read_excel("Final ID Tracker.xlsx", sheet= "Siblings") %>%
+  arrange(Date_of_Evaluation)
+
+# Save the data
+write.xlsx(list(data = Siblings.DOE.arranged), file =  "Final ID Tracker send to A.xlsx")
+```
+
+
 # Quality Control
 
 ## Check for duplicates
