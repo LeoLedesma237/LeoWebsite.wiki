@@ -231,4 +231,10 @@ Siblings$ID[duplicated(Siblings$ID)]
 setdiff(1:length(Siblings$Child_ID), Siblings$ID)
 ```
 
+## Is all Overall.Summary present?
 
+
+```
+# Any overall summary missing?
+sum(is.na(Final.Data$Overall.Summary))
+```
