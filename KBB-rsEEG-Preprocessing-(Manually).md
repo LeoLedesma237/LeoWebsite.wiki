@@ -17,6 +17,7 @@ The listed scripts do the following to the resting-state EEG (rsEEG) data.
 ### Part 1: Load in the data
 
 - These steps work specifically for BrainVision recordings. EEG recordings with other software will require different steps (ex: ONR .xdf files). 
+- This also seems to load in channel information automatically.
 
 ![Loading BrainVision Files](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/2493fe83-3bfc-42d7-a776-6aef8652ea81)
 
