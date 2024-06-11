@@ -3,9 +3,15 @@
 The listed scripts do the following to the resting-state EEG (rsEEG) data. 
 
 
-1. sdfds
-2. edfdsf
-3. asdfsdf
+- Part 1: Load in the data
+- Part 2: Getting to know the data
+- Part 3: Filter the data (1-45 Hz)
+- Part 4: Re-reference (TP9, TP10)
+- Part 5: Interpolating noisy channels
+- Part 6: Segmentation rejection
+- Part 7: Running ICA
+- Part 8: Removing blink components
+- Part 9: Saving cleaned EEG data
 
 
 ### Part 1: Load in the data
@@ -29,32 +35,32 @@ The listed scripts do the following to the resting-state EEG (rsEEG) data.
 ![Get to know our data](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/dd1c9529-f0f6-4f7e-8205-2b0c0b950f7e)
 
 
-### Part 2: Filter the data
+### Part 3: Filter the data
 - 1 - 45 Hz
 
 ![Filtering the data](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/3da6ab62-a99d-4f7f-8dcc-26a73a913801)
 
 
-### Part 3: Re-reference
+### Part 4: Re-reference
 - TP9 and TP10
 - The channel numbers coincide with the .vhdr file
 - Notice after doing this the Reference row will be changed to Yes
 
 ![Re-reference the data](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/dec32ef9-3a7b-48de-bad4-f318a99d1551)
 
-### Part 4: Check for noisy channels and interpolate them
+### Part 5: Check for noisy channels and interpolate them
 
 ![Interpolation Noisy Channels](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/52cd0183-d6e4-4e62-9c6b-3459e52b0088)
 
 
-### Part 5: Segmentation rejection
+### Part 6: Segmentation rejection
 
 - Remove segments of data that look noisy. However, if the noise seems to be blink related then leave that in.
 
 ![Segmentation Rejection](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/f89dcae2-aa10-4cc4-ae39-7b2688f8aa72)
 
 
-### Part 6: Running ICA
+### Part 7: Running ICA
 
 ![Decomposing data by ICA](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/39646446-4ea4-419d-8c2d-c52bcf071f8f)
 
@@ -64,7 +70,7 @@ The listed scripts do the following to the resting-state EEG (rsEEG) data.
 ![Decomposing data by ICA Part 2](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/7fd3416a-56c7-4d04-8a65-58937e7f0499)
 
 
-### Part 7: Removing blink components
+### Part 8: Removing blink components
 
 ![Inspect or label components](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/e9f3cf0d-8367-40e0-ad5b-951e6ff0a226)
 
@@ -77,7 +83,9 @@ The listed scripts do the following to the resting-state EEG (rsEEG) data.
 ![Remove Components](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/52ede80d-beb2-40ae-82d5-9d179f3e9a28)
 
 
-### Part 8: 
+### Part 9: Save the EEG data
+
+
 
 
  
