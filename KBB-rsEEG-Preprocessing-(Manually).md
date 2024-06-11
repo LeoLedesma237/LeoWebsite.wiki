@@ -28,13 +28,13 @@ The listed scripts do the following to the resting-state EEG (rsEEG) data.
 - 31 Channels were loaded (is consistent with the .vhdr file; Pz is the reference so it is not counted)
 - Sampling rate is 500 Hz (500 data points recorded in a second)
 - Epochs is equal to 1. This means the data is continuous- there are no segments.
-- Epoch end (sec) is 192. Divide this number by 60 and we get 3 minutes.
-- Frames per epoch is 96260. This number is calculated by multiplying 500 by the number of seconds (183 x 500 = ~96260).
+- Epoch end (sec) is 181. Divide this number by 60 and we get 3 minutes.
+- Frames per epoch is 90920. This number is calculated by multiplying 500 by the number of seconds (181 x 500 = ~90920).
 - Reference is unknown because we have not re-reference the data yet. We do know already that Pz was the reference electrode during the dry-EEG recording. 
 - ICA weights are set to 'No' because ICA has not been run yet.
 - Dataset size (Mb) indicates how large the recording is. 12.8 Mb is pretty small, I have several stat textbooks saved as PDFs that are 2-4 times larger than this. 
 
-![Get to know our data](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/5724c35b-b226-4659-9cdc-5fce3de22e9c)
+![Get to know our data](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/352a771e-a73c-4758-a4f5-f7988e2aa105)
 
 
 ### Part 3: Filter the data
@@ -51,6 +51,16 @@ The listed scripts do the following to the resting-state EEG (rsEEG) data.
 ![Re-reference the data](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/dec32ef9-3a7b-48de-bad4-f318a99d1551)
 
 ### Part 5: Check for noisy channels and interpolate them
+
+- There are two ways to investigate for noisy channels. Both give the same information. The first is comparing the signals of each channel to each other in the recording. The other is calculating the power spectra of each channel and comparing those to each other. The signals that tend to deviate too much from the rest are considered noisy and should be interpolated. 
+
+#### Investigate using scrolling
+
+![Investigating Noisy Channels (Scroll)](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/d5a22f82-2fcc-49ec-b3a9-646c97d05d14)
+
+#### Investigate using spectra and maps
+
+![Investigating Noisy Channels (Spectra and Maps)](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/4851e3a3-6005-4db6-ac4e-e72c71cf9d74)
 
 - Save the channel names in a separate excel file for each EEG recording.
 
