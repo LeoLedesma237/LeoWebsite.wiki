@@ -59,6 +59,7 @@ The listed scripts do the following to the resting-state EEG (rsEEG) data.
 ### Part 6: Segmentation rejection
 
 - Remove segments of data that look noisy. However, if the noise seems to be blink related then leave that in.
+- Record the EEG recording length before and after segmentation rejection in a separate excel sheet. 
 
 ![Segmentation Rejection](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/f89dcae2-aa10-4cc4-ae39-7b2688f8aa72)
 
