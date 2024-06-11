@@ -28,13 +28,13 @@ The listed scripts do the following to the resting-state EEG (rsEEG) data.
 - 31 Channels were loaded (is consistent with the .vhdr file; Pz is the reference so it is not counted)
 - Sampling rate is 500 Hz (500 data points recorded in a second)
 - Epochs is equal to 1. This means the data is continuous- there are no segments.
-- Epoch end (sec) is 183. Divide this number by 60 and we get 3 minutes.
-- Frames per epoch is 91530. This number is calculated by multiplying 500 by the number of seconds (183 x 500 = ~91530).
+- Epoch end (sec) is 192. Divide this number by 60 and we get 3 minutes.
+- Frames per epoch is 96260. This number is calculated by multiplying 500 by the number of seconds (183 x 500 = ~96260).
 - Reference is unknown because we have not re-reference the data yet. We do know already that Pz was the reference electrode during the dry-EEG recording. 
 - ICA weights are set to 'No' because ICA has not been run yet.
-- Dataset size (Mb) indicates how large the recording is. 12.1 Mb is pretty small, I have several stat textbooks saved as PDFs that are 2-4 times larger than this. 
+- Dataset size (Mb) indicates how large the recording is. 12.8 Mb is pretty small, I have several stat textbooks saved as PDFs that are 2-4 times larger than this. 
 
-![Get to know our data](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/dd1c9529-f0f6-4f7e-8205-2b0c0b950f7e)
+![Get to know our data](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/5724c35b-b226-4659-9cdc-5fce3de22e9c)
 
 
 ### Part 3: Filter the data
@@ -96,6 +96,15 @@ The listed scripts do the following to the resting-state EEG (rsEEG) data.
 
 
 ### Part 10: Save the EEG data
+
+Notice the following about our saved data
+- 2 channels were 'lost' due to them being re-referenced
+- There are 10 events now. These represent 'boundary' events that show in the data were a segment was removed from the data. 
+- The sampling rate was kept at 500 Hz
+- The length of the recording was reduced by ~8 seconds.
+- TP9 and TP10 were used for re-referencing
+- ICA was conducted
+- The dataset became larger (probably due to ICA)
 
 ![Saving EEG data](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/0d1a0cc0-e85b-4594-92ee-b0143e0eb513)
 
