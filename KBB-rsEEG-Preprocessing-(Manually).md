@@ -109,14 +109,14 @@ The listed scripts do the following to the resting-state EEG (rsEEG) data.
 
 Notice the following about our saved data
 - 2 channels were 'lost' due to them being re-referenced
-- There are 10 events now. These represent 'boundary' events that show in the data were a segment was removed from the data. 
+- There are 3 events now. These represent 'boundary' events that show in the data were a segment was removed from the data. 
 - The sampling rate was kept at 500 Hz
-- The length of the recording was reduced by ~8 seconds.
+- The length of the recording was reduced by ~2 seconds.
 - TP9 and TP10 were used for re-referencing
 - ICA was conducted
 - The dataset became larger (probably due to ICA)
 
-![Saving EEG data](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/0d1a0cc0-e85b-4594-92ee-b0143e0eb513)
+![Saving EEG data](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/1cd958f0-5329-4df5-93cd-b2fe8facf777)
 
 
  
