@@ -92,12 +92,12 @@ The listed scripts do the following to the resting-state EEG (rsEEG) data.
 
 - This is an example of what the excel sheet recording all of this information would look like. 
 
-![Excel Sheet Tracker](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/dbe8a8af-8bcd-46ff-9613-af449d23a08c)
+![Excel Sheet Tracker](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/4af35782-cc4d-4ae1-ac9c-82651520ba6d)
 
 
 ### Part 10: Save the EEG data
 
-
+![Saving EEG data](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/0d1a0cc0-e85b-4594-92ee-b0143e0eb513)
 
 
  
