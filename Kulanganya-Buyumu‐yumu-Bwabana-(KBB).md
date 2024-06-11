@@ -34,6 +34,8 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 
 - To learn about the trigger codes used for the CPT [KBB CPT Triggers (PsychoPy)](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-CPT-Triggers-(PsychoPy))
 
+# Neuroimaging Pilot
+
 ## Preprocessing EEG
 
 - Preprocessing resting-state EEG data: [KBB rsEEG Preprocessing (Manually)](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-rsEEG-Preprocessing-(Manually))
