@@ -50,6 +50,8 @@ The listed scripts do the following to the resting-state EEG (rsEEG) data.
 
 ### Part 5: Check for noisy channels and interpolate them
 
+- Save the channel names in a separate excel file for each EEG recording.
+
 ![Interpolation Noisy Channels](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/52cd0183-d6e4-4e62-9c6b-3459e52b0088)
 
 
