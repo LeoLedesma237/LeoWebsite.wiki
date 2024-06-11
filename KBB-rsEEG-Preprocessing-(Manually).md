@@ -11,7 +11,8 @@ The listed scripts do the following to the resting-state EEG (rsEEG) data.
 - Part 6: Segmentation rejection
 - Part 7: Running ICA
 - Part 8: Removing blink components
-- Part 9: Saving cleaned EEG data
+- Part 9: Documenting the steps
+- Part 10: Saving cleaned EEG data
 
 
 ### Part 1: Load in the data
@@ -86,8 +87,14 @@ The listed scripts do the following to the resting-state EEG (rsEEG) data.
 
 ![Remove Components](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/52ede80d-beb2-40ae-82d5-9d179f3e9a28)
 
+### Part 9: Documenting the cleaning steps
 
-### Part 9: Save the EEG data
+- This is an example of what the excel sheet recording all of this information would look like. 
+
+![Excel Sheet Tracker](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/dbe8a8af-8bcd-46ff-9613-af449d23a08c)
+
+
+### Part 10: Save the EEG data
 
 
 
