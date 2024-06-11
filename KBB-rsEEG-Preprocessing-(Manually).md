@@ -59,6 +59,7 @@ The listed scripts do the following to the resting-state EEG (rsEEG) data.
 
 ### Part 6: Segmentation rejection
 
+- Set viewer to 120 microVolts
 - Remove segments of data that look noisy. However, if the noise seems to be blink related then leave that in.
 - Record the EEG recording length before and after segmentation rejection in a separate excel sheet. 
 
