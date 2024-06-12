@@ -22,7 +22,9 @@ There will be no code or images for most of these steps since they are very simi
 
 ## Part 6: Interpolate Noisy Channels
 
-## Part 7: Run ICA
+## Part 7: Remove Noisy Segments
+
+## Part 8: Run ICA
 
 ## Part 9: Remove Blink Components
 
