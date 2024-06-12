@@ -43,3 +43,7 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 - Running FFT on the clean rsEEG data: [KBB rsEEG FFT](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-rsEEG-FFT)
 
 - Visualizing the rsEEG power spectrum: [KBB rsEEG Power Spectrum](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-rsEEG-Power-Spectrum)
+
+## Mismatch Negativity (MMN)
+
+- Preprocessing MMN EEG data: [KBB MMN Preprocessing (Manually)](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-MMN-Preprocessing-(Manually))
