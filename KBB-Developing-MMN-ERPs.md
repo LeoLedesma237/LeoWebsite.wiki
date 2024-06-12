@@ -83,10 +83,11 @@ Standard stimulus
 
 ## Part 7: Manually Inspect the ERPs for each channel
 
+![MMN Syllables ERPs Example 1](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/f4ad9fb7-1116-4ff3-a224-1013bbfe98db)
 
 
 
-## Part 8:
+## Part 8: To be determined
 
 
 
