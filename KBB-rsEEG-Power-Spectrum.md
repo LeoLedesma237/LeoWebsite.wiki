@@ -98,3 +98,5 @@ Combined.Cz.power.spectrum %>%
   labs(title = "CZ Mean Power Spectrum Eyes Open") +
   theme_classic()
 ```
+
+![CZ Mean Power Spectrum Eyes Open](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/a9d197f9-b259-459f-9140-5624b9e43637)
