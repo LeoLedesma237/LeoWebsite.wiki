@@ -1,7 +1,10 @@
-sdfsd
+## Overview
 
+This script is pretty complex but pretty easy to use.
 
-
+Part 1: Setting working and saving directories
+Part 2: Obtaining the names of rsEEG files that need to be FFT
+Part 3: Running FFT and saving output
 
 ### Part 1: Setting working and saving directories
 
@@ -94,7 +97,7 @@ end
 eegFiles = eegFiles(~cellfun('isempty',eegFiles));
 ```
 
-## Part 3: Run FFT
+## Part 3: Run FFT and save the output
 
 This complex code takes each cleaned rsEEG file and outputs an excel file that contains the power for each frequency for each channel. Everything is saved automatically. 
 
