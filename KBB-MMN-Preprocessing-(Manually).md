@@ -1,6 +1,6 @@
 # Overview
 
-There will be no code or images for most of these steps since they are very similar to [KBB rsEEG Preprocessing (Manually)](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-rsEEG-Preprocessing-(Manually)).
+There will be no code or images for these steps since they are very similar to [KBB rsEEG Preprocessing (Manually)](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-rsEEG-Preprocessing-(Manually)).
 
 
 ## Part 1: Load in the data
