@@ -2,9 +2,9 @@
 
 This script is pretty complex but pretty easy to use.
 
-Part 1: Setting working and saving directories
-Part 2: Obtaining the names of rsEEG files that need to be FFT
-Part 3: Running FFT and saving output
+- Part 1: Setting working and saving directories
+- Part 2: Obtaining the names of rsEEG files that need to be FFT
+- Part 3: Running FFT and saving output
 
 ### Part 1: Setting working and saving directories
 
