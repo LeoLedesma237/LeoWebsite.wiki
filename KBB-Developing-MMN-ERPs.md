@@ -8,25 +8,33 @@
 
 ## Part 2: Create an Event List
 
-This is best done by code. It is difficult to do it accurately with the GUI system if the markers having spacings in them. Below is the code that creates the Event List we need. It is essentially an .txt file that is needed for the next steps. 
+This is best done by code, however it is quite odd! As in Part 1, we use the `pop_squeezevents(EEG)` function to identify the types of markers and their frequency. We have markers whose names include spaces Ex: 'S  3' or 'S  4'. This is problematic however the code below can get around this. We first present that the marker names do not have spaces between the characters. Then, we run the code that gives then a numeric value. This code will not work for these markers but will for 'boundary'- they get converted to -99. Additionally, the marker names get changes from 'S  3' and 'S  4' to 'S3' and 'S4' respectively. The reason for this is unclear but it can be verified using the `pop_squeezevents(EEG)` function again. Then we rerun the same code and now the markers `S3` and 'S4' get converted into the numeric values we need. 
 
-For the code below, the numbers in the second row indicate the numeric values the marker names are being changed to. In the third row, those are the names of the markers in the data. Every marker must have a numeric value associated with it or else the ERPLAB may start merging them or doing something incorrectly!
-
-You will know if this was done correctly because the Command Window will report every instance where a marker gets encoded to the numeric value we assigned it to. 
+Result:
+- 'S3' = 3 (deviant)
+- 'S4' = 4 (standard)
 
 ```
+pop_squeezevents(EEG)
+
+
 EEG  = pop_creabasiceventlist( EEG , ...
-    'BoundaryNumeric', { -99   3   4   14   17 }, ...
-    'BoundaryString', { 'boundary' 'S  3 ' 'S  4' 'R  4' 'R  7'}, ...
-    'Eventlist', 'Z:\Leo\KBB_EEG_Pilot\Event List\MMN_syllable_condition_event_list.txt' );
+    'BoundaryNumeric', { -99   3   4   14   17}, ...
+    'BoundaryString', { 'boundary     ' 'S3  ' 'S4' 'R4'  'R7'}, ...
+    'Eventlist', 'Z:\Leo\KBB_EEG_Pilot\Event List\Matt_MMN_syllable_condition_event_list.txt' ); % GUI: 12-Jun-2024 01:13:40
 
+
+pop_squeezevents(EEG)
+
+
+EEG  = pop_creabasiceventlist( EEG , ...
+    'BoundaryNumeric', { -99   3   4   14   17}, ...
+    'BoundaryString', { 'boundary     ' 'S3  ' 'S4' 'R4'  'R7'}, ...
+    'Eventlist', 'Z:\Leo\KBB_EEG_Pilot\Event List\MMN_syllable_condition_event_list.txt' ); % GUI: 12-Jun-2024 01:13:40
+
+pop_squeezevents(EEG)
 ```
 
-Afterwards export this Event List txt file since we will need to for later steps. 
-
-![Exporting Event List](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/f55227b7-558a-40a6-874b-1cbde901fb52)
-
-- Lastly, you will need to import it to every new file. You create this text file one time but then needs to be imported for each EEG file that needs ERPs extracted from it. 
 
 
 ## Part 3: Creating Bins
