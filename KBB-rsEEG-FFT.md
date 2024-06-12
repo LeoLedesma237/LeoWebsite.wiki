@@ -6,6 +6,8 @@ This script is pretty complex but pretty easy to use.
 - Part 2: Obtaining the names of rsEEG files that need to be FFT
 - Part 3: Running FFT and saving output
 
+This script is specifically for rsEEG files that have 'Open' in the name. To make it applicable for closed rsEEG files that have 'Closed' in the name, you can change 'Open' to 'Closed' in the `contains` function in Part 2. 
+
 ### Part 1: Setting working and saving directories
 
 - Indicate the pathway where the clean rsEEG files are located
