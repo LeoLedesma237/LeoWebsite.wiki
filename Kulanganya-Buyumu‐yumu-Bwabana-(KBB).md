@@ -36,7 +36,7 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 
 # Neuroimaging Pilot
 
-## resting-state EEG (Eyes Open and Closed)
+## Resting-state EEG (Eyes Open and Closed)
 
 - Preprocessing resting-state EEG data: [KBB rsEEG Preprocessing (Manually)](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-rsEEG-Preprocessing-(Manually))
 
