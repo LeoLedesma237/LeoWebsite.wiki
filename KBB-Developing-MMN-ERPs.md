@@ -15,8 +15,12 @@ The marker names will be associated with the following numbers:
 
 - 3 = S3 (Deviant syllable) 
 - 4 = S4 (Standard syllable)  
+- -99 = boundary
+- 14 = R4 (meaningless)
+- 17 = R7 (meaningless)
 ![Assigning markers numeric values](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/5aa53f19-a310-4117-800e-61698e26b5ba)
 
+- Afterwards press 'override'
 
 ```
 EEG  = pop_creabasiceventlist( EEG , 'AlphanumericCleaning', 'on', ...
