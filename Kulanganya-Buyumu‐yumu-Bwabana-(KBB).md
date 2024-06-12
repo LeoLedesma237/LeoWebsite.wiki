@@ -41,3 +41,5 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 - Preprocessing resting-state EEG data: [KBB rsEEG Preprocessing (Manually)](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-rsEEG-Preprocessing-(Manually))
 
 - Running FFT on the clean rsEEG data: [KBB rsEEG FFT](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-rsEEG-FFT)
+
+- Visualizing the rsEEG power spectrum: [KBB rsEEG Power Spectrum](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-rsEEG-Power-Spectrum)
