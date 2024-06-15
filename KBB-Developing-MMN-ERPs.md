@@ -86,8 +86,6 @@ pop_squeezevents(EEG)
 
 ```
 
-
-
 ## Part 3: Creating Bins
 
 The step before was necessary to create this text file. In other tasks, like the [GnG Paradigm](https://github.com/LeoLedesma237/LeoWebsite/wiki/ONR-GnG-EEG-ERP-Creation), you can add markers after markers to make them conditional. For example, interest in this marker only if it is followed by a marker that indicates if it is correct. In our case, we are interested solely in each marker separately. This is because the task is passive.  
@@ -125,27 +123,22 @@ Standard stimulus
 
 - Set the pathway to the assigned bin on the GUI.
 
-![Indicate Pathway to Assigned Bins](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/b21912e5-062b-4c46-b5b5-11daa4ac33ca)
+![Indicate Pathway to Assigned Bins](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/e8aa8c4c-14fb-423e-9dd8-493910ef8175)
+
 
 - Look at your output in the Command Window. It will inform you if this was successful or not. Ex:  `Successful Trials per bin : 50  486`
 
-## part 4: Extracting Epochs
+## Part 4: Extracting Epochs
 
 - Set the time range of interest
-- We did -100 to 300, which should capture the MMN
+- We did -100 to 350, which should capture the MMN
 
 ![Extracting Epochs ERPLAB](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/8e5099e5-9e5c-4dfd-a21c-e849ebccf4e5)
 
 
-## Part 5: Removing segments with inappropriate marker location
-
-- Some markers have been moved from where they are supposed to be based on earlier segmentation rejection. 
-- These segments need to be removed.
-
-![Removing Segments with Inappropriate Marker Location](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/62fada7a-d5f4-4cdb-9915-d2922884a271)
-
-
 ## Part 6: Compute average ERPs
+
+This saves the ERP information that we created by averaging brain activity from each marker that was chosen in assigned bins. We can then use this information to plot our ERPs or save them as a numeric value for data analysis. 
 
 ![Computing averaged ERPs](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/fa28ccac-c28e-42e7-ac6e-01f3a6383e61)
 
@@ -155,13 +148,20 @@ Standard stimulus
 
 ## Part 7: Manually Inspect the ERPs for each channel
 
+This is option. The downside is that I have not been able to figure out how to take the difference from the brain activity shown. 
+
 ![MMN Syllables ERPs Example 1](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/f4ad9fb7-1116-4ff3-a224-1013bbfe98db)
 
 
+## Part 8: Saving the data from each ERP as a text file
 
-## Part 8: To be determined
+
+![Exporting ERPs in GUI](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/51a01f51-1be4-4d16-b0d2-914c2e6e271c)
 
 
+Make sure that both bins (1 and 2) are present. This will print out 2 CSV files. Each will have information of voltage for the respective ERP type across time. This data can then be uploaded into R for data visualization and analysis. 
+
+![Exporting both deviant and standard ERP data](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/c2e7d414-a904-4d9f-b37e-c36b4443587c)
 
 
 
