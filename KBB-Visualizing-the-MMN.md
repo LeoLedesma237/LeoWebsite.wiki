@@ -1,7 +1,11 @@
 # Overview
 
+The function of this script is to visualize every subject's MMN and to display an MMN of the grand average. This code is broken down into four parts.
 
-
+- Part 1: Loading ERP data and data cleaning
+- Part 2: Calculating the MMN for Cz channel
+- Part 3: Displaying the MMN for each subject
+- Part 4: Displaying the grand mean MMN
 
 ## Part 1: Loading in deviant and standard ERP data
 
