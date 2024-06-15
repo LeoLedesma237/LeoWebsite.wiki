@@ -1,14 +1,12 @@
 # Overview
 
 
-## Part 1: Identify the type and frequency of markers
+## Part 1: Identify the type and frequency of markers and remove unwanted ones
 
 - Use the `pop_squeezevents(EEG)` to obtain these numbers.
 - This function only works if ERPLAB is installed. 
 
-## Part 2: Create an Event List
-
-First run this code to remove any unwanted markers (these below are noise)
+Next remove these unwanted markers (They are noise).
 - R4
 - R7
 
@@ -26,6 +24,10 @@ end
 EEG.event(unwanted_marker_indices) = [];
 
 ```
+
+
+## Part 2: Create an Event List
+
 
 This is best done by code, however it is quite odd! As in Part 1, we use the `pop_squeezevents(EEG)` function to identify the types of markers and their frequency. We have markers whose names include spaces Ex: 'S  3' or 'S  4'. This is problematic however the code below can get around this. We first present that the marker names do not have spaces between the characters. Then, we run the code that gives then a numeric value. This code will not work for these markers but will for 'boundary'- they get converted to -99. Additionally, the marker names get changes from 'S  3' and 'S  4' to 'S3' and 'S4' respectively. The reason for this is unclear but it can be verified using the `pop_squeezevents(EEG)` function again. Then we rerun the same code and now the markers `S3` and 'S4' get converted into the numeric values we need. 
 
