@@ -29,7 +29,36 @@ EEG.event(unwanted_marker_indices) = [];
 ## Part 2: Create an Event List
 
 
-This is best done by code, however it is quite odd! As in Part 1, we use the `pop_squeezevents(EEG)` function to identify the types of markers and their frequency. We have markers whose names include spaces Ex: 'S  3' or 'S  4'. This is problematic however the code below can get around this. We first present that the marker names do not have spaces between the characters. Then, we run the code that gives then a numeric value. This code will not work for these markers but will for 'boundary'- they get converted to -99. Additionally, the marker names get changes from 'S  3' and 'S  4' to 'S3' and 'S4' respectively. The reason for this is unclear but it can be verified using the `pop_squeezevents(EEG)` function again. Then we rerun the same code and now the markers `S3` and 'S4' get converted into the numeric values we need. 
+This is best done by code, however it is quite odd! As in Part 1, we use the `pop_squeezevents(EEG)` function to identify the types of markers and their frequency. For the **Tone Condition**, we have markers whose names include spaces Ex: 'S  1' or 'S  2'. This is problematic however the code below can get around this. We first present that the marker names do not have spaces between the characters. Then, we run the code that gives then a numeric value. This code will not work for these markers but will for 'boundary'- they get converted to -99. Additionally, the marker names get changes from 'S  1' and 'S  2' to 'S1' and 'S2' respectively. The reason for this is unclear but it can be verified using the `pop_squeezevents(EEG)` function again. Then we rerun the same code and now the markers `S1` and 'S2' get converted into the numeric values we need. 
+
+Result:
+- 'S1' = 1 (deviant)
+- 'S2' = 2 (standard)
+
+```
+pop_squeezevents(EEG)
+
+
+EEG  = pop_creabasiceventlist( EEG , ...
+    'BoundaryNumeric', { -99   1   2 }, ...
+    'BoundaryString', { 'boundary     ' 'S1  ' 'S2'}, ...
+    'Eventlist', 'Z:\Leo\KBB_EEG_Pilot\6_ERPLAB\Event List\MMN_Tone_Condition_event_list.txt' ); 
+
+
+pop_squeezevents(EEG)
+
+
+EEG  = pop_creabasiceventlist( EEG , ...
+    'BoundaryNumeric', { -99   1   2 }, ...
+    'BoundaryString', { 'boundary     ' 'S1  ' 'S2'}, ...
+    'Eventlist', 'Z:\Leo\KBB_EEG_Pilot\6_ERPLAB\Event List\MMN_Tone_Condition_event_list.txt' ); 
+
+
+pop_squeezevents(EEG)
+
+```
+
+For the syllable condition
 
 Result:
 - 'S3' = 3 (deviant)
@@ -40,20 +69,21 @@ pop_squeezevents(EEG)
 
 
 EEG  = pop_creabasiceventlist( EEG , ...
-    'BoundaryNumeric', { -99   3   4   14   17}, ...
-    'BoundaryString', { 'boundary     ' 'S3  ' 'S4' 'R4'  'R7'}, ...
-    'Eventlist', 'Z:\Leo\KBB_EEG_Pilot\Event List\Matt_MMN_syllable_condition_event_list.txt' ); % GUI: 12-Jun-2024 01:13:40
-
+    'BoundaryNumeric', { -99   3   4 }, ...
+    'BoundaryString', { 'boundary     ' 'S3  ' 'S4'}, ...
+    'Eventlist', 'Z:\Leo\KBB_EEG_Pilot\6_ERPLAB\Event List\MMN_Syllable_Condition_event_list.txt' ); 
 
 pop_squeezevents(EEG)
 
 
 EEG  = pop_creabasiceventlist( EEG , ...
-    'BoundaryNumeric', { -99   3   4   14   17}, ...
-    'BoundaryString', { 'boundary     ' 'S3  ' 'S4' 'R4'  'R7'}, ...
-    'Eventlist', 'Z:\Leo\KBB_EEG_Pilot\Event List\MMN_syllable_condition_event_list.txt' ); % GUI: 12-Jun-2024 01:13:40
+    'BoundaryNumeric', { -99   3   4 }, ...
+    'BoundaryString', { 'boundary     ' 'S3  ' 'S4'}, ...
+    'Eventlist', 'Z:\Leo\KBB_EEG_Pilot\6_ERPLAB\Event List\MMN_Syllable_Condition_event_list.txt' ); 
+
 
 pop_squeezevents(EEG)
+
 ```
 
 
