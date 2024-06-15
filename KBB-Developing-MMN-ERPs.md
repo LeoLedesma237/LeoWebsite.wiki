@@ -90,7 +90,7 @@ pop_squeezevents(EEG)
 
 ## Part 3: Creating Bins
 
-The step before was necessary to create this text file. In other tasks, like the [GnG Paradigm](https://github.com/LeoLedesma237/LeoWebsite/wiki/ONR-GnG-EEG-ERP-Creation), you can add markers after markers to make them condition. For example, interest in this marker only if it is followed by a marker that indicates if it is correct. In our case, we are interested solely in each marker separately. This is because the task is passive.  
+The step before was necessary to create this text file. In other tasks, like the [GnG Paradigm](https://github.com/LeoLedesma237/LeoWebsite/wiki/ONR-GnG-EEG-ERP-Creation), you can add markers after markers to make them conditional. For example, interest in this marker only if it is followed by a marker that indicates if it is correct. In our case, we are interested solely in each marker separately. This is because the task is passive.  
 
 ![Creating Assignment Bins](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/568ced6c-6f82-41c1-844f-a8f4852a6a4c)
 
@@ -98,6 +98,20 @@ The step before was necessary to create this text file. In other tasks, like the
 - For every bin, it needs a name Ex: `bin 1`.
 - The second row will be the name of trial when averaged and plotted.
 - The third row is the numeric value that represents the original marker.
+
+Tone MMN Bin
+
+```
+bin 1
+Deviant 1200Hz Tone
+.{1}
+
+bin 2
+Standard 1000Hz Tone
+.{2}
+```
+
+Syllable MMN Bin
 
 ```
 bin 1
@@ -107,7 +121,6 @@ Deviant stimulus
 bin 2
 Standard stimulus
 .{4}
-
 ```
 
 - Set the pathway to the assigned bin on the GUI.
