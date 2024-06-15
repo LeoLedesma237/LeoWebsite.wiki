@@ -49,3 +49,5 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 - Preprocessing MMN EEG data: [KBB MMN Preprocessing (Manually)](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-MMN-Preprocessing-(Manually))
 
 - Developing the MMN ERPs: [KBB Developing MMN ERPs](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-Developing-MMN-ERPs)
+
+- Visualizing the MMN in R: [KBB Visualizing the MMN](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-Visualizing-the-MMN) 
