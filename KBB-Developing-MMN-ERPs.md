@@ -25,7 +25,7 @@ Next remove these unwanted markers (They are noise).
 unwanted_marker_indices = [];
 
 for i = 1:length(EEG.event)
-    if contains(EEG.event(i).type, {'R  4', 'R  7'})
+    if contains(EEG.event(i).type, {'R  4', 'R  7', 'empty'})
         unwanted_marker_indices = [unwanted_marker_indices i];
     end
 end
