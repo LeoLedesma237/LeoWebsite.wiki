@@ -1,5 +1,15 @@
 # Overview
 
+The goal of this script is to create ERPs from the markers of interest and then saving them for analysis or visualization in R. There are 8 parts to this script.
+
+- Part 1: Identifying Markers and removing ones we do not need
+- Part 2: Creating an Event List
+- Part 3: Assigning Bins
+- Part 4: Extracting Epochs
+- Part 5: Computing the averages for each ERP
+- Part 6: (Optional) Visualizing the ERPs for each channel
+- Part 7: Saving ERP data as a CSV file
+
 
 ## Part 1: Identify the type and frequency of markers and remove unwanted ones
 
@@ -136,7 +146,7 @@ Standard stimulus
 ![Extracting Epochs ERPLAB](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/8e5099e5-9e5c-4dfd-a21c-e849ebccf4e5)
 
 
-## Part 6: Compute average ERPs
+## Part 5: Compute average ERPs
 
 This saves the ERP information that we created by averaging brain activity from each marker that was chosen in assigned bins. We can then use this information to plot our ERPs or save them as a numeric value for data analysis. 
 
@@ -146,14 +156,14 @@ This saves the ERP information that we created by averaging brain activity from 
 
 ![Naming and Saving MMN ERPs](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/210aa5f5-1cf0-4a56-bba8-2626bbdb7d22)
 
-## Part 7: Manually Inspect the ERPs for each channel
+## Part 6: (Optional) Manually Inspect the ERPs for each channel
 
 This is option. The downside is that I have not been able to figure out how to take the difference from the brain activity shown. 
 
 ![MMN Syllables ERPs Example 1](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/f4ad9fb7-1116-4ff3-a224-1013bbfe98db)
 
 
-## Part 8: Saving the data from each ERP as a text file
+## Part 7: Saving the data from each ERP as a text file
 
 
 ![Exporting ERPs in GUI](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/51a01f51-1be4-4d16-b0d2-914c2e6e271c)
