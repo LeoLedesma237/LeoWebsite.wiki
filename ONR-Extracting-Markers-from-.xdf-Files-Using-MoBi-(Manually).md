@@ -14,4 +14,13 @@ The goal of this script is to use some MATLAB code to extract the markers from t
 
 ## Part 2: Open 'Extracting Markers from XDF Files.m'
 
+- This is a MATLAB script that is divided into three parts.
+- To run MATLAB code in chunks, highlight the lines of code of interest, right-click it and then click on `Evaluation Selection in Command Window F9`.
+
+#### Part 1: Type in the name of the data enterer
+
+- This part needs to be done one time. Do it every time you open MATLAB for the day. As long as this code is run and MATLAB stays open then it is not required to re run.
+
+
+
 
