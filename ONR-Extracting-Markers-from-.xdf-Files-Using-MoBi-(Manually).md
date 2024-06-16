@@ -38,7 +38,7 @@ The goal of this script is to use some MATLAB code to extract the markers from t
 
 #### Part 2c: Manually assigning 'Data' and 'Events'
 
-- We need to tell Mobi Lab which of the 6 streams are the EEG data and which ones are the marker.
+- We need to tell Mobi Lab which of the 6 streams are the EEG data and which ones are the markers.
 
 ![Exporting Steps](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/39904746-a9c5-4c15-ab3a-7bc3078e8077)
 
