@@ -49,6 +49,8 @@ The goal of this script is to use some MATLAB code to extract the markers from t
 
 - Highlight the save portion of the code and run it as shown below.
 
+![Saving the markers as a CSV](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/86bba792-cde1-483d-a48c-d4e4a254f446)
+
 
 ## Part 3: Verify the markers were saved
 
