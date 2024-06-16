@@ -1,6 +1,6 @@
 # Overview
 
-The goal of this script is to identify which file names (GnG or Nback .xdf) need to be processed through MoBi. In addition, the code creates two excel files, one that displays Pilot IDs that need MoBi and another that is for General IDs respectively. There are six parts to this script. 
+The goal of this script is to identify which file names (GnG or Nback .xdf) need to be processed through MoBi. This process takes an .xdf file and extracts marker information from that file. It then gets saved as a .CSV. In addition, the code creates two excel files, one that displays Pilot IDs that need MoBi and another that is for General IDs respectively. There are six parts to this script. 
 
 - Part 1: Load the file names of copied over .xdf files
 - Part 2: Load in file names that have already been processed by MoBi
