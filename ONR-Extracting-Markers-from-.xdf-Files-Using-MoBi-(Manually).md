@@ -25,8 +25,24 @@ The goal of this script is to use some MATLAB code to extract the markers from t
 #### Part 2b: Type in the ID Number and the Testing Day
  
 - Only two lines of code need to be changed in this chunk. That is the value for the object `ID` and `Day`. Type in the ID number and the testing day in accordance with the file names in Part 1. 
-
+- Highlight and run the lines of code as shown below.
+- Keep note on the bottom left corner for the 'busy' sign. Wait for it to go away. 
 
 ![Open file in Mobi Lab](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/42c5225d-26a9-4dac-8ca8-2c6ae049becc)
 
-####
+#### Part 2c: Manually assigning 'Data' and 'Event'
+
+- We need to tell Mobi Lab which of the 6 streams are the EEG data and which ones are the marker.
+
+![Exporting Steps](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/39904746-a9c5-4c15-ab3a-7bc3078e8077)
+
+![Assigning Data and Events](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/4f0eda1e-c88b-4088-ad65-f5baf8c85512)
+
+
+#### Part 2d: Saving the markers as a .CSV
+
+
+
+
+
+
