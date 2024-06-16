@@ -36,6 +36,8 @@ The goal of this script is to use some MATLAB code to extract the markers from t
 
 ![Open file in Mobi Lab](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/42c5225d-26a9-4dac-8ca8-2c6ae049becc)
 
+- Wait for the EEGLAB GUI to appear- should take 2-3 minutes. 
+
 #### Part 2c: Manually assigning 'Data' and 'Events'
 
 - We need to tell Mobi Lab which of the 6 streams are the EEG data and which ones are the markers.
