@@ -43,9 +43,26 @@ The goal of this script is to use some MATLAB code to extract the markers from t
 - Highlight the save portion of the code and run it as shown below.
 
 
+## Part 3: Verify the markers were saved
 
-## Part 3: Go back to Part 2b
+- The code from Part 2d should create a .CSV file with the marker information saved. 
+- Confirm this by going into the `EEG_DATA_PILOT_CSV_Files` directory. 
+
+![Verifying Markers were Extracted](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/1fd00993-c29f-4cba-bc3d-0c6765dd80c4)
+
+
+## Part 4: Open 'MoBI ID Status Tracker'
+
+- We need to keep track if an .xdf file (aka a GnG EEG file) had their markers extracted succesfully.
+- If there were any problems that prevented this from occurring, then this needs to be documented for further inspection.
+
+![Documenting Successful Marker Extraction](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/81f577a2-26b5-4e57-970c-5e2d1fefa2ff)
+
+
+## Part 5: Go back to Part 2b
 
 - If there are still files in Part 1 that need to be processed through Mobi.
 - This means we do not have their marker data information saved as a .CSV file yet. 
 - Keep in mind, these files will not update immediately after markers have been saved. 
+
+
