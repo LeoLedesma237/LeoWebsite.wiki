@@ -46,6 +46,9 @@ The goal of this script is to use some MATLAB code to extract the markers from t
 
 ![Assigning Data and Events](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/4f0eda1e-c88b-4088-ad65-f5baf8c85512)
 
+- This should take 2-3 minutes to finish
+- You will know it is done because `Creating a new ALLEEG dataset ` will appear in the bottom of the Command Window.
+- Close out of the EEGLAB Gui and the 'Export to EEGLAB' Gui.
 
 #### Part 2d: Saving the markers as a .CSV
 
@@ -53,6 +56,8 @@ The goal of this script is to use some MATLAB code to extract the markers from t
 
 ![Saving the markers as a CSV](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/86bba792-cde1-483d-a48c-d4e4a254f446)
 
+- Wait for the 'Busy' notation on the bottom left corner to go away.
+- Should take about 1 minute. 
 
 ## Part 3: Verify the markers were saved
 
