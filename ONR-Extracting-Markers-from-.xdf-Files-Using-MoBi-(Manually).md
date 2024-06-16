@@ -2,9 +2,16 @@
 
 To do event-related potential (ERPs) analyses, we need to know when in time a stimulus was presented in the EEG data. In typical EEG research, trigger codes can be written into the software displaying the tasks that save the EEG files with this marker information. For ONR, however, we are creating and saving .xdf files that contain marker and EEG data saved separately. 
 
-The goal of this script is to use some MATLAB code to extract the markers from the EEG Pilot data.  
+The goal of this script is to use some MATLAB code to extract the markers from the EEG Pilot data. There are 5 parts to this process and one of them has sub parts included as well. They are as follows:
 
-## Part 1: Open 'Pilot IDs need Mobi'
+- Part 1: Opening 'Pilot IDs need Mobi.xlsx'
+- Part 2: Opening 'Extracting Markers from XDF Files.m' + sub parts
+- Part 3: Verify that the extracted markers were saved
+- Part 4: Documenting extracted marker success in 'MoBI ID Status Tracker.xlsx'
+- Part 5: Repeating the process
+
+
+## Part 1: Open 'Pilot IDs need Mobi.xlsx'
 
 - This is a list of GnG and Nback files from the Pilot IDs that need Mobi. This means these are .xdf files which we do not have extracted marker information from. 
 
@@ -51,7 +58,7 @@ The goal of this script is to use some MATLAB code to extract the markers from t
 ![Verifying Markers were Extracted](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/1fd00993-c29f-4cba-bc3d-0c6765dd80c4)
 
 
-## Part 4: Open 'MoBI ID Status Tracker'
+## Part 4: Open 'MoBI ID Status Tracker.xlsx'
 
 - We need to keep track if an .xdf file (aka a GnG EEG file) had their markers extracted succesfully.
 - If there were any problems that prevented this from occurring, then this needs to be documented for further inspection.
