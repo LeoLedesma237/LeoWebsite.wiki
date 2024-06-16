@@ -2,4 +2,4 @@ This page will function to provide some of the code for the ONR project. This wi
 
 ## GnG marker and EEG merging
 
-- A step by step guide to merge the markers and the EEG data from the GnG together: [ONR Merging Markers and GNG EEG](https://github.com/LeoLedesma237/LeoWebsite/wiki/ONR-Merging-Markers-and-GNG-EEG)
+- MATLAB Script: Extracting the markers from the GnG EEG data: [ONR Extracting Markers from .xdf Files Using MoBi (Manually)](https://github.com/LeoLedesma237/LeoWebsite/wiki/ONR-Extracting-Markers-from-.xdf-Files-Using-MoBi-(Manually))
