@@ -11,7 +11,6 @@ The goal of this script is to use some MATLAB code to extract the markers from t
 ![Files that need to go through MoBi](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/20a6f7de-fb79-4ccc-9012-6de995f88889)
 
 
-
 ## Part 2: Open 'Extracting Markers from XDF Files.m'
 
 - This is a MATLAB script that is divided into three parts.
@@ -30,7 +29,7 @@ The goal of this script is to use some MATLAB code to extract the markers from t
 
 ![Open file in Mobi Lab](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/42c5225d-26a9-4dac-8ca8-2c6ae049becc)
 
-#### Part 2c: Manually assigning 'Data' and 'Event'
+#### Part 2c: Manually assigning 'Data' and 'Events'
 
 - We need to tell Mobi Lab which of the 6 streams are the EEG data and which ones are the marker.
 
@@ -41,8 +40,12 @@ The goal of this script is to use some MATLAB code to extract the markers from t
 
 #### Part 2d: Saving the markers as a .CSV
 
+- Highlight the save portion of the code and run it as shown below.
 
 
 
+## Part 3: Go back to Part 2b
 
-
+- If there are still files in Part 1 that need to be processed through Mobi.
+- This means we do not have their marker data information saved as a .CSV file yet. 
+- Keep in mind, these files will not update immediately after markers have been saved. 
