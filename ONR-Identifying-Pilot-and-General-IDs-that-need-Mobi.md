@@ -1,46 +1,82 @@
-sdfsdf
+# Overview
+
+The goal of this script is to identify which file names (GnG or Nback .xdf) need to be processed through MoBi. In addition, the code creates two excel files, one that displays Pilot IDs that need MoBi and another that is for General IDs respectively. There are five parts to this script. 
 
 
-## Part 1: Loading in file names that may need MoBi and those that don't
+
+
+## Part 1: Load in the names of all copied over .xdf files
 
 ```
 # Load in packages
 library(tidyverse)
 library(openxlsx)
 
-# Set in working directory
-# Load in all of the files in the EEG_DATA folder
+# Load in all of the files from EEG_DATA and EEG_DATA_Pilot
 setwd("M:/EEG_XDFs_Copy/EEG_DATA")
 EEG_files <- list.files()
 
+setwd("M:/EEG_XDFs_Copy/EEG_DATA_PILOT")
+Pilot_EEG_files <- list.files()
+
 # Remove any files that have MoBi in the name (These are folders)
 EEG_files <- EEG_files[!grepl(pattern = "MoBI", EEG_files)]
+Pilot_EEG_files <- Pilot_EEG_files[!grepl(pattern = "MoBI", Pilot_EEG_files)]
 
-# Load in all of the data from the CSV folder 
+
+All_EEG_files <- sort(c(EEG_files, Pilot_EEG_files))
+
+
+# Remove resting-state EEG files
+All_EEG_files <- All_EEG_files[!grepl("rsEEG",All_EEG_files)]
+```
+
+
+## Part 2: Load in the file names of already processed .xdf files
+
+```
+# Load in data that has already been processed through MoBi
 setwd("M:/EEG_XDFs_Copy/EEG_DATA_CSV_Files")
-CSV_files <- list.files()
+General.CSVs <- list.files()
 
+setwd("M:/EEG_XDFs_Copy/EEG_DATA_PILOT_CSV_Files")
+Pilot.CSVs <- list.files()
+
+All.CSVs <- c(General.CSVs, Pilot.CSVs)
+```
+
+## Part 3: Keep the file names that need to be processed through MoBi
+
+```
 # Remove the extensions from both file names
-may_need_MoBi <- gsub(pattern = ".xdf", "", EEG_files)
-have_MoBi <- gsub(pattern = ".txt", "", CSV_files)
-```
+may_need_MoBi <- gsub(pattern = ".xdf", "", All_EEG_files)
+have_MoBi <- gsub(pattern = ".txt", "", All.CSVs)
 
-## Part 2: Identifying file names that do need MoBi
-
-```
 # Obtain the files that need MoBi
 need_MoBi <- setdiff(may_need_MoBi, have_MoBi)
+```
 
-# Obtain the ID numbers 
-IDs <- sub("_.*", "", need_MoBi)
-IDs <- as.numeric(IDs)
 
+## Part 4: Create a data frame of these file names
+
+```
 # Create a data frame with IDs and the file names
 data <- data.frame(IDs = IDs,
                    files = need_MoBi)
+
+# Introduce a task variable
+data <- data %>%
+  mutate(Task.Type = ifelse(grepl(pattern = "GnG", 
+                                  x = files,
+                                  ignore.case = T),
+                            "GnG",
+                            "Nback"))
+
+# Arrange by task variable
+data <- arrange(data, Task.Type, IDs)
 ```
 
-## Part 3: Loading in Pilot ID information
+## Part 5: Identify which IDs that need MoBi are Pilot or General
 
 ```
 # Load in Pilot data information
@@ -49,28 +85,25 @@ setwd("C:/Users/lledesma.TIMES/Documents/ONR/ROTC_Military_IDs")
 
 # Load in the Military IDs
 Military.ROTC.IDs <- read.csv("Pilot.sample.csv")$ID
-```
 
 
-## Part 4: Identify which files that need MoBi are Pilot or not
-
-```
 # Create a function that lables files from Pilot IDs or General
 data <- data %>%
   mutate(status = ifelse(IDs %in% Military.ROTC.IDs,
                          "Pilot",
                          "General"))
 
+```
 
+
+## Part 6: Save Pilot and General IDs that need MoBi separately 
+
+```
 # Separate them by Status
 Pilot.data <- filter(data, status == "Pilot")
 General.data <- filter(data, status == "General")
 
-```
 
-## Part 5: Save the Pilot and General IDs that need MoBi respectively
-
-```
 # Set a saving directory
 setwd("M:/EEG_XDFs_Copy")
 
@@ -80,5 +113,4 @@ write.xlsx(Pilot.data, "Pilot IDs need MoBi.xlsx")
 
 # Save the general IDs that need MoBi
 write.xlsx(General.data, "General IDs need MoBi.xlsx")
-
 ```
