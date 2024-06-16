@@ -17,10 +17,16 @@ The goal of this script is to use some MATLAB code to extract the markers from t
 - This is a MATLAB script that is divided into three parts.
 - To run MATLAB code in chunks, highlight the lines of code of interest, right-click it and then click on `Evaluation Selection in Command Window F9`.
 
-#### Part 1: Type in the name of the data enterer
+#### Part 2a: Type in the name of the data enterer
 
-- This part needs to be done one time. Do it every time you open MATLAB for the day. As long as this code is run and MATLAB stays open then it is not required to re run.
-
-
+- This part needs to be done one time. Do it every time you open MATLAB for the day. As long as this code is run and MATLAB stays open then it is not required to re-run.
 
 
+#### Part 2b: Type in the ID Number and the Testing Day
+ 
+- Only two lines of code need to be changed in this chunk. That is the value for the object `ID` and `Day`. Type in the ID number and the testing day in accordance with the file names in Part 1. 
+
+
+![Open file in Mobi Lab](https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/42c5225d-26a9-4dac-8ca8-2c6ae049becc)
+
+####
