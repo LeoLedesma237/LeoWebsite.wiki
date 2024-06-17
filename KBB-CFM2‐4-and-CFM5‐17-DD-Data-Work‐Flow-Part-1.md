@@ -166,7 +166,7 @@ Screener.Test.fun <- function(Age, Screener.Type) {
       return("Incorrect: Too old for the study")
       
     } else {
-      return("Incorrect: Should have used CFM5-17")
+      return("Incorrect: Should have used CFM2-4")
       
     }
   }
