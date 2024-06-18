@@ -119,26 +119,25 @@ for(ii in 1:length(data)) {
 ## Part 4: Visualizing the Grand MMN from all subjects
 
 ```
-# Plot the MMN at Cz individually 
-for(ii in 1:length(data)) {
+# Creating an averaged Tone MMN at Cz
 
-  # Save each plot into a list
-  plot.list <- list()
-  
-  plot.list[[ii]] <- data[[ii]] %>%
-    ggplot(aes(Time, Voltage, color = ERP)) +
-    geom_hline(yintercept=0, color = "black") +
-    geom_vline(xintercept=0, color = "black") +
-    geom_point(size = 1) +
-    geom_line(size = 1) +
-    labs(title = paste(Names[ii],"MMN Tones at Cz"),
-         x = "Time (ms)",
-         y = "MicroVolts") +
-    theme_classic()
-    
-  # Print the graphs from the list created
-  print(plot.list[[ii]])
+Voltage.list <- lapply(data, function(x) x$Voltage)
+mean.Voltage <- rowMeans(do.call(cbind, Voltage.list))
 
-}
+# Use the same information from the first two variables in data 1 to create an averaged dataset
+averaged.data <- data.frame(Time = data[[1]]$Time,
+                            ERP = data[[1]]$ERP,
+                            mean.Voltage = mean.Voltage)
 
+# Graph the averaged data
+averaged.data %>%
+  ggplot(aes(Time, mean.Voltage, color = ERP)) +
+  geom_hline(yintercept=0, color = "black") +
+  geom_vline(xintercept=0, color = "black") +
+  geom_point(size = 1) +
+  geom_line(size = 1) +
+  labs(title = paste("Averaged MMN Tones at Cz (n = ",length(data),")", sep =""),
+       x = "Time (ms)",
+       y = "MicroVolts") +
+  theme_classic()
 ```
