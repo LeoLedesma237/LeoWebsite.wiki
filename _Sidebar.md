@@ -12,3 +12,5 @@
 * [Master's Proposal](https://github.com/Private-Projects237/Manuscripts/wiki/Master's-Proposal)
 
 ## [EEG Concepts](.)
+
+## [Statistics](https://github.com/Private-Projects237/Statistics/wiki)
