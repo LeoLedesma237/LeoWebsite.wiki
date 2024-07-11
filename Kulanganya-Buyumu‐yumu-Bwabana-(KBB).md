@@ -55,3 +55,8 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 - Developing the MMN ERPs: [KBB Developing MMN ERPs](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-Developing-MMN-ERPs)
 
 - Visualizing the MMN in R: [KBB Visualizing the MMN](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-Visualizing-the-MMN) 
+
+
+# Analyses
+
+- Different types of CFM data analyses: [KBB Analyzing CFM data](KBB Analyzing CFM data)
