@@ -231,6 +231,14 @@ Siblings %>%
   group_by(HOH_ID) %>%
   count(HOH_ID) %>%
   filter(n %% 2 != 0)
+
+# Quality checker- checks for 4 children HOH where one is DD and three are not (vice versa)
+Siblings %>%
+  group_by(HOH_ID) %>%
+  count(KBB_DD_status) %>%
+  pivot_wider(names_from = KBB_DD_status, values_from = n) %>%
+  mutate(mistmach = ifelse(No == Yes, "No", "Yes")) %>%
+  filter(mistmach == "Yes")
 ```
 
 ## Were correct IDs given?
