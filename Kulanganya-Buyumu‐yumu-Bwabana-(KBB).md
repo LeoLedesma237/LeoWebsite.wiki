@@ -1,7 +1,14 @@
 This following page is to slowly organize the pages dedicated to KBB related work.
 
 
-## Screening
+# Protocols
+
+- dry-EEG data collection protocol: [KBB Dry-EEG Data Collection Protocol](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-Dry%E2%80%90EEG-Data-Collection-Protocol)
+
+# Screening
+
+This section covers all of the scripts used to get through the screening scoring process. The **WorkFlow Part 2** script calls several of the scripts above, thus you can start at that code and go from there. 
+
 
 - A general summary of the scripts below and what they are doing:
 
@@ -18,11 +25,11 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 - Incorrect Tester Error: [KBB Screener Tester Error](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-Screener-Tester-Error)
 
 
-## Resting State
+# Resting State
 
 - To learn an overview of rsEEG [KBB Resting-state EEG](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-Resting%E2%80%90state-EEG)
 
-## Mismatch Negativity (MMN)
+# Mismatch Negativity (MMN)
 
 - To learn an overview of the MMN [KBB MMN](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-MMN)
 
@@ -30,7 +37,7 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 
 - To learn about the trigger codes used for the MMN [KBB MMN Triggers (PsychoPy)](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-MMN-Triggers-(PsychoPy))
 
-## Continuous Performance Task (CPT)
+# Continuous Performance Task (CPT)
 
 - To learn an overview of the CPT [KBB CPT](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-CPT)
 
@@ -55,6 +62,9 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 - Developing the MMN ERPs: [KBB Developing MMN ERPs](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-Developing-MMN-ERPs)
 
 - Visualizing the MMN in R: [KBB Visualizing the MMN](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-Visualizing-the-MMN) 
+
+
+
 
 
 # Analyses
