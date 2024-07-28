@@ -64,9 +64,9 @@ No QuickBit           |  Flat  QuickBit      |  Yellow QuickBit      | Red Quick
 :-------------------:|:--------------:|:---------------:|:---------------:
 <img src="https://github.com/user-attachments/assets/0b59e6a8-35b0-46c6-b7e0-92034f07f8d0" width="250"> | <img src="https://github.com/user-attachments/assets/e0ccde68-8d3f-49e0-bbdd-3a5838b2e84b" width="250"> |<img src="https://github.com/user-attachments/assets/3968ccf0-ec86-406f-bdcf-34ff9a00f0b8" width="250"> | <img src="https://github.com/user-attachments/assets/815dd789-84bd-4b2d-9d4d-95821cc2c722" width="250"> 
 
-# dry-EEG Protocol Overview
+# dry-EEG Protocol Overview (Pre-Recording Stage)
 
-If the protocol is memorized then used the following steps below in order. For more detailed information scroll below to each step's respective part. 
+If the protocol is memorized then used the following steps below in order. For more detailed information scroll below to each step's respective part. These are the steps that must be completed before data collection can start. 
 
 - **Step 1**: Measure participant's head
 - **Step 2**: Insert the electrodes/ground into the cap
@@ -79,11 +79,6 @@ If the protocol is memorized then used the following steps below in order. For m
 - **Step 9**: Fix remaining noisy electrodes
 - **Step 10**: Explaining muscle movement artifact to the participant
 - **Step 11**: Remove line noise (make sure nothing is charged)
-- **Step 12**: Start the EEG recording in BrainVision Recorder (EO and EC)
-- **Step 13**: Remove the EEG cap and unplug it from the amplifier
-- **Step 14**: Clean the dry-EEG Cap
-- **Step 15**: Remove the flat QuickBits and electrodes
-- **Step 16**: Store everything in its proper place
 
 
 ## Step 1: Measure participant's head
@@ -156,25 +151,19 @@ Open workspace: **'Dry_EEG32.rwksp'**
 
 ## Step 7: Checking Ground in impedance viewer
 
-You can check the impedance using the second icon (rectangle) in BrainVision Recorder. Here you can verify that you used (kinda) the correct workspace because it will show you the names of the electrodes and their locations on the scalp. We need to see Fp1 and Fp2 on the front part of the scalp and not AF3 or AF4. If the latter, change to the correct workspace. 
+You can check the impedance using the second icon (rectangle) in BrainVision Recorder.
 
-The electrodes should be all red, this is to be expected and will likely not change. The ground may be green or yellow, if so it will make the next part easier. If red then try to wipe the **forehead region** (NOT ELECTRODES) with a wet wipe where the ground and frontal electrodes are making contact. If the wipe contains alcohol then wait for it to dry or else it will damage the electrodes! It is ideal and possible to make the ground green so see if wiping the forehead helps.
+The electrodes should be all red, this is to be expected and will likely not change. The ground may be green or yellow, if so it will make the next part easier. If the **ground is red** then try to wipe the **forehead region** (NOT ELECTRODES) with a wet wipe where the ground and frontal electrodes are making contact. If the wipe contains alcohol then wait for it to dry or else it will damage the electrodes! It is ideal and possible to make the ground green so see if wiping the forehead helps.
 
 ![Impedance](https://github.com/user-attachments/assets/d60430e9-3fa5-4a3e-9c31-f1bf6c829643)
 
-
 ## Step 8: Switching to Monitor mode and twisting in electrodes 
 
-'Monitor' is the screen showing you all of the channels and their recorded electrical activity over time. To view this, click on the eye icon. If the filter setting is **off** then you will be visualizing something like below, which is non-readable. 
-
-![BrainRecording0](https://github.com/user-attachments/assets/c881d806-c507-4de2-959a-b76770a9aa05)
-
-You have to make sure the filter setting is on by clicking on the waves icon (three blue squiggly lines next to the 'i' icon). For the **'dry_EEG_2.rwksp'** workspace, the filter should be keeping in frequencies between 0.5 and 45 Hz. 
+Make sure the filter setting is on by clicking on the waves icon (three blue squiggly lines next to the 'i' icon). For the **'Dry_EEG32.rwksp'** workspace, the filter should be keeping in frequencies between 0.5 and 45 Hz. 
 
 ![BrainRecording1_red2](https://github.com/user-attachments/assets/3c9faef0-98d1-4f4e-89c6-b1eff1fdbb6c)
 
 Make sure that you are viewing this in the correct scale! There should a 100 microVolts (uV) in the bottom left part of the screen, if this number is not equal to 100 (it is 200 or maybe 50), then click on the icons in red to manipulate the scale.
-
 
 ![BrainRecording1_red](https://github.com/user-attachments/assets/baa6ee97-d45c-4440-9ca3-42ff4a85d69f)
 
@@ -185,7 +174,6 @@ Now start twisting in all of the electrodes. Most of them should be twisted all 
 
 
 ## Step 9: Fixing remaining noisy electrodes
-
 
 After you twist in several electrodes and move the electrodes around in a left/right up/down or squiggly motion, you will see visually that the data quality will start to improve. Eventually there will be a few electrodes that will look considerably noisier than the rest, this is an indication that you are almost done. The next step is to go to these noisy electrodes one by one and either twist them in more or wiggle them around until better connections are made. 
 
@@ -217,7 +205,22 @@ dry-EEG is **substantially noisier than wet-EEG**. For this reason, we must stre
 
 ## Step 11: Removing line noise
 
-BrainVision recorder will not show you if line noise is present and contaminating the data. You will have to make sure that the cable that charges the battery is disconnected from the wall and nothing is being charged in the vicinity. This mainly includes tablets and VR controllers. 
+BrainVision recorder will not show you if line noise is present and contaminating the data. You will have to make sure that nothing is charging near the EEG system. This includes laptops, phones, iPads, etc.
+
+
+# dry-EEG Protocol Overview (Recording Stage)
+
+This is the stage where the recordings can begin. We will be switching back and forth between the PsychoPy and EEG Computer. 
+
+- **Step 12**: Start the EEG recording in BrainVision Recorder (EO and EC)
+- **Step 13**: Remove the EEG cap and unplug it from the amplifier
+- **Step 14**: Clean the dry-EEG Cap
+- **Step 15**: Remove the flat QuickBits and electrodes
+- **Step 16**: Store everything in its proper place
+
+
+
+
 
 
 ## Step 12: Start the EEG recording in BrainVision Recorder
