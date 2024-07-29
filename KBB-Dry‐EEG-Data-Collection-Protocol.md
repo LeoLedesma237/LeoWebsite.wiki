@@ -196,7 +196,7 @@ Additionally, the electrode names also give you clues about where to look. These
 ![10-20SystemImage](https://github.com/user-attachments/assets/443a5977-d2d7-4204-b69a-f4be0acae2c6)
 
 
-In cases where some electrodes continue to look noisy, this indicates that there is a poor connection between the QuickBit and the participant's scalp. If there is a braid in the way preventing this connection, then move QuickBit around the brain for it to make contact with the scalp. If the QuickBit is not long enough to do so, you can always remove the QuickBit (yellow) and replace it with a red one. Please only do this for electrodes TP9 TP10 or other electrodes that are close to the edge of the cap- do not do this for electrodes that required the full cap to be removed. 
+In cases where some electrodes continue to look noisy, this indicates that there is a poor connection between the QuickBit and the participant's scalp. If there is a braid in the way preventing this connection, then move QuickBit around the braid for it to make contact with the scalp. If the QuickBit is not long enough to do so, you can always remove the QuickBit (yellow) and replace it with a red one. Please only do this for electrodes TP9 TP10 or other electrodes that are close to the edge of the cap- do not do this for electrodes that required the full cap to be removed. 
 
 
 <img width="573" alt="Screen Shot 2024-07-12 at 5 28 44 PM" src="https://github.com/user-attachments/assets/2e4aa00e-f207-45e6-97d2-4671776a1961">
