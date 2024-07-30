@@ -167,6 +167,8 @@ The electrodes should be all red, this is to be expected and will likely not cha
 
 ## Step 9: Switching to Monitor mode and twisting in electrodes 
 
+Click on the first icon (the eye)
+
 Make sure the filter setting is on by clicking on the waves icon (three blue squiggly lines next to the 'i' icon). For the **'Dry_EEG32.rwksp'** workspace, the filter should be keeping in frequencies between 0.5 and 45 Hz. 
 
 ![BrainRecording1_red2](https://github.com/user-attachments/assets/3c9faef0-98d1-4f4e-89c6-b1eff1fdbb6c)
