@@ -28,9 +28,9 @@ Here is a list of the following equipment needed to run the EEG experiment.
 - <u>Electrodes</u>: They are a bundle of 32 electrodes that are connected to the amplifier on the top slot closes to the participant. The electrodes are screwed into the gears on the cap.
 - <u>QuickBits (Tips)</u>: Each electrode has a mini tip that can be extended with the placement of three QuickBits(yellow, red, and flat). 
 - <u>Caps</u>: There are two caps, one for smaller children and one for adolescents. We can measure the circumference of the head to determine which cap is appropriate.
-- <u>EEG laptop</u>: The laptop that records the EEG data (password= 1002).
+- <u>EEG laptop</u>: The ThinkPad laptop that records the EEG data (password= ackimjr03).
 - <u>PsychoPy laptop</u>: The laptop that shows the tasks for the children to do (password= 1001). 
-- <u>USBc adapters</u>: Are placed into the two laptops so we can connect the trigger box and the EEG cables to them. The small adapter is for the PsychoPy computer and the larger adapter (4 USB ports) is for the EEG computer. 
+- <u>USBc adapter</u>: Is placed into the PsychoPy computer so the trigger box can connect to it. The EEG laptop does not need an adapter. 
 - <u>EEG dongle</u>: A black USB or flash drive that needs to be connected to the EEG computer for BrainVision Recorder to work. This dongle contains 'BRAIN PRODUCTS' on the front and 'UR12585' on the back. Do not lose this dongle it costs $7,000.
 - <u>Tablet</u>: A tablet that contains the 'Inscapes' video. 
 
@@ -43,14 +43,17 @@ Front             |  Back (Disconnected)          | Back (Connected)
 ![image](https://github.com/user-attachments/assets/bc7ecc96-0a31-4c59-99cc-1832389d923c)  |  ![image](https://github.com/user-attachments/assets/504e55bd-a258-4629-852a-998cf3320cac) | ![image](https://github.com/user-attachments/assets/fc87d776-53a3-4c0a-b43e-619ea2b852bf)
 
 
-*EEG system*: Set up the two laptops. Place the PsychoPy laptop on the left and the EEG laptop on the right. Place the amplifier and battery in between them. Connect the USBc adapters to both laptops. The USBc adapter for PsychoPy Computer will have one port and USBc adapter for the EEG computer will have 4 USB ports. This is because we also need a black dongle (USB) connected to the EEG computer for BrainVision Recorder to work. Starting with the trigger box, identify the grey cable and make sure that it is connected to a smaller black cable with a micro-USB. Then connect the trigger box to the PsychoPy Computer and the back of the amplifier. Now do the same with the EEG cable by connecting it to the EEG computer and the back of the amplifier. 
+*EEG system*: Set up the two laptops. Place the PsychoPy laptop on the left and the EEG ThinkPad laptop on the right. Place the amplifier and battery in between them. Connect the USBc adapter to the PsychoPy laptop and identify the trigger box (grey cable + small black cable with a micro-USB). Connect the trigger box to the PsychoPy computer and to the back of the amplifier. Then identify the black EEG cable and connect it to the ThinkPad and the back of the amplifier. Also **insert the BrainVision dongle into the EEG computer**. You will know it is working because it will start blinking red. 
 
 
-Trigger Box             |  Back of Amplifier         |  USB Adapter + EEG Cable + Dongle
-:-------------------------:|:-------------------------:|:---------------:
-<img src="https://github.com/user-attachments/assets/22969eb1-d42f-408e-96b0-debae80ab69e" width="300"> | ![image](https://github.com/user-attachments/assets/63b5d5ac-90b4-462f-b562-8754ff73987b) |  <img src="https://github.com/user-attachments/assets/b50f772a-ac0c-4e40-8705-42103fda5698" width="300">
+Now do the same with the EEG cable by connecting it to the EEG computer and the back of the amplifier. 
 
-Below is a picture of the final set up with the PsychoPy computer on the left, the EEG amplifier and battery in the middle, and the EEG computer on the right side. 
+
+Trigger Box             |  Back of Amplifier         |  
+:-------------------------:|:-------------------------:|
+<img src="https://github.com/user-attachments/assets/22969eb1-d42f-408e-96b0-debae80ab69e" width="300"> | ![image](https://github.com/user-attachments/assets/63b5d5ac-90b4-462f-b562-8754ff73987b)
+
+Below is a picture of the final set up with the PsychoPy computer on the left, the EEG amplifier and battery in the middle, and the EEG computer on the right side (this is an old picture with the previous EEG laptop but the set-up is the same). 
 
 Final Set Up |
 :----------:
@@ -127,7 +130,8 @@ Clip the electrode bundle to the back of the participant's clothing. Next, hold 
 1) not crooked or slanted to the side
 2) not too far back or forward 
 3) ears are in place 
-4) chin strap is added  
+4) chin strap is added
+5) the electrode nodes (white circles) are strapped to the sides of the cap  
 
 <img width="400" alt="Screen Shot 2024-07-12 at 4 44 38 PM" src="https://github.com/user-attachments/assets/72a3a7c5-cdb4-4ea6-a652-31774b8e9c21">
 
@@ -161,7 +165,7 @@ Open workspace: **'Dry_EEG32.rwksp'**
 
 You can check the impedance using the second icon (rectangle) in BrainVision Recorder.
 
-The electrodes should be all red, this is to be expected and will likely not change. The ground may be green or yellow, if so it will make the next part easier. If the **ground is red** then try to wipe the **forehead region** (NOT ELECTRODES) with a wet wipe where the ground and frontal electrodes are making contact. If the wipe contains alcohol then wait for it to dry or else it will damage the electrodes! It is ideal and possible to make the ground green so see if wiping the forehead helps.
+The electrodes should be all red, this is to be expected and will likely not change. The ground may be green or yellow, if so it will make the next part easier. We need to make sure that the Ground electrode, the reference electrode (Pz, 13) and another electrode are **less than 500 k0hms**. This should be easy to do. You can use your mouse curser to identify what the impedance is for an electrode by placing the cursor over that electrode in this window. 
 
 ![Impedance](https://github.com/user-attachments/assets/d60430e9-3fa5-4a3e-9c31-f1bf6c829643)
 
@@ -260,10 +264,12 @@ Before starting the task itself, we need to make sure that the dry-EEG data is b
 
 You will then need to choose where this file gets saved and what the filename will be. Each EEG file will be saved in their own folder- this is to make organization easier. Below is a table of how each type of task should be saved and where. You will want to click on Desktop > dryEEG data to get to these saved folders. Each filename will be named by the child's ID followed by the task type. Here are some examples:
 
-- 003_EO
-- 097_MMN
-- 102_CPT
-- 145_EC 
+- 0003_EO
+- 0097_MMN
+- 0102_CPT
+- 0145_EC 
+
+*Disclaimer*: The pictures below should have the ID number as '0001'
 
 Saving Eyes-Open     |  Saving Eyes-Closed   |    
 :-------------------:|:--------------:|
@@ -354,7 +360,7 @@ Put the cap bag in the bag that it came from (its respective size). The dry-EEG 
 
 ## Step 21: Recharging the battery
 
-After EEG recordings, we **must** recharge the battery at MRT offices. Forgetting to do so can damage the battery and without it the EEG will not work! As of right now, the battery will be charger overnight after usage in Dr. Fracis's desk. 
+After EEG recordings, we **must** recharge the battery at MRT offices. Forgetting to do so can damage the battery and without it the EEG will not work! As of right now, the battery will be charged overnight in the clinical labs!
 
 
 # Quality Control (For Leo ONLY)
