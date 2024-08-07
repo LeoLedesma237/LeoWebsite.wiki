@@ -133,4 +133,98 @@ if stimulus_pulse_started and not stimulus_pulse_ended:
 
 ```
 
+# CPT
+
+The CPT is the same as it was during the pilot study. It will have six stimuli codes because there are two types of stimuli (target vs non-target) and three blocks (ISI: 1 sec, 2 sec, or 4 sec). Additionally, there needs to be two types of responses coded for, one for when the spacebar is pressed during a trial and the other for when it is not. These are not correct vs incorrect 
+
+Tab: Begin Experiment
+
+```
+# Import the necessary libraries
+import serial
+
+# Open a connection to the serial port (replace 'COM4' with your actual port)
+ser = serial.Serial('COM4', baudrate=115200)
+```
+
+Tab: Begin Routine
+
+```
+stimulus_pulse_started = False
+stimulus_pulse_ended = False
+
+response_pulse_started = False
+response_pulse_ended = False
+```
+
+Tab: Each Frame
+
+
+This section of the code relates to the triggers being sent. The first section is specifically towards the stimulus. There are six different stimuli trigger codes. Those that are even correspond to target trials and those that are odd correspond to even trials. The number size for even and odd triggers relate to the ISI of the trial. 
+
+The response triggers make up the bottom portion of the code. If the spacebar is pressed during the trial, then the trigger value [0x80] = 128 is sent. If the spacebar is not pressed during the trial, then the trigger value [0xA0] = 160 is sent. These values correspond with appropriate trigger bits, thus they should appear as response stimulus in the EEG. 
+
+```
+if image_trial.status == STARTED and not stimulus_pulse_started:
+
+    # Check if the current stimulus is the deviant or standard
+    if Trial_Type_Spec == 'Target_1':
+        trigger_code = '2' 
+        
+    elif Trial_Type_Spec == 'Target_2':
+        trigger_code = '4' 
+        
+    elif Trial_Type_Spec == 'Target_4':
+        trigger_code = '6' 
+    
+    elif Trial_Type_Spec == 'Non-target_1':
+        trigger_code = '1' 
+    
+    elif Trial_Type_Spec == 'Non-target_2':
+        trigger_code = '3'
+    
+    else:
+        trigger_code = '5'
+        
+    # Send the trigger signal
+    win.callOnFlip(ser.write, str.encode(trigger_code))
+    
+    # Record the start time of the trigger pulse
+    stimulus_pulse_start_time = globalClock.getTime()
+    
+    # Mark that the trigger pulse has started
+    stimulus_pulse_started = True
+
+if stimulus_pulse_started and not stimulus_pulse_ended:
+    if globalClock.getTime() - stimulus_pulse_start_time >= 5:
+        # Send the trigger signal to end the pulse
+        win.callOnFlip(ser.write, str.encode('0'))
+        
+        # Mark that the trigger pulse has ended
+        stimulus_pulse_ended = True
+
+
+# code to send the trigger for a response
+if image_trial_response.keys == 'space' and not response_pulse_started:
+    
+    # Mark that the trigger pulse has started
+    response_pulse_started = True
+    
+    # Send the response code
+    ser.write(bytes([8]))
+
+if CPT_ISI.status == FINISHED and not response_pulse_started:
+    
+    # Mark that the trigger pulse has started
+    response_pulse_started = True
+    
+    # Send the response code
+    ser.write(bytes([16]))
+```
+
+Tab: End Experiment
+
+```
+port.close()
+```
 
