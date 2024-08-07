@@ -25,14 +25,15 @@ Binary numbers are another way to transfer numeric information by a string of 0'
 
 To create a binary number, first we need to think of a regular numeric number, such as 6, and then identify which combination of 0's and 1's for each Bit value will create a sum of 6. These 0's and 1's function as coefficients to these Bit values. Thus, if we wanted the number 4 in binary, then we would give zeroes to Bit 7, 6, 5, 4, 3, 1, and 0, and give Bit 2 the value of 1 because 1 x 4  = 1. The same logic would apply to get the number 2, we would give zeroes to Bit 7, 6, 5, 4, 3, 2, and 0, and give Bit 1 the value of 1 because 1 x 2 = 2. Now then, to get the number 6, we would just give Bit 2 and Bit 1 the values of 1 (every other Bit gets zero), which returns the values 4 and 2. These values get added up to make 6. Thus, the binary number of 6 is 00000110 or we can also write 110. Below is a table showing more examples of numbers (green) and how they are expressed in binary.
 
-<img width="437" alt="Binary Table" src="https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/b3d73d5e-4b19-42b4-b559-2db7aad40e33">
+<img src="https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/b3d73d5e-4b19-42b4-b559-2db7aad40e33" width="900">
 
- 
+
 ## Binary Numbers and Trigger Bits
 
 Now we can take this a step further and merge the concepts of trigger bits, binary numbers, and bit types. BrainVision has a pretty complex way of labeling a trigger as a stimulus or as a response. For example, based on the set up we have in the image in 'Trigger Bit', we have allowed Bits 0, 1, 2, and 3, (so four bits) to be coded as Stimulus. Additionally, we have allowed Bits 4, 5, 6, 7, (also four bits) to be coded as Response. Therefore, for to correctly program our stimulus triggers in PsychoPy, we need to code in numbers that their binary version have at least a value of 1 in either Stimulus coded Bits or Response coded Bits but not both. Going back the binary number table from above, the numbers 1 through 15 will function as good stimulus trigger codes because their binary number counterpart only have the number 1 in Bits 0, 1, 2, and/or 3 only. The number 37, for example would not be a good stimulus trigger code because it has 1's in Bits that are coded for Stimulus (Bits 0 and 2) and for Responses (Bit 5). Additionally, the number 37 would also be a bad response trigger code for the same reason. A good response trigger code number would be 32 since it has a value of 1 in Bit 5 and no 1's in any of the Bits that are coded to be Stimuli. Below is a table showing trigger code numbers that are good candidates for either stimulus or responses based on the digital port settings we have. 
 
-<img width="442" alt="Binary Table Trigger Bits" src="https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/25f21b72-71aa-4a83-ac45-6aecbe3d07cf">
+<img src="https://github.com/LeoLedesma237/LeoWebsite/assets/81386436/25f21b72-71aa-4a83-ac45-6aecbe3d07cf" width="900">
+
 
 
 ## CPT Task
