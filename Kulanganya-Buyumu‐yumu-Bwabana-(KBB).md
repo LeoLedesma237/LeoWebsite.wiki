@@ -45,6 +45,8 @@ This section covers all of the scripts used to get through the screening scoring
 
 - To learn about the trigger codes used for the CPT [KBB CPT Triggers (PsychoPy)](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-CPT-Triggers-(PsychoPy))
 
+- The CPT triggers used in Zambia [KBB CPT Triggers used in Zambia](https://github.com/LeoLedesma237/LeoWebsite/wiki/_new)
+
 # Neuroimaging Pilot
 
 ## Resting-state EEG (Eyes Open and Closed)
