@@ -4,14 +4,15 @@ In theory, we could write trigger code in PsychoPy for the tasks that are functi
 
 ## Digital Port Settings
 
-Open BrainVision Recorder and click on 'Amplifier'. Here we can see the number of trigger bits that are available for assigning a trigger type. There are two trigger types, 'Stimulus' and 'Response'. We will set the first three bits as 'Stimulus', since we have a variety of different stimuli for both tasks (Four for the MMN and Six for the CPT).
+Open BrainVision Recorder and click on 'Amplifier'. Here we can see the number of trigger bits that are available for assigning a trigger type. There are two trigger types, 'Stimulus' and 'Response'. We will set the first three bits as 'Stimulus', since we have a variety of different stimuli for both tasks (**Four** for the MMN and **Six** for the CPT).
 
 
 ![Digital Port Settings](https://github.com/user-attachments/assets/c63823c8-281c-4d9e-8eb3-177cb37768c3)
 
 
-
 ## Deciding on which trigger codes to use
+Reviewing what we know about binary numbers and trigger bits, we can create an excel sheet to give us an idea of which values to designate as trigger codes to create the desired 'Stimulus' or 'Response' triggers in the EEG data.
+
 
  
 
