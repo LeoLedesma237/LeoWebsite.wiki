@@ -13,6 +13,5 @@ Open BrainVision Recorder and click on 'Amplifier'. Here we can see the number o
 ## Deciding on which trigger codes to use
 Reviewing what we know about binary numbers and trigger bits, we can create an excel sheet to give us an idea of which values to designate as trigger codes to create the desired 'Stimulus' or 'Response' triggers in the EEG data.
 
-
- 
+<img src="https://github.com/user-attachments/assets/abb44bcd-019a-41d4-b9d3-a89f6fa88c69" width="550">
 
