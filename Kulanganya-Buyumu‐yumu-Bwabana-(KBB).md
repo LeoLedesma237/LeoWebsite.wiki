@@ -45,7 +45,9 @@ This section covers all of the scripts used to get through the screening scoring
 
 - To learn about the trigger codes used for the CPT [KBB CPT Triggers (PsychoPy)](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-CPT-Triggers-(PsychoPy))
 
-- The CPT triggers used in Zambia [KBB CPT Triggers used in Zambia](https://github.com/LeoLedesma237/LeoWebsite/wiki/_new)
+# Final Trigger Codes (MMN & CPT in Zambia)
+
+- The MMN & CPT trigger code used in Zambia [KBB MMN & CPT Triggers used in Zambia](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-MMN-&-CPT-Triggers-used-in-Zambia)
 
 # Neuroimaging Pilot
 
