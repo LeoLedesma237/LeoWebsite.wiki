@@ -227,4 +227,6 @@ Tab: End Experiment
 ```
 port.close()
 ```
+# Are the triggers sending?
 
+TO be continued ... 
