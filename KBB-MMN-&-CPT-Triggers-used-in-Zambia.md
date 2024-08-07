@@ -15,3 +15,122 @@ Reviewing what we know about binary numbers and trigger bits, we can create an e
 
 <img src="https://github.com/user-attachments/assets/abb44bcd-019a-41d4-b9d3-a89f6fa88c69" width="550">
 
+# MMN
+
+The MMN has been shortened from its original development, now incorporating only the tones and syllable version- the words version has been removed. Because of this only four stimuli triggers are needed. Therefore, the code for this task will remain completely unchanged.
+
+## 1) Tone Task
+
+Tab: Begin Experiment
+
+This is the tab where the name of the serial port goes.
+
+```
+# Import the necessary libraries
+import serial
+
+# Open a connection to the serial port (replace 'COM5' with your actual port)
+ser = serial.Serial('COM5', baudrate=115200)
+
+```
+
+Tab: Begin Routine
+
+```
+stimulus_pulse_started = False
+stimulus_pulse_ended = False
+
+```
+
+Tab: Each Frame
+
+
+This is the chunk of code where most of the modifications for each researcher's study design can be written in. For starters, `Tone_Task` represents the name of the Sound Component in our routine. Therefore, you would want to change this to the name of your Component while keeping the .status that follows (ex: Image_Task.status). The if statements below this correspond to the name of the triggers you want to send to actiChamp. They must be numeric. We are telling PsychoPy specifically that we want our deviant stimuli to be coded in the EEG as the number 1 and our standard stimuli to be coded as the number 2. We can do this by using information already available in the excel sheet created to run the MMN task. One of these columns is named `Trial_Type` and contains the values Deviant or Standard for each cell. Thus, the information from that variable can be used to send the triggers we want to the EEG for later analysis. The remaining portion of the code should be left as is. 
+
+```
+if Tone_Task.status == STARTED and not stimulus_pulse_started:
+
+    # Check if the current stimulus is the deviant or standard
+    if Trial_Type == 'Deviant':
+        trigger_code = '1'  # If it's deviant
+    else:
+        trigger_code = '2'  # If its standard
+    
+    # Send the trigger signal
+    win.callOnFlip(ser.write, str.encode(trigger_code))
+    
+    # Record the start time of the trigger pulse
+    stimulus_pulse_start_time = globalClock.getTime()
+    
+    # Mark that the trigger pulse has started
+    stimulus_pulse_started = True
+
+if stimulus_pulse_started and not stimulus_pulse_ended:
+    if globalClock.getTime() - stimulus_pulse_start_time >= 5:
+        # Send the trigger signal to end the pulse
+        win.callOnFlip(ser.write, str.encode('0'))
+        
+        # Mark that the trigger pulse has ended
+        stimulus_pulse_ended = True
+
+```
+
+tab: End Experiment
+
+```
+port.close()
+
+```
+
+## 2) Speech Task
+
+Tab: Begin Experiment
+
+Leave this blank since we already coded this information in the previous task
+
+```
+
+```
+
+Tab: Begin Routine
+
+```
+stimulus_pulse_started = False
+stimulus_pulse_ended = False
+
+```
+
+Tab: Each Frame
+
+
+For this task, the Sound Component is named Speech_Task, thus that was used for the first if statement in the code. The excel file that codes for the rows for this task also contains a column named Trial_Type that contains the values Deviant or Standard in each cell. Just like before, if the cell contains a Deviant value, then the trigger code will send the number 3. If not then the trigger code will send the number 4. 
+
+```
+if Speech_Task.status == STARTED and not stimulus_pulse_started:
+
+    # Check if the current stimulus is the deviant or standard
+    if Trial_Type == 'Deviant':
+        trigger_code = '3'  # If it's deviant
+    else:
+        trigger_code = '4'  # If its standard
+    
+    # Send the trigger signal
+    win.callOnFlip(ser.write, str.encode(trigger_code))
+    
+    # Record the start time of the trigger pulse
+    stimulus_pulse_start_time = globalClock.getTime()
+    
+    # Mark that the trigger pulse has started
+    stimulus_pulse_started = True
+
+if stimulus_pulse_started and not stimulus_pulse_ended:
+    if globalClock.getTime() - stimulus_pulse_start_time >= 5:
+        # Send the trigger signal to end the pulse
+        win.callOnFlip(ser.write, str.encode('0'))
+        
+        # Mark that the trigger pulse has ended
+        stimulus_pulse_ended = True
+
+```
+
+
