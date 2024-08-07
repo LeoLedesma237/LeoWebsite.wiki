@@ -143,8 +143,8 @@ Tab: Begin Experiment
 # Import the necessary libraries
 import serial
 
-# Open a connection to the serial port (replace 'COM4' with your actual port)
-ser = serial.Serial('COM4', baudrate=115200)
+# Open a connection to the serial port (replace 'COM5' with your actual port)
+ser = serial.Serial('COM5', baudrate=115200)
 ```
 
 Tab: Begin Routine
@@ -162,7 +162,7 @@ Tab: Each Frame
 
 This section of the code relates to the triggers being sent. The first section is specifically towards the stimulus. There are six different stimuli trigger codes. Those that are even correspond to target trials and those that are odd correspond to even trials. The number size for even and odd triggers relate to the ISI of the trial. 
 
-The response triggers make up the bottom portion of the code. If the spacebar is pressed during the trial, then the trigger value [0x80] = 128 is sent. If the spacebar is not pressed during the trial, then the trigger value [0xA0] = 160 is sent. These values correspond with appropriate trigger bits, thus they should appear as response stimulus in the EEG. 
+The response triggers make up the bottom portion of the code. If the spacebar is pressed during the trial, then the trigger value 8 is sent. If the spacebar is not pressed then the trigger value 16 is sent. These values are saved as R1 and R2 in the .vmrk file. However, for some reason at the exact end of each trial there is an R2 response code that is saved- I cannot figure out how to remove it. Therefore each trial will contain a Stimulus code (1-6), followed by R1 or R2 and then ending with R2. 
 
 ```
 if image_trial.status == STARTED and not stimulus_pulse_started:
@@ -229,4 +229,4 @@ port.close()
 ```
 # Are the triggers sending?
 
-TO be continued ... 
+To be continued ... 
