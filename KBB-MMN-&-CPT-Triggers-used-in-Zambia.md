@@ -254,3 +254,17 @@ When we open the .vmrk file in EEGLAB, we can use a GUI to plot the EEG data. Th
 Lastly, using the **pop_squeezevents(EEG)** function from ERPLAB we can see the number of events in our data. We can see that we have 500 standard trials and 50 deviant trials as coded for. (*Disclaimer: * It should show the frequency of event markers for the syllable MMN condition, but the recording was abruptly ended before it started). 
 
 ![All Events in MMN EEG data](https://github.com/user-attachments/assets/b8c5763e-d6c2-49bb-88c8-963895a1f073)
+
+## CPT 
+
+### Programming Excel
+
+![CPT First 18 Trials](https://github.com/user-attachments/assets/0e7de171-7fb5-4fb7-b09b-7ba1c0f2c848)
+
+### .VMRK file
+
+![CPT first 18 Trials  vmrk](https://github.com/user-attachments/assets/061e00da-5699-407b-b1d5-2ebf39e5eacb)
+
+### EEG Recording
+
+
