@@ -229,4 +229,18 @@ port.close()
 ```
 # Are the triggers sending?
 
-To be continued ... 
+## MMN
+
+The point of the trigger code is to populate the inside of .vmrk files with trigger information. This includes the type of trigger send (Stimuli vs Response) and a latency measure in the sampling rate units. Below we will have three pictures that should all tell the same information. Beginning with the excel file that programs the MMN task.
+
+### Programming Excel
+
+Every participant will receive the same order of stimuli as seen below. Starting with a standard sound that will continue to play until the '5' trial where a deviant appears. The next deviant appears in trial '17'. From the trigger codes in the previous sections, we know that the standard tone is coded as S2 and the deviant tone is coded as S1. 
+
+![MMN first 20 trials](https://github.com/user-attachments/assets/63557a76-54d1-4dc8-85aa-f7b2029649aa)
+
+### .VMRK file
+
+Once an EEG recording is made a .vmrk file is also saved. It can be opened through NotePad and its contents hold information about the trial types, their responses, and the latencies of both. This trigger information **must** match the information from what was programmed above. We first skip the first two lines for they are not related to the triggers of the task. The 'R 2' is noise in the data, we do not care for it and can ignore it. What we are interested is in seeing if S1 is present for trial 5 and 17 as coded above. To verify this, we take these numbers, multiple them by 2 (to take into account the R 2 taking up a row number in each trial) and then adding 1 (to take into account the first two rows not being related to triggers). Thus, there should be an S1 for row 11 and row 35. 
+
+![Screenshot 2024-08-08 091349](https://github.com/user-attachments/assets/fd3fcb9a-2dcb-4d61-b533-a9f512dcdfd4)
