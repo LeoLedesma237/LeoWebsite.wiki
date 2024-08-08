@@ -244,3 +244,13 @@ Every participant will receive the same order of stimuli as seen below. Starting
 Once an EEG recording is made a .vmrk file is also saved. It can be opened through NotePad and its contents hold information about the trial types, their responses, and the latencies of both. This trigger information **must** match the information from what was programmed above. We first skip the first two lines for they are not related to the triggers of the task. The 'R 2' is noise in the data, we do not care for it and can ignore it. What we are interested is in seeing if S1 is present for trial 5 and 17 as coded above. To verify this, we take these numbers, multiple them by 2 (to take into account the R 2 taking up a row number in each trial) and then adding 1 (to take into account the first two rows not being related to triggers). Thus, there should be an S1 for row 11 and row 35. 
 
 ![Screenshot 2024-08-08 091349](https://github.com/user-attachments/assets/fd3fcb9a-2dcb-4d61-b533-a9f512dcdfd4)
+
+### EEG Recording
+
+When we open the .vmrk file in EEGLAB, we can use a GUI to plot the EEG data. This plot also includes all markers that were recorded during the session. The first deviant sound occurs at '6608' seconds * sampling rate. To convert this value into seconds, we just divide it by the sampling rate, which for this recording was 500, which will equal 13.21 seconds from when the recording started. 
+
+![MMN First deviant in the EEG](https://github.com/user-attachments/assets/e2f9f8ec-6835-4196-8723-f3caa8c9ea53)
+
+Lastly, using the **pop_squeezevents(EEG)** function from ERPLAB we can see the number of events in our data. We can see that we have 500 standard trials and 50 deviant trials as coded for. (*Disclaimer: * It should show the frequency of event markers for the syllable MMN condition, but the recording was abruptly ended before it started). 
+
+![All Events in MMN EEG data](https://github.com/user-attachments/assets/b8c5763e-d6c2-49bb-88c8-963895a1f073)
