@@ -371,5 +371,3 @@ After EEG recordings, we **must** recharge the battery at MRT offices. Forgettin
 From the data collected in the images of step 10, when filtered in EEGLAB and re-referenced to TP9 and TP10, we can see that the data looks very clean. This is ideally what we want all of the recordings to look like. 
 
 
-![Screenshot 2024-08-09 093451](https://github.com/user-attachments/assets/5303e83e-4372-4514-9c1e-146fa37795d2)
-
