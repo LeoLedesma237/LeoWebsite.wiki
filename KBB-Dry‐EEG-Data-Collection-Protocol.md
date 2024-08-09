@@ -199,7 +199,7 @@ Additionally, the electrode names also give you clues about where to look. These
 
 **TP9** and **TP10** are the electrodes behind the ears. 
 
-![Screenshot 2024-08-09 092811](https://github.com/user-attachments/assets/f83740a1-a61f-445d-a07d-8ef194ce7012)
+![Screenshot 2024-08-09 093445](https://github.com/user-attachments/assets/b541af26-f9b0-4377-8415-0eb7bead82f3)
 
 
 In cases where some electrodes continue to look noisy, this indicates that there is a poor connection between the QuickBit and the participant's scalp. If there is a braid in the way preventing this connection, then move QuickBit around the braid for it to make contact with the scalp. If the QuickBit is not long enough to do so, you can always remove the QuickBit (yellow) and replace it with a red one. Please only do this for electrodes TP9 TP10 or other electrodes that are close to the edge of the cap- do not do this for electrodes that required the full cap to be removed. 
