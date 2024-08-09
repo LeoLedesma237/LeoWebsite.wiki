@@ -362,12 +362,6 @@ Put the cap bag in the bag that it came from (its respective size). The dry-EEG 
 
 After EEG recordings, we **must** recharge the battery at MRT offices. Forgetting to do so can damage the battery and without it the EEG will not work! As of right now, the battery will be charged overnight in the clinical labs!
 
+## Step 22: Upload the data to the Desktop Computer
 
-# Quality Control (For Leo ONLY)
-
-## How will data look during preprocessing?
-
-
-From the data collected in the images of step 10, when filtered in EEGLAB and re-referenced to TP9 and TP10, we can see that the data looks very clean. This is ideally what we want all of the recordings to look like. 
-
-
+Use the LaCie device to save all of the EEG data. Then upload that information into the desktop. Use the 'skip' button when it pops up to save time. You must save the Recording excel file separately- do not skip for that one. 
