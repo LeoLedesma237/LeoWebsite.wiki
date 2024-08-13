@@ -2,54 +2,25 @@
 
 The original BrainVision Recordings for resting-state EEG contained both eyes-open and eyes-closed recordings. These data need to be separated from each other. The goal of this script is to do just that.
 
-# Part 1: Recording problems
+Code for **Part 1, Part2, and Part 3**: [Mega-Grant Initial Recording and Marker Problems](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Initial-Recording-and-Marker-Problems)
+
+
+# Part 1: Initial Recording Problems
 
 - How many files are missing one of the three files needed to be opened in EEGLAB?
 - How many files need to be binded?
 
 These files will not go through the automated preprocessing pipeline. To identify how many files have three types of recordings, we can use the following script to match filenames that contain .eeg, .vmrk, and .vhdr files. We then create a variable that indicates whether completion is present or not. We can then use the `case_when` function to identify any recordings that will need binding. The recordings that have all 3 files and do not need binding will move on to the next section. 
 
-```
-# Load in packates
-library(tidyverse)
 
-# Set working directory
-setwd("Y:/STUDY 1/All EEG Files Organized/RAW")
+We can now use the `table` function to make sense of this data.
 
-# Load in all .eeg, .vmrk, .vhdr files 
-all.eeg <- list.files(pattern = ".eeg")
-all.vmrk <- list.files(pattern = ".vmrk")
-all.vhdr <- list.files(pattern = ".vhdr")
+This shows that we have **605 files** that can move onto the next step. 
 
-# Tranforms each into a dataframe
-all.eeg.df <- tibble(all.eeg) %>% mutate(file.name = gsub("\\..*", "", all.eeg ))
-all.vmrk.df <- tibble(all.vmrk) %>% mutate(file.name = gsub("\\..*", "", all.vmrk ))
-all.vhdr.df <- tibble(all.vhdr) %>% mutate(file.name = gsub("\\..*", "", all.vhdr ))
- 
-# Combine them all
-all.files <- all.eeg.df %>%
-  full_join(all.vmrk.df, by = "file.name") %>%
-  full_join(all.vhdr.df, by = "file.name") %>%
-  select(file.name, everything())
+<img width="500" alt="Screenshot 2024-08-13 at 8 54 32 AM" src="https://github.com/user-attachments/assets/8fc9a34f-7776-4a15-a953-4511c5d9988d">
 
-# Create a variable indicating all files are present
-all.files <- mutate(all.files, complete.files = ifelse(rowSums(is.na(all.files)) > 0, "No", "Yes"))
 
-# Need binding?
-all.files <- all.files %>%
-  mutate(need.binding = case_when(
-    grepl(pattern = "W2", file.name) ~ "Yes",
-    grepl(pattern = "_2", file.name) ~ "Yes",
-    grepl(pattern = "\\(2)", file.name) ~ "Yes",
-    TRUE ~ "No"
-  ))
-     
-# Create a dataset of complete recordings that do not need binding
-complete.no.binding <- all.files %>%
-  filter(complete.files == "Yes" & need.binding == "No")
-```
-
-# Part 1: Marker Information
+# Part 2: Marker Problems
 
 ## Number of markers
 
@@ -68,7 +39,7 @@ Eyes Closed             |  Eyes Opened         |
 <img width="500" alt="Eyes Closed" src="https://github.com/user-attachments/assets/458dd887-797a-46c8-916b-e9a8d3f13907"> | <img width="500" alt="Eyes Opened" src="https://github.com/user-attachments/assets/5fb9783e-cc18-4051-9b05-32b236b9eed9">
 
 
-# Part 2: Problematic Files
+## Problematic Files
 
 There are a good number of files that do not have these markers in the data. Thus making the data difficult to separate into either condition. Below is an example of one file when using the `pop_squeezevents(EEG)` function. It is missing 'S 1', thus we do not know for certain when the eyes-closed condition begins. 
 
@@ -82,12 +53,22 @@ Frequency of Markers      |  82511_RAW       |  94766_RAW   |
 
 We also have recordings with the opposite problem. There are 50 recordings that contain less than 3 markers, which may mean they are problematic. In theory, we only care about those who are missing 'S 1' or 'S 2'. Thus, after removing the files with excessive markers from above, we can now transform the data into wide format to see which files are missing which markers. The file **47255_RAW** has two 'S 1' markers in the data giving us issues, they will be removed from the analyses below. 
 
-We also have several files (n=50) that are missing at least one of the three stimulus markers.
+We also have several files (n=47) that are missing at least one of the three stimulus markers.
 
-<img width="303" alt="Screenshot 2024-08-13 at 6 37 43 AM" src="https://github.com/user-attachments/assets/ef0ccc4e-934e-44c6-8a24-c69f9e5ab46a">
+<img width="329" alt="Screenshot 2024-08-13 at 8 49 15 AM" src="https://github.com/user-attachments/assets/4d4f37ff-67dd-4b18-952c-0c6acd716732">
+
+# Part 3: Creating a Comprehensive Dataset
+
+Only the files that meet the following criteria will be preprocessed through an automated process.
+
+- Have all 3 files present (.eeg, .vhdr, .vmrk)
+- Do not need to be binded to another recording
+- Have all 3 required stimulus makers ('S 1', 'S 2', 'S 3')
+
+The code for this section and the previous section is under 'Overview'.
 
 
-# Part 3: Preprocessing Pipeline
+# Part 4: Saving Eyes-Open and Eyes-Closed Recordings
 
 We need to identify which files are problematic and which are ready for preprocessing. This can be done using R code on the .vmrk files. If an EEG file has 'S 1', 'S 2', and 'S 3', then they will be split into eyes-open and eyes-closed recordings that will be saved in a separate directory. However, if at least one of these markers are missing then they will be temporarily placed on hold until a further plan is developed. 
 
