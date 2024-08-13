@@ -1,3 +1,13 @@
+# Overview
+
+This script is NOT saved on the server. The purpose really is to create the **EEG Raw File Names.xlsx** file. This excel file has information about the status of each resting-state EEG recording such as:
+
+- File Names
+- Whether they contain all three needed files (.eeg, .vhdr, .vmrk)
+- Whether the needed markers are present ('S 1', 'S 2', 'S 3')
+- Whether 'S 2' is present for those that are missing at least one of the markers
+- Separate file names by those that have all markers vs those that can be by with only 'S 2'
+
 
 ## Part 1
 
