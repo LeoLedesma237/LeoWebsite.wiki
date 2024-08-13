@@ -57,11 +57,6 @@ We also have several files (n=47) that are missing at least one of the three sti
 
 <img width="329" alt="Screenshot 2024-08-13 at 8 49 15 AM" src="https://github.com/user-attachments/assets/4d4f37ff-67dd-4b18-952c-0c6acd716732">
 
-On closer inspection, it seems that many of these files still contain the marker 'S 2', which I would argue is the most meaningful marker in the data. We know that 'S 2' is where eyes-closed ends and eyes-open begins, additionally we know that recordings for each condition are 3-minutes. Thus, we could write code for these files that contain 'S 2' to save data not by 'S 1' and 'S 3' but by duration before and after it occurs. 
-
-<img width="344" alt="Screenshot 2024-08-13 at 11 03 20 AM" src="https://github.com/user-attachments/assets/2c832a41-faac-424e-ae3e-2a69f82ed706">
-
-By using this option, we see that we can retain all but one of the 47 files we were going to lose!
 
 # Part 3: Creating a Comprehensive Dataset
 
@@ -73,9 +68,11 @@ Only the files that meet the following criteria will be preprocessed through an 
 
 The code for this section and the previous section is under 'Overview'.
 
-<img width="440" alt="Screenshot 2024-08-13 at 10 32 58 AM" src="https://github.com/user-attachments/assets/b2db0e06-b104-4187-86da-21dd64f6d8af">
+On closer inspection, it seems that many of these files still contain the marker 'S 2', which I would argue is the most meaningful marker in the data. We know that 'S 2' is where eyes-closed ends and eyes-open begins, additionally we know that recordings for each condition are 3-minutes. Thus, we could write code for these files that contain 'S 2' to save data not by 'S 1' and 'S 3' but by duration before and after it occurs. 
 
-This table shows that from the files that had all three files present and did not need binding (Yes), 533 of them had all markers accounted for while 72 of them did not. This means that without binding data or figuring out a solution to identify which segments of the EEG data are eyes-open vs eyes-closed, that the highest n for resting-state EEG is 533. 
+<img width="344" alt="Screenshot 2024-08-13 at 11 03 20 AM" src="https://github.com/user-attachments/assets/2c832a41-faac-424e-ae3e-2a69f82ed706">
+
+By using this option, we see that we can keep 46 EEG files that have 'S 2'. Thus the max rs-EEG files we could potentially have is 533 + 46 = 579.
 
 # Part 4: Saving Eyes-Open and Eyes-Closed Recordings
 
