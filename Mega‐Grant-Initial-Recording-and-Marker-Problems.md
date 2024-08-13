@@ -121,6 +121,8 @@ names(marker.df2.wide) <- c("file.name", "S1", "S2", "S3")
 # How many are missing markers?
 marker.df2.wide <- mutate(marker.df2.wide, complete.markers = ifelse(rowSums(is.na(marker.df2.wide)) > 0, "No", "Completed.Markers"))
 
+```
+
 ## Part 3 Creating a Comprehensive Dataset
 
 ```
