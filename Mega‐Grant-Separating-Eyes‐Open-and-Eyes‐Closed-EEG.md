@@ -85,9 +85,9 @@ However, we can also identify files that have at least 'S 2' but a different scr
 
 By using this option, we see that we can keep 46 EEG files that have 'S 2'. Thus the max rs-EEG files we could potentially have is 533 + 46 = 579.
 
-# Part 4: Saving Eyes-Open and Eyes-Closed Recordings
+# Part 4: Saving Eyes-Open and Eyes-Closed Recordings (Traditional)
 
-We need to identify which files are problematic and which are ready for preprocessing. This can be done using R code on the .vmrk files. If an EEG file has 'S 1', 'S 2', and 'S 3', then they will be split into eyes-open and eyes-closed recordings that will be saved in a separate directory. However, if at least one of these markers are missing then they will be temporarily placed on hold until a further plan is developed. 
+
 
 
 
