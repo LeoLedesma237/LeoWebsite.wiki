@@ -85,8 +85,6 @@ However, we can also identify files that have at least 'S 2' but a different scr
 
 By using this option, we see that we can keep 46 EEG files that have 'S 2'. Thus the max rs-EEG files we could potentially have is 533 + 46 = 579.
 
-# Part 4: Saving Eyes-Open and Eyes-Closed Recordings (Traditional)
-
 
 
 
