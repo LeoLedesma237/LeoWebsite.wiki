@@ -7,7 +7,10 @@ The original BrainVision Recordings for resting-state EEG contained both eyes-op
 - How many files are missing one of the three files needed to be opened in EEGLAB?
 - How many files need to be binded?
 
-These files will not go through the automated preprocessing pipeline
+These files will not go through the automated preprocessing pipeline. To identify how many files have three types of recordings, we can use the following script to match filenames that contain .eeg, .vmrk, and .vhdr files. We then create a variable that indicates whether completion is present or not.
+
+
+
 
 
 # Part 1: Marker Information
