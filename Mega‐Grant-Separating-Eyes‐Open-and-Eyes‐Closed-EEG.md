@@ -7,11 +7,47 @@ The original BrainVision Recordings for resting-state EEG contained both eyes-op
 - How many files are missing one of the three files needed to be opened in EEGLAB?
 - How many files need to be binded?
 
-These files will not go through the automated preprocessing pipeline. To identify how many files have three types of recordings, we can use the following script to match filenames that contain .eeg, .vmrk, and .vhdr files. We then create a variable that indicates whether completion is present or not.
+These files will not go through the automated preprocessing pipeline. To identify how many files have three types of recordings, we can use the following script to match filenames that contain .eeg, .vmrk, and .vhdr files. We then create a variable that indicates whether completion is present or not. We can then use the `case_when` function to identify any recordings that will need binding. The recordings that have all 3 files and do not need binding will move on to the next section. 
 
+```
+# Load in packates
+library(tidyverse)
 
+# Set working directory
+setwd("Y:/STUDY 1/All EEG Files Organized/RAW")
 
+# Load in all .eeg, .vmrk, .vhdr files 
+all.eeg <- list.files(pattern = ".eeg")
+all.vmrk <- list.files(pattern = ".vmrk")
+all.vhdr <- list.files(pattern = ".vhdr")
 
+# Tranforms each into a dataframe
+all.eeg.df <- tibble(all.eeg) %>% mutate(file.name = gsub("\\..*", "", all.eeg ))
+all.vmrk.df <- tibble(all.vmrk) %>% mutate(file.name = gsub("\\..*", "", all.vmrk ))
+all.vhdr.df <- tibble(all.vhdr) %>% mutate(file.name = gsub("\\..*", "", all.vhdr ))
+ 
+# Combine them all
+all.files <- all.eeg.df %>%
+  full_join(all.vmrk.df, by = "file.name") %>%
+  full_join(all.vhdr.df, by = "file.name") %>%
+  select(file.name, everything())
+
+# Create a variable indicating all files are present
+all.files <- mutate(all.files, complete.files = ifelse(rowSums(is.na(all.files)) > 0, "No", "Yes"))
+
+# Need binding?
+all.files <- all.files %>%
+  mutate(need.binding = case_when(
+    grepl(pattern = "W2", file.name) ~ "Yes",
+    grepl(pattern = "_2", file.name) ~ "Yes",
+    grepl(pattern = "\\(2)", file.name) ~ "Yes",
+    TRUE ~ "No"
+  ))
+     
+# Create a dataset of complete recordings that do not need binding
+complete.no.binding <- all.files %>%
+  filter(complete.files == "Yes" & need.binding == "No")
+```
 
 # Part 1: Marker Information
 
