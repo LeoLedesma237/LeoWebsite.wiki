@@ -9,7 +9,7 @@ This script is NOT saved on the server. The purpose really is to create the **EE
 - Separate file names by those that have all markers vs those that can be by with only 'S 2'
 
 
-## Part 1
+## Part 1: Identifying complete files (3) present
 
 The code below identifies which IDs contain all three files (.eeg, .vhdr, .vmrk) and need to be binded (aka there is a '_2'). 
 
@@ -59,7 +59,7 @@ all.files <- mutate(all.files, marker.check = case_when(
 complete.no.binding <- filter(all.files, marker.check == "Yes")
 ```
 
-## Part 2
+## Part 2: Identify the number of markers per file
 
 From the files that had no issues from above (aka completed and do not need binding), we investigated if they have the required number of markers to be split into eyes-open and eyes-closed conditions. 
 
@@ -120,9 +120,8 @@ names(marker.df2.wide) <- c("file.name", "S1", "S2", "S3")
 
 # How many are missing markers?
 marker.df2.wide <- mutate(marker.df2.wide, complete.markers = ifelse(rowSums(is.na(marker.df2.wide)) > 0, "No", "Completed.Markers"))
-```
 
-We then check to see if from the files that **do not have complete markers**, how many of them have 'S 2', which should be sufficient.
+## Part 3 Creating a Comprehensive Dataset
 
 ```
 # Bind this dataset to the other one that did not make the cut for a comprehensive dataset
@@ -135,29 +134,31 @@ all.files2 <- mutate(all.files2, complete.markers = ifelse(is.na(complete.marker
 
 # Interpolate marker variable
 all.files2 <- all.files2 %>%
-  mutate(complete.markers2 = case_when(
-        complete.markers == "Completed.Markers" ~ "Completed.Markers",
-        complete.markers == "No" & S2 == 1 ~ "Interpolate.Markers",
-        complete.markers == "No" & is.na(S2) ~ "Cant.Interpolate.Markers",
+  mutate(Status = case_when(
+         need.binding == "Need.Binding" ~ "Need.Binding",
+         complete.files == "Missing.Files" ~ "Missing.Files",
+         is.na(S2) ~ "Missing 'S 2'",
+         complete.markers == "Completed.Markers" ~ "Completed.Markers",
+         complete.markers == "No" & S2 == 1 ~ "Interpolate.Markers",
+         complete.markers == "No" & is.na(S2) ~ "Cant.Interpolate.Markers",
         TRUE ~ "No"
   ))
 
+unique(all.files2$need.binding)
 
 # Print a table to understand this better
-data.frame(table(all.files2$complete.markers2))
+data.frame(table(all.files2$Status))
 ```
 
-## Part 3 Creating a Comprehensive Dataset
-
-We kinda did this already in Step 2, here we will save this information as an excel file on the server to be used with MATLAB code.
+## Part 4: Saving this information as an excel
 
 ```
 # Save this information
 setwd("Y:/STUDY 1/All EEG Files Organized/Preprocessed_RAW")
 
 # Save this data for preprocessing
-all.files2.completed.markers <- filter(all.files2, complete.markers2 == "Completed.Markers")
-all.files2.interpolated.markers <- filter(all.files2, complete.markers2 == "Interpolate.Markers")
+all.files2.completed.markers <- filter(all.files2, Status == "Completed.Markers")
+all.files2.interpolated.markers <- filter(all.files2, Status == "Interpolate.Markers")
 
 write.xlsx(list(Complete.Markers = all.files2.completed.markers,
                 Has.S2.Marker = all.files2.interpolated.markers),
