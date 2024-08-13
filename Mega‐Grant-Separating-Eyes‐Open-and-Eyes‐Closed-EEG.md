@@ -2,6 +2,14 @@
 
 The original BrainVision Recordings for resting-state EEG contained both eyes-open and eyes-closed recordings. These data need to be separated from each other. The goal of this script is to do just that.
 
+# Part 1: Recording problems
+
+- How many files are missing one of the three files needed to be opened in EEGLAB?
+- How many files need to be binded?
+
+These files will not go through the automated preprocessing pipeline
+
+
 # Part 1: Marker Information
 
 ## Number of markers
