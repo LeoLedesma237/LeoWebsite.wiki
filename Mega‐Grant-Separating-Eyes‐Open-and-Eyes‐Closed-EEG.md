@@ -12,15 +12,21 @@ Code for **Part 1, Part2, and Part 3**: [Mega-Grant Initial Recording and Marker
 
 These files will not go through the automated preprocessing pipeline. To identify how many files have three types of recordings, we can use the following script to match filenames that contain .eeg, .vmrk, and .vhdr files. We then create a variable that indicates whether completion is present or not. We can then use the `case_when` function to identify any recordings that will need binding. The recordings that have all 3 files and do not need binding will move on to the next section. 
 
-
 We can now use the `table` function to make sense of this data.
 
-This shows that we have **605 files** that can move onto the next step. 
+We have 629 rsEEG files that contain both eyes-open and eyes-closed conditions. This shows that we have **605 files** can be divided into eyes-closed and open conditions without issues. Four recording files will need to be merged respectively before they can be divided by conditions. Lastly, there are 20 recordings that are missing at least one file- thus they cannot be opened and their data is lost. 
 
-<img width="500" alt="Screenshot 2024-08-13 at 8 54 32 AM" src="https://github.com/user-attachments/assets/8fc9a34f-7776-4a15-a953-4511c5d9988d">
 
+| Status | n |
+|----|-----|
+|Needs merging | 4 |
+|Missing at least 1 file | 20 |
+|Contains all 3 files| 605 |
+|All Recordings | 629 |
 
 # Part 2: Marker Problems
+
+This next step applies to the 605 recordings that have all 3 files. 
 
 ## Number of markers
 
@@ -66,11 +72,16 @@ Only the files that meet the following criteria will be preprocessed through an 
 - Do not need to be binded to another recording
 - Have all 3 required stimulus makers ('S 1', 'S 2', 'S 3')
 
-The code for this section and the previous section is under 'Overview'.
+However, we can also identify files that have at least 'S 2' but a different script will be required for them to divide them into open or closed conditions. We will do this by not relying on 'S 1' or 'S 3' to tell us when a condition begins or ends. Instead, we will use 3 minutes before and after!
 
-On closer inspection, it seems that many of these files still contain the marker 'S 2', which I would argue is the most meaningful marker in the data. We know that 'S 2' is where eyes-closed ends and eyes-open begins, additionally we know that recordings for each condition are 3-minutes. Thus, we could write code for these files that contain 'S 2' to save data not by 'S 1' and 'S 3' but by duration before and after it occurs. 
-
-<img width="344" alt="Screenshot 2024-08-13 at 11 03 20 AM" src="https://github.com/user-attachments/assets/2c832a41-faac-424e-ae3e-2a69f82ed706">
+| Final Status | n |
+|----|-----|
+|Needs merging | 4 |
+|Missing at least 1 file | 20 |
+|Missing 'S 2'|  26 |
+|Can Interpolate Markers| 46|
+|Contains Markers| 533 |
+|All Recordings | 629 |
 
 By using this option, we see that we can keep 46 EEG files that have 'S 2'. Thus the max rs-EEG files we could potentially have is 533 + 46 = 579.
 
