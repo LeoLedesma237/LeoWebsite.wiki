@@ -57,6 +57,12 @@ We also have several files (n=47) that are missing at least one of the three sti
 
 <img width="329" alt="Screenshot 2024-08-13 at 8 49 15 AM" src="https://github.com/user-attachments/assets/4d4f37ff-67dd-4b18-952c-0c6acd716732">
 
+On closer inspection, it seems that many of these files still contain the marker 'S 2', which I would argue is the most meaningful marker in the data. We know that 'S 2' is where eyes-closed ends and eyes-open begins, additionally we know that recordings for each condition are 3-minutes. Thus, we could write code for these files that contain 'S 2' to save data not by 'S 1' and 'S 3' but by duration before and after it occurs. 
+
+<img width="344" alt="Screenshot 2024-08-13 at 11 03 20 AM" src="https://github.com/user-attachments/assets/2c832a41-faac-424e-ae3e-2a69f82ed706">
+
+By using this option, we see that we can retain all but one of the 47 files we were going to lose!
+
 # Part 3: Creating a Comprehensive Dataset
 
 Only the files that meet the following criteria will be preprocessed through an automated process.
