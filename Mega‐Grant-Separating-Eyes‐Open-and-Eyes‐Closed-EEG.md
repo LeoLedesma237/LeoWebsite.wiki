@@ -67,6 +67,9 @@ Only the files that meet the following criteria will be preprocessed through an 
 
 The code for this section and the previous section is under 'Overview'.
 
+<img width="440" alt="Screenshot 2024-08-13 at 10 32 58 AM" src="https://github.com/user-attachments/assets/b2db0e06-b104-4187-86da-21dd64f6d8af">
+
+This table shows that from the files that had all three files present and did not need binding (Yes), 533 of them had all markers accounted for while 72 of them did not. This means that without binding data or figuring out a solution to identify which segments of the EEG data are eyes-open vs eyes-closed, that the highest n for resting-state EEG is 533. 
 
 # Part 4: Saving Eyes-Open and Eyes-Closed Recordings
 
