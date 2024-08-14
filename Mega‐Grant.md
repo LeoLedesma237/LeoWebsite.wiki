@@ -7,4 +7,4 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 
 ## Cleaning the EEG data
 
-- **Part 1:** Creating an ExcelSheet to separate eyes-open from eyes-closed recordings: [Mega-Grant Separating Eyes-Open and Eyes-Closed EEG](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Separating-Eyes%E2%80%90Open-and-Eyes%E2%80%90Closed-EEG)
+- **Part 1:** Creating an ExcelSheet to separate eyes-open from eyes-closed recordings: [Mega-Grant Separating Eyes-Open and Eyes-Closed EEG (EXCEL)](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Separating-Eyes%E2%80%90Open-and-Eyes%E2%80%90Closed-EEG-(EXCEL))
