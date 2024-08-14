@@ -1,4 +1,14 @@
-asdf
+# Overview
+
+The function of this code is to split the initial BrainVision Recorder EEG files into eyes-closed and eyes-open .set recordings. To do this we will need to use this main function below.
+
+You basically need the marker in the data for this to work. That marker name goes inside the { }. The information in the brackets is a time window that functions as the range of EEG data that will be kept around the marker. Below we are saying we want to keep all of the EEG data that starts when the marker starts (0) and we want to keep all of the data as long as Eyes_Closed_Sec (It's an object, thus can be any duration). 
+
+```
+Closed_EEG = pop_epoch( EEG, {  'S  1'  }, [0  Eyes_Closed_Sec], 'epochinfo', 'yes');
+Closed_EEG = eeg_checkset( Closed_EEG );
+Closed_EEG = pop_rmbase( Closed_EEG, [],[]);
+```
 
 
 ## Part 1: Load in `EEG Raw File Names.xlsx`
