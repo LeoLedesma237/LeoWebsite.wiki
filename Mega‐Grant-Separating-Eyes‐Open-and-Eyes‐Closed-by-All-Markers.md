@@ -13,6 +13,8 @@ Closed_EEG = pop_rmbase( Closed_EEG, [],[]);
 
 ## Part 1: Load in `EEG Raw File Names.xlsx`
 
+- Make sure we are loading 'Sheet 1'
+
 ```
 % Set the working directory
 cd('Y:\STUDY 1\All EEG Files Organized\Preprocessed_RAW')
