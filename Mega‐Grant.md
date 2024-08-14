@@ -11,4 +11,4 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 
 - **Part 1 (a):** MATLAB Script that separates eyes-closed and eyes-open condition for files with all markers: [Mega-Grant Separating Eyes-Open and Eyes-Closed by All Markers](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Separating-Eyes%E2%80%90Open-and-Eyes%E2%80%90Closed-by-All-Markers)
 
-- **Part 1 (b):**
+- **Part 1 (b):** MATLAB Script that separates eyes-closed and eyes-open condition for files that have at least 'S 2' marker: [Mega-Grant Separating Eyes-Open and Eyes-Closed by 'S 2' Marker](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Separating-Eyes%E2%80%90Open-and-Eyes%E2%80%90Closed-by-'S-2'-Marker)
