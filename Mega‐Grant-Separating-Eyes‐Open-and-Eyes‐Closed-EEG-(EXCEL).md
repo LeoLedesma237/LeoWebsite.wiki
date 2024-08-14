@@ -2,7 +2,6 @@
 
 The original BrainVision Recordings for resting-state EEG contained both eyes-open and eyes-closed recordings. These data need to be separated from each other. The goal of this script is to do just that.
 
-Code for **Part 1, Part2, and Part 3**: [Mega-Grant Initial Recording and Marker Problems](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Initial-Recording-and-Marker-Problems)
 
 
 # Part 1: Initial Recording Problems
@@ -25,6 +24,7 @@ We have 629 rsEEG files that contain both eyes-open and eyes-closed conditions. 
 |All Recordings | 629 |
 
 
+#### Combine all file types into one data frame
 ```
 # Load in packates
 library(tidyverse)
@@ -48,7 +48,10 @@ all.files <- all.eeg.df %>%
   full_join(all.vmrk.df, by = "file.name") %>%
   full_join(all.vhdr.df, by = "file.name") %>%
   select(file.name, everything())
+```
 
+#### Identify files that need binding
+```
 # Create a variable indicating all files are present
 all.files <- mutate(all.files, complete.files = ifelse(rowSums(is.na(all.files)) > 0, "Missing.Files", "Completed.Files"))
 
@@ -60,7 +63,10 @@ all.files <- all.files %>%
     grepl(pattern = "\\(2)", file.name) ~ "Need,Binding",
     TRUE ~ "No.Binding.Needed"
   ))
-     
+```
+
+#### Filter data that does not need binding and has all three file types
+```     
 # Create a dataset of complete recordings that do not need binding
 all.files <- mutate(all.files, marker.check = case_when(
                     complete.files == "Completed.Files" & need.binding == "No.Binding.Needed" ~ "Yes",
