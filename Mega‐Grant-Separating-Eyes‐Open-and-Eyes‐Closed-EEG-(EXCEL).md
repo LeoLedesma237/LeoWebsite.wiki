@@ -116,6 +116,8 @@ We also have several files (n=47) that are missing at least one of the three sti
 
 <img width="329" alt="Screenshot 2024-08-13 at 8 49 15 AM" src="https://github.com/user-attachments/assets/4d4f37ff-67dd-4b18-952c-0c6acd716732">
 
+#### Load the .vmrk files
+
 ```
 # Load in the .vmrk files of completed datasets
 vmrk.files <- complete.no.binding$all.vmrk
@@ -145,6 +147,11 @@ for(ii in 1:length(vmrk.files)) {
 # Combine all into one
 marker.df <- tibble(do.call(rbind, marker.list))
 
+```
+
+#### Data Cleaning
+
+```
 # Remove the 'R 1' marker
 marker.df <- filter(marker.df, marker != "R  1")
 
@@ -163,6 +170,10 @@ marker.df2 <- filter(marker.df2, ID != "47255_RAW")
 
 # Create a row number variable
 marker.df2$value <- 1
+```
+#### Identifying files with all markers present
+
+```
 
 # Transform the data into wide format 
 marker.df2.wide <- 
