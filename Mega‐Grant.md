@@ -16,3 +16,5 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 - **Part 2 (a):** MATLAB Script that cleans eyes-closed before running ICA: [Mega-Grant Cleaning Eyes-Closed for ICA](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Cleaning-Eyes%E2%80%90Closed-for-ICA)
 
 - **Part 2 (a):** MATLAB Script that cleans eyes-open before running ICA: [Mega-Grant Cleaning Eyes-Open for ICA](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Cleaning-Eyes%E2%80%90Open-for-ICA)
+
+- **Part 3:** MATLAB Script that runs ICA on 'cleaned' eyes-closed data: [Mega-Grant Running ICA on Eyes Closed EEG](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Running-ICA-on-Eyes-Closed-EEG)
