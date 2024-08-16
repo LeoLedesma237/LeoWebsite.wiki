@@ -51,16 +51,14 @@ ARFA.spelling <- read_excel("ARFA_Spelling_mistakes.xlsx")
 
 ## Part 2: Scoring Spelling Errors
 
-The 7 variables represent types of errors that were extracted for each item respectively. They were summed up for each subject. If there were 0 errors then they receive a score of 0, if there was 1 error they received a score of 1, and if there were 2 or more errors they received a score of 2. These scores were then added for each item give a composite score of spelling error. The possible min score for spelling errors is 0 and the max is 44. 
-
-The scoring for each individual item and for the composite were all saved in the same dataset. 
+We are only interested in the mistake number column, which represents the total number of spelling errors. This column is named in the dataset as the item number followed by .1 (ex: SP1.1). The spelling error max value for each item is 2, thus if someone made 6 spelling errors in an item, then they would be scored with 2 errors for that item. If 1 error was made, then that item will be scored with 1 error and if no spelling mistakes were present then that item will be scored with a zero. After all items are scored, the sum will be calculated to obtain the total number of spelling errors for each participant. Lastly, we will need to reintroduce this information into the original dataset for quality control purposes. 
 
 ```
 # Items Spelling Error list
 Items.Spelling.Error <- list()
 
 # Extract the variables that will be used for scoring
-Items <- paste("SP",1:22,".",sep = "")
+Items <- paste("SP",1:22,".1",sep = "")
 
 
 for(ii in 1:22) {
@@ -75,15 +73,15 @@ for(ii in 1:22) {
   # Convert any NA's into 1's
   current.spelling.errors.num.df[is.na(current.spelling.errors.num.df)] <- 1
   
-  # Get the row.sums
-  current.spelling.errors.num.df$row.sums <- rowSums(current.spelling.errors.num.df)
+  # Rename the variable
+  names(current.spelling.errors.num.df) <- c("Spelling_Error")
   
   # Get the Spelling Error for the item
   current.spelling.errors.num.df <- current.spelling.errors.num.df %>%
     mutate(Spelling_Error = case_when(
-      row.sums == 0 ~ 0,
-      row.sums == 1 ~ 1,
-      row.sums >= 2 ~ 2
+      Spelling_Error == 0 ~ 0,
+      Spelling_Error == 1 ~ 1,
+      Spelling_Error >= 2 ~ 2
     ))
   
   
@@ -96,10 +94,10 @@ for(ii in 1:22) {
 Items.Spelling.Error.Binded <- data.frame(do.call(cbind, Items.Spelling.Error))
 
 # Rename them
-names(Items.Spelling.Error.Binded) <- paste("Spelling_Error_Item",1:22,sep="")
+names(Items.Spelling.Error.Binded) <- paste("Item",1:22,"_SpellingError",sep="")
 
 # Calculate the Row.Sum for a composite score
-Items.Spelling.Error.Binded$Spelling_Error <- rowSums(Items.Spelling.Error.Binded)
+Items.Spelling.Error.Binded$Total_SpellingError <- rowSums(Items.Spelling.Error.Binded)
 
 
 # Reintroduce this information into the original dataset
@@ -110,16 +108,17 @@ ARFA.spelling.scored <- cbind(ARFA.spelling,
 
 ## Part 3 Calculating Spelling Error Z-scores
 
-The `scale` function was used to calculate Z-scores for Spelling Error. This can also be done manually by subtracting each score from the mean of scores and then dividing it by the standard deviation of those scores. The outcome are values whose mean is equal to 0 and standard deviation equal to 1. Scores that are two or more standard deviations away from the mean could be considered problematic. 
+The `scale` function was used to calculate Z-scores for total spelling error. This can also be done manually by subtracting each score from the mean of scores and then dividing it by the standard deviation of those scores. The outcome are values whose mean is equal to 0 and standard deviation equal to 1. Scores that are two or more standard deviations away from the mean could be considered problematic. 
+
+A concern was poor performers were not taking the task seriously. Thus the dataset with individuals that scored less than 2 SD away from the mean were sent to colleagues for inspection. They decided the spelling errors were legitimate. 
 
 ```
 # Introduce Z scores into the dataset
-ARFA.spelling.scored$Spelling_Error_Z <- c(scale(ARFA.spelling.scored$Spelling_Error))
-
+ARFA.spelling.scored$Total_SpellingError_Z <- c(scale(ARFA.spelling.scored$Total_SpellingError))
 
 # Save those whose errors was more than 2SD away from the mean
 ARFA.spelling.scored.2SD <- ARFA.spelling.scored %>%
-  filter(Spelling_Error_Z >= 2)
+  filter(Total_SpellingError_Z >= 2)
 ```
 
 
@@ -147,7 +146,6 @@ sum(duplicated(ARFA.spelling.scored$ID))
 
 ``` 
 
-
 ## Check to see if output IDs matched initial dataset
 
 ```
@@ -155,9 +153,7 @@ setdiff(ARFA.spelling.scored$ID, ARFA.spelling$ID)
 
 ```
 
-
 ## Check to see if there are NA's in Spelling Error
-
 
 ```
 sum(is.na(ARFA.spelling.scored$Spelling_Error))
