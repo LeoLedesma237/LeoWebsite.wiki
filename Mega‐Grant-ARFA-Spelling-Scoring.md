@@ -11,15 +11,20 @@ There is also a **Quality Control** section where visual data inspection confirm
 
 # ARFA Spelling
 
-The spelling portion of the ARFA consists of 22 items. The first 12 are words and the remaining 10 are sentences. Each item is presented verbally by the tester and they may repeat the item if requested by the participant. Each item has 7 columns attributed which represent the following:
+The spelling portion of the ARFA consists of 22 items. The first 12 are words and the remaining 10 are sentences. Each item is presented verbally by an audio recording and may be repeated if requested by the participant. Each item has 7 columns attributed which represent the following:
 
 
-<img width="638" alt="Screenshot 2024-08-16 at 1 14 01 PM" src="https://github.com/user-attachments/assets/8b8d7728-8569-49e2-9b25-cc42eb26f772">
+- Spelling_#_Mistake_Number: Number of spelling mistakes in single word (for items 1-12) or sum of spelling mistakes in each word in - sentence (for items 13-22)
+- Spelling_#_transposition: Number of word transpositions.
+- Spelling_#_word_omission: Spelling of omitted word.
+- Spelling_#_missed_letter_N: Number of letters in omitted word(s). If several words were omitted - sum of letters from all omitted words.
+- Spelling_#_word_adding: Spelling of added word.
+- Spelling_#_word_omission_count: Number of omitted words.
+- Spelling_#_word_adding_count: Number of added words.
+- Spelling_1_Rep: yes\no. Shows if stimuli word or sentence was repeated once during assessment.
 
 
-
-Column 3 and 5 are correct spelling of the words by testers. Thus we can drop these columns during the scoring leaving Columns 1, 2, 4, 6 and 7. 
-
+For the purposes of our analysis, we are only interested in Column 1 which represents the number of spelling mistakes for a single word or the sum of spelling mistakes for several words. 
 
 <img width="475" alt="Screenshot 2024-08-16 at 6 24 49 AM" src="https://github.com/user-attachments/assets/241d7bf5-6b49-4f09-bda3-5b08c0183bfa">
 
