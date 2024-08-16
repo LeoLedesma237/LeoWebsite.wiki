@@ -137,6 +137,7 @@ write.xlsx(ARFA.spelling.scored.2SD, file = "ARFA.Spelling.Errors.Scored.2SD.xls
 
 # Quality Control
 
+Copy these lines of code into the Console command to check for potential errors. They should all return 0's if the script was run successfully. 
 
 ## Checking for duplicate IDs
 
@@ -156,5 +157,5 @@ setdiff(ARFA.spelling.scored$ID, ARFA.spelling$ID)
 ## Check to see if there are NA's in Spelling Error
 
 ```
-sum(is.na(ARFA.spelling.scored$Spelling_Error))
+sum(is.na(ARFA.spelling.scored$Total_SpellingError))
 ```
