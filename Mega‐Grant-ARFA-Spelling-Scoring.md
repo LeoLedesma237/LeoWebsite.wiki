@@ -13,13 +13,10 @@ There is also a **Quality Control** section where visual data inspection confirm
 
 The spelling portion of the ARFA consists of 22 items. The first 12 are words and the remaining 10 are sentences. Each item is presented verbally by the tester and they may repeat the item if requested by the participant. Each item has 7 columns attributed which represent the following:
 
-- Col 1: Spelling_#_Mistake_Number;"Number of spelling mistakes in single word (for items 1-12)
-- Col 2: Spelling_#_transposition;Number of word transpositions.
-- Col 3: Spelling_#_word_omission;Spelling of omitted word.
-- Col 4: Spelling_#_missed_letter_N;Number of letters in omitted word(s). If several words were omitted - sum of letters from all omitted words.
-- Col 5: Spelling_#_word_adding;Spelling of added word.
-- Col 6: Spelling_#_word_omission_count;Number of omitted words.
-- Col 7: Spelling_#_word_adding_count;Number of added words.
+
+<img width="638" alt="Screenshot 2024-08-16 at 1 14 01 PM" src="https://github.com/user-attachments/assets/8b8d7728-8569-49e2-9b25-cc42eb26f772">
+
+
 
 Column 3 and 5 are correct spelling of the words by testers. Thus we can drop these columns during the scoring leaving Columns 1, 2, 4, 6 and 7. 
 
@@ -28,7 +25,7 @@ Column 3 and 5 are correct spelling of the words by testers. Thus we can drop th
 
 When placed into chatGPT the items roughly translate to English as:
 
-<img width="525" alt="Screenshot 2024-08-16 at 6 24 49 AM" src="https://github.com/user-attachments/assets/a371b5e4-f75d-40f9-b80a-ded5c0d69a14">
+<img width="499" alt="Screenshot 2024-08-16 at 1 14 59 PM" src="https://github.com/user-attachments/assets/17e8c856-6f09-4ed5-8e1d-eb5570596da1">
 
 
 ## Part 1: Loading in the data
