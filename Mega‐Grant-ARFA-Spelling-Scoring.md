@@ -9,6 +9,28 @@ The function of this script is to score information about the ARFA spelling port
 
 There is also a **Quality Control** section where visual data inspection confirms the code from these chunks are functioning as intended.
 
+# ARFA Spelling
+
+The spelling portion of the ARFA consists of 22 items. The first 12 are words and the remaining 10 are sentences. Each item is presented verbally by the tester and they may repeat the item if requested by the participant. Each item has 7 columns attributed which represent the following:
+
+- Col 1: Spelling_#_Mistake_Number;"Number of spelling mistakes in single word (for items 1-12)
+- Col 2: Spelling_#_transposition;Number of word transpositions.
+- Col 3: Spelling_#_word_omission;Spelling of omitted word.
+- Col 4: Spelling_#_missed_letter_N;Number of letters in omitted word(s). If several words were omitted - sum of letters from all omitted words.
+- Col 5: Spelling_#_word_adding;Spelling of added word.
+- Col 6: Spelling_#_word_omission_count;Number of omitted words.
+- Col 7: Spelling_#_word_adding_count;Number of added words.
+
+Column 3 and 5 are correct spelling of the words by testers. Thus we can drop these columns during the scoring leaving Columns 1, 2, 4, 6 and 7. 
+
+
+<img width="475" alt="Screenshot 2024-08-16 at 6 24 49 AM" src="https://github.com/user-attachments/assets/241d7bf5-6b49-4f09-bda3-5b08c0183bfa">
+
+When placed into chatGPT the items roughly translate to English as:
+
+<img width="525" alt="Screenshot 2024-08-16 at 6 24 49 AM" src="https://github.com/user-attachments/assets/a371b5e4-f75d-40f9-b80a-ded5c0d69a14">
+
+
 ## Part 1: Loading in the data
 
 This dataset contains the spelling of 22 words/sentences in Russian from subjects. Each item was scored based on 7 different types of errors that could have occurred (I am not familiar with them). Additionally each item has a variable indicate whether the tester had to repeat themselves or not. 
