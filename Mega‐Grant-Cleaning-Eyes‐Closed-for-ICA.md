@@ -10,6 +10,8 @@ We are cleaning the EEG data enough for it to be ready for ICA. This is what the
 - Re-referenced to whole head
 - Creates a log for the cleaning process
 
+The preprocessing pipeline was inspired by studies that investigated eyes-open/closed rsEEG in adults: [64 Electrode Wet EEG Preprocessing Pipeline](https://github.com/Private-Projects237/EEG/wiki/64-Electrode-Wet-EEG-Preprocessing-Pipeline)
+
 ## Part 1: Load in `EEG Raw File Names2.xlsx`
 
 - Loading in Sheet 1 is what makes this script clean only eyes-closed EEG files. 
