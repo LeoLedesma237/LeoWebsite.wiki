@@ -13,4 +13,6 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 
 - **Part 1 (b):** MATLAB Script that separates eyes-closed and eyes-open condition for files that have at least 'S 2' marker: [Mega-Grant Separating Eyes-Open and Eyes-Closed by 'S 2' Marker](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Separating-Eyes%E2%80%90Open-and-Eyes%E2%80%90Closed-by-'S-2'-Marker)
 
-- **Part 2 (a):** MATLAB Script that cleans eyes-closed that before running ICA: [Mega-Grant Cleaning Eyes-Closed for ICA](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Cleaning-Eyes%E2%80%90Closed-for-ICA)
+- **Part 2 (a):** MATLAB Script that cleans eyes-closed before running ICA: [Mega-Grant Cleaning Eyes-Closed for ICA](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Cleaning-Eyes%E2%80%90Closed-for-ICA)
+
+- **Part 2 (a):** MATLAB Script that cleans eyes-open before running ICA: [Mega-Grant Cleaning Eyes-Open for ICA](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Cleaning-Eyes%E2%80%90Open-for-ICA)
