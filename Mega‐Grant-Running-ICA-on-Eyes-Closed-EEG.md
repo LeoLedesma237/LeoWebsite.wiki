@@ -51,6 +51,8 @@ eegFiles = fileNames(~ismember(fileNames,Already_Processed));
 
 ## Part 4: Running ICA
 
+- The 'PCA' number can only be calculated if we know what the number of interpolated channels are and the number of re-referenced electrodes.
+
 ```
 % % % Part 2: Running the cleaning script on the following files % % % %
 % Run an automatic version of the code for the FIRST 100 FILES!!!!
