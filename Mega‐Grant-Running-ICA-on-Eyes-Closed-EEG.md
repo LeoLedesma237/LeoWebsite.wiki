@@ -21,13 +21,14 @@ data = readtable(filename, 'Sheet', 1);
 
 ```
 % 1. Set the folder path to record the names of all the files there
-folder = 'Y:\STUDY 1\All EEG Files Organized\Preprocessed_RAW\RAW_eyes_open_and_eyes_closed'; % replace with the path to your folder
+input_filepath = 'Y:\STUDY 1\All EEG Files Organized\Preprocessed_RAW\RAW_eyes_open_and_eyes_closed_before_ICA\'; 
 
-% 2. Set the folder path that you want the EEG data saved in
-save_pathway = 
+% 2. Set directory for where channel information is saved
+channel_info_pathway = 'Y:\STUDY 1\All EEG Files Organized\Preprocessed_RAW\CSV_preprocessing\';
 
-% 3. Set the folder path that you want the CSV reports to be saved
-save_pathway_csv = 'Y:\STUDY 1\All EEG Files Organized\Preprocessed_RAW\CSV_preprocessing';
+% 3. Set the folder path that you want the EEG data saved in
+save_pathway = 'Y:\STUDY 1\All EEG Files Organized\Preprocessed_RAW\RAW_eyes_open_and_eyes_closed_after_ICA\';
+
 ```
 
 ## Part 3: Remove file names that have already been preprocessed
@@ -65,7 +66,7 @@ for ii = 1:length(eegFiles)
     
     % Load the CSV with channel information
     ChanelInformationFile = [Current_eegFile '.csv'];
-    ChannelInformation = readtable([channel_info_pathway '\' ChanelInformationFile]);
+    ChannelInformation = readtable([channel_info_pathway ChanelInformationFile]);
 
     % Extract the required information
     Starting_Channels = ChannelInformation.StartingChannels;
