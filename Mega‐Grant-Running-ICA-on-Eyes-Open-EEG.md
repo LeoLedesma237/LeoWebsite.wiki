@@ -1,20 +1,10 @@
 # Overview
 
-We are cleaning the EEG data enough for it to be ready for ICA. This is what the script is doing:
-
-- Remove unwanted channels (EOGs and AUX)
-- Adding Channel Locations
-- Filtering (0.5-30 Hz)
-- Identifies and interpolated bad channels
-- Remove EEG parts with +/- 100 uV
-- Re-referenced to whole head
-- Creates a log for the cleaning process
-
-The preprocessing pipeline was inspired by studies that investigated eyes-open/closed rsEEG in adults: [64 Electrode Wet EEG Preprocessing Pipeline](https://github.com/Private-Projects237/EEG/wiki/64-Electrode-Wet-EEG-Preprocessing-Pipeline)
+The function of this script is to run ICA only. Component rejection will occur in the following script.
 
 ## Part 1: Load in `EEG Raw File Names2.xlsx`
 
-- Loading in Sheet 2 is what makes this script clean only eyes-open EEG files. 
+- Loading in Sheet 1 is what makes this script clean only eyes-open EEG files. 
 
 ```
 % Set the working directory
@@ -24,20 +14,21 @@ cd('Y:\STUDY 1\All EEG Files Organized\Preprocessed_RAW')
 filename = 'EEG Raw File Names2.xlsx';
 
 % Read the data from the Excel file (Eyes-Closed)
-data = readtable(filename, 'Sheet', 1);
+data = readtable(filename, 'Sheet', 2);
 ```
 
 ## Part 2: Set the input and save pathways
 
 ```
 % 1. Set the folder path to record the names of all the files there
-folder = 'Y:\STUDY 1\All EEG Files Organized\Preprocessed_RAW\RAW_eyes_open_and_eyes_closed'; % replace with the path to your folder
+input_filepath = 'Y:\STUDY 1\All EEG Files Organized\Preprocessed_RAW\RAW_eyes_open_and_eyes_closed_before_ICA\'; 
 
-% 2. Set the folder path that you want the EEG data saved in
-save_pathway = 'Y:\STUDY 1\All EEG Files Organized\Preprocessed_RAW\RAW_eyes_open_and_eyes_closed_before_ICA';
+% 2. Set directory for where channel information is saved
+channel_info_pathway = 'Y:\STUDY 1\All EEG Files Organized\Preprocessed_RAW\CSV_preprocessing\';
 
-% 3. Set the folder path that you want the CSV reports to be saved
-save_pathway_csv = 'Y:\STUDY 1\All EEG Files Organized\Preprocessed_RAW\CSV_preprocessing';
+% 3. Set the folder path that you want the EEG data saved in
+save_pathway = 'Y:\STUDY 1\All EEG Files Organized\Preprocessed_RAW\RAW_eyes_open_and_eyes_closed_after_ICA\';
+
 ```
 
 ## Part 3: Remove file names that have already been preprocessed
@@ -59,117 +50,40 @@ eegFiles = fileNames(~ismember(fileNames,Already_Processed));
 
 ```
 
-## Part 4: Preprocess the data and save it
+## Part 4: Running ICA
+
+- The 'PCA' number can only be calculated if we know what the number of interpolated channels are and the number of re-referenced electrodes.
 
 ```
 % % % Part 2: Running the cleaning script on the following files % % % %
+% Run an automatic version of the code for the FIRST 100 FILES!!!!
 for ii = 1:length(eegFiles)
-
     Current_eegFile = eegFiles{ii} %MUST BE SQUIGGLY LINE FOR SEGMENTATION TO WORK!!!!
     
     %Import data - change the name of the ID
-    EEG = pop_loadset('filename',Current_eegFile,'filepath',folder);
+    EEG = pop_loadset('filename',Current_eegFile,'filepath',input_filepath);
     [ALLEEG, EEG, CURRENTSET] = eeg_store( ALLEEG, EEG, 0 );
+    
+    % Load the CSV with channel information
+    ChanelInformationFile = [Current_eegFile '.csv'];
+    ChannelInformation = readtable([channel_info_pathway ChanelInformationFile]);
 
-    %Removing not needed channels
-    %For this dataset it's EOGs and Aux ports
-    EEG = pop_select( EEG, 'nochannel',{'Aux1','Aux2','VEOG','HEOG'});
-    [ALLEEG EEG CURRENTSET] = pop_newset(ALLEEG, EEG, 3,'gui','off');
+    % Extract the required information
+    Starting_Channels = ChannelInformation.StartingChannels;
+    Interpolation_Num = ChannelInformation.NumInterpolated;
     
-    %Add channels
-    EEG=pop_chanedit(EEG, 'lookup','C:\\Users\\lledesma.TIMES\\Documents\\MATLAB\\eeglab2022.0\\plugins\\dipfit\\standard_BEM\\elec\\standard_1005.elc');
-    [ALLEEG EEG] = eeg_store(ALLEEG, EEG, CURRENTSET);
+    % Calculate the PCA Number
+    PCA_number = Starting_Channels - Interpolation_Num - 1 % The minus one represents re-referencing
     
-    %TRACKING: starting channel number and how long the EEG recording is
-    StartingChannels = EEG.nbchan;
-    StartingSec= EEG.xmax;
-    
-    %Remove DC offset
-    EEG = pop_rmbase( EEG, [],[]);
-    [ALLEEG EEG CURRENTSET] = pop_newset(ALLEEG, EEG, 2,'gui','off');
-    
-    %Filter the data 0.5 - 30 Hz
-    EEG = pop_eegfiltnew(EEG, 'locutoff',0.5,'hicutoff',30);
-    [ALLEEG EEG CURRENTSET] = pop_newset(ALLEEG, EEG, 3,'setname','ID#_Filtered','gui','off');
-   
-    
-    %Checks for channels that need interpolation
-    EEG1 = pop_clean_rawdata(EEG, 'FlatlineCriterion',5,'ChannelCriterion',0.8,'LineNoiseCriterion',4,'Highpass','off','BurstCriterion','off','WindowCriterion','off','BurstRejection','off','Distance','Euclidian');
-    
-    % The following if and else statement is IDs that have/do not have channels
-    % that need interpolation. If they need interpolation they go into the if
-    % statement. If not then they are directed to the code in the else.
-    
-    if length(fieldnames(EEG1.etc)) > 1
-        
-        %Returns the names of the channels that need to be interpolated
-        Bad_Channels = find(EEG1.etc.clean_channel_mask == 0);
-    
-        %TRACKING: Number of channels that were interpolated
-        Num_Interpolation = length(Bad_Channels);
-    
-        % Inteporlate the channels based on the object that we saved
-        EEG = pop_interp(EEG, Bad_Channels', 'spherical');
-    
-    
-    else
-    
-        %TRACKING: Number of channels that were NOT interpolated
-        Num_Interpolation = 0;
-    
-    end
-    
-    % Other way of removing segments
-    threshold = 100;
-    
-    % Find columns to delete
-    columnsToDelete = any(EEG.data >= threshold, 1);
-    
-    % Delete the selected columns
-    EEG.data(:, columnsToDelete) = [];
-    
-    % Find columns to delete
-    columnsToDelete2 = any(EEG.data <= threshold*-1, 1);
-    
-    % Delete the selected columns
-    EEG.data(:, columnsToDelete2) = [];
-    
-    % Rereference to whole head
-    EEG = eeg_checkset( EEG );
-    EEG = pop_reref( EEG, []);
-    [ALLEEG EEG CURRENTSET] = pop_newset(ALLEEG, EEG, 91,'gui','off'); 
-    
-    % TRACKING: Remaining minutes after segmentation rejection
-    EEG_size = size(EEG.data);
-    Remaining_Samples = EEG_size(2);
-    RemainingSec = (Remaining_Samples/EEG.srate);
-      
-    % Save the data so it can be ready to use for ICA testing. Specifically
-    % we need number of interpolated electrodes for 'PCA' argument. 
-   
-    DataLog = table( ...
-        {Current_eegFile},...
-        StartingChannels', ...
-        Num_Interpolation', ...
-        StartingSec,...
-        RemainingSec,...
-        'VariableNames', { ...
-        'FileName',...
-        'StartingChannels',...
-        'NumInterpolated',...
-        'StartingSec',...
-        'RemainingSec'});
+    % Down sample data to 250 Hz to make ICA faste
+    EEG = pop_resample( EEG, 250);
 
+    % Run ICA
+    EEG = pop_runica(EEG, 'icatype', 'runica', 'extended',1,'pca',PCA_number,'interrupt','on');
+    
+    % Saving the EEG data with ICA ran
+    Save_FileName = strrep(Current_eegFile, '.set', '');
+    EEG = pop_saveset(EEG, 'filename',Save_FileName,'filepath',save_pathway);
 
-    % This sets the working directory where the CSV files will be saved
-    cd(save_pathway_csv);
-    
-    % Save the file
-    writetable(DataLog, [Current_eegFile '.csv']);
-    
-    % Saving the EEG data
-    Save_FileName = Current_eegFile
-    EEG = pop_saveset(EEG, 'filename',Save_FileName, ...
-        'filepath',[save_pathway]);
 end
 ```
