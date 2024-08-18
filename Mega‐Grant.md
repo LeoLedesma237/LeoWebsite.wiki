@@ -20,3 +20,5 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 - **Part 3 (a):** MATLAB Script that runs ICA on 'cleaned' eyes-closed data: [Mega-Grant Running ICA on Eyes Closed EEG](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Running-ICA-on-Eyes-Closed-EEG)
 
 - **Part 3 (b):** MATLAB Script that runs ICA on 'cleaned' eyes-open data: [Mega-Grant Running ICA on Eyes Open EEG](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Running-ICA-on-Eyes-Open-EEG)
+
+- **Part 4 (a):** MATLAB Script that removes unwanted components from the data: [Mega-Grant Removing Unwanted Components on Eyes Closed EEG](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Removing-Unwanted-Components-on-Eyes-Closed-EEG)
