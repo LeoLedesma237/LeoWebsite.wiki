@@ -28,14 +28,14 @@ data = readtable(filename, 'Sheet', 1);
 
 ```
 % 1. Set the folder path to record the names of all the files there
-input_filepath = 'Y:\STUDY 1\All EEG Files Organized\Preprocessed_RAW\RAW_eyes_open_and_eyes_closed_before_ICA\'; 
+% that need ICA run
+input_filepath = 'Y:\STUDY 1\All EEG Files Organized\Preprocessed_RAW\RAW_eyes_open_and_eyes_closed_after_ICA\'; % replace with the path to your folder
 
-% 2. Set directory for where channel information is saved
-channel_info_pathway = 'Y:\STUDY 1\All EEG Files Organized\Preprocessed_RAW\CSV_preprocessing\';
+% 2. Set the folder path that you want the EEG data saved in
+save_pathway = 'Y:\STUDY 1\All EEG Files Organized\Preprocessed_RAW\RAW_eyes_open_and_eyes_closed_after_component_rejection\';
 
-% 3. Set the folder path that you want the EEG data saved in
-save_pathway = 'Y:\STUDY 1\All EEG Files Organized\Preprocessed_RAW\RAW_eyes_open_and_eyes_closed_after_ICA\';
-
+% 3. Set the folder path that you want the CSV reports to be saved
+save_pathway_csv = 'Y:\STUDY 1\All EEG Files Organized\Preprocessed_RAW\CSV_components rejected\';
 ```
 
 ## Part 3: Remove file names that have already been preprocessed
@@ -57,40 +57,63 @@ eegFiles = fileNames(~ismember(fileNames,Already_Processed));
 
 ```
 
-## Part 4: Running ICA
+## Part 4: Using MARA to reject artifact components
 
-- The 'PCA' number can only be calculated if we know what the number of interpolated channels are and the number of re-referenced electrodes.
 
 ```
+% % % % % % Part 1: Reading in all the files in specified folder % % % % %
+% % % % % % REMAINING CODE IS AUTOMATIC % % % % % % % % 
+fileNames = data.file_name2;
+
+% Remove redundancies
+% Only unprocessed files will be ran by the for loop below
+Already_Processed= dir(save_pathway);
+
+% Extract .set files
+Already_Processed = {Already_Processed(contains({Already_Processed.name}, ".set")).name};
+
+% Remove files that have already been preprocessed
+eegFiles = fileNames(~ismember(fileNames,Already_Processed));
+
+
 % % % Part 2: Running the cleaning script on the following files % % % %
-% Run an automatic version of the code for the FIRST 100 FILES!!!!
 for ii = 1:length(eegFiles)
+
     Current_eegFile = eegFiles{ii} %MUST BE SQUIGGLY LINE FOR SEGMENTATION TO WORK!!!!
-    
+        
     %Import data - change the name of the ID
     EEG = pop_loadset('filename',Current_eegFile,'filepath',input_filepath);
     [ALLEEG, EEG, CURRENTSET] = eeg_store( ALLEEG, EEG, 0 );
-    
-    % Load the CSV with channel information
-    ChanelInformationFile = [Current_eegFile '.csv'];
-    ChannelInformation = readtable([channel_info_pathway ChanelInformationFile]);
 
-    % Extract the required information
-    Starting_Channels = ChannelInformation.StartingChannels;
-    Interpolation_Num = ChannelInformation.NumInterpolated;
-    
-    % Calculate the PCA Number
-    PCA_number = Starting_Channels - Interpolation_Num - 1 % The minus one represents re-referencing
-    
-    % Down sample data to 250 Hz to make ICA faste
-    EEG = pop_resample( EEG, 250);
+    % Run MARA
+    [ALLEEG,EEG,CURRENTSET] = processMARA(ALLEEG,EEG,CURRENTSET)
+    EEG = eeg_checkset( EEG );
 
-    % Run ICA
-    EEG = pop_runica(EEG, 'icatype', 'runica', 'extended',1,'pca',PCA_number,'interrupt','on');
+    % Record number of components flagged for rejection
+    Rejected_Component = find(EEG.reject.gcompreject == 1);
+    RejectedComponentNum = length(Rejected_Component);
     
-    % Saving the EEG data with ICA ran
-    Save_FileName = strrep(Current_eegFile, '.set', '');
-    EEG = pop_saveset(EEG, 'filename',Save_FileName,'filepath',save_pathway);
+    % Reject the flagged components
+    EEG = pop_subcomp(EEG, Rejected_Component, 0);
+    
+    % Save output into DataLog    
+    DataLog = table( ...
+        {Current_eegFile},...
+        RejectedComponentNum', ...
+        'VariableNames', { ...
+        'FileName',...
+        'CompRejNum'});
+
+    % This sets the working directory where the CSV files will be saved
+    cd(save_pathway_csv);
+    
+    % Save the file
+    writetable(DataLog, [Current_eegFile '.csv']);
+    
+    % Saving the EEG data
+    Save_FileName = Current_eegFile
+    EEG = pop_saveset(EEG, 'filename',Save_FileName, ...
+        'filepath',[save_pathway]);
 
 end
 ```
