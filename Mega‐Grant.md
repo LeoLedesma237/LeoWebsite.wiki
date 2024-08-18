@@ -23,4 +23,4 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 
 - **Part 4 (a):** MATLAB Script that removes unwanted components from the eyes closed data: [Mega-Grant Removing Unwanted Components on Eyes Closed EEG](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Removing-Unwanted-Components-on-Eyes-Closed-EEG)
 
-- **Part 4 (b):** MATLAB Script that removes unwanted components from the eyes open data: [Mega-Grant Removing Unwanted Components on Eyes Open EEG](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Removing-Unwanted-Components-on-Eyes-Closed-EEG)
+- **Part 4 (b):** MATLAB Script that removes unwanted components from the eyes open data: [Mega-Grant Removing Unwanted Components on Eyes Open EEG](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Removing-Unwanted-Components-on-Eyes-Open-EEG)
