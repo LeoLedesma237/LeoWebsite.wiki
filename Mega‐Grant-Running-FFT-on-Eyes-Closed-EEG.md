@@ -1,5 +1,6 @@
 # Overview
 
+Below is the code for running FFT on eyes-closed data. The code used follows closely to the code present here: [Running FFT on EEG data in MATLAB](https://github.com/Private-Projects237/EEG/wiki/Running-FFT-on-EEG-data-in-MATLAB). The idea is that we need to segment the EEG data and then run FFT on each segments but make some modifications to get the output we want. Additionally, when we run FFT on a segment, we are really running FFT on each channel for that segment. This process reduces the data dimensions by half, and then we add one data point in the end (this is done for all segments). Afterwards we average the output of FFT for all segments.
 
 
 ## Part 1: Load in `EEG Raw File Names3 (ready for FFT).xlsx`
