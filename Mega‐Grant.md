@@ -7,6 +7,10 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 
 ## Cleaning the rsEEG data
 
+
+<img width="949" alt="Screenshot 2024-08-22 at 11 07 49 AM" src="https://github.com/user-attachments/assets/96582b6d-2f65-4698-97b3-e212ec81b15b">
+
+
 - **Part 1:** Creating an ExcelSheet to separate eyes-open from eyes-closed recordings: [Mega-Grant Separating Eyes-Open and Eyes-Closed EEG (EXCEL)](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Separating-Eyes%E2%80%90Open-and-Eyes%E2%80%90Closed-EEG-(EXCEL))
 
 - **Part 1 (a):** MATLAB Script that separates eyes-closed and eyes-open condition for files with all markers: [Mega-Grant Separating Eyes-Open and Eyes-Closed by All Markers](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Separating-Eyes%E2%80%90Open-and-Eyes%E2%80%90Closed-by-All-Markers)
@@ -24,6 +28,10 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 - **Part 4 (a):** MATLAB Script that removes unwanted components from the eyes closed data: [Mega-Grant Removing Unwanted Components on Eyes Closed EEG](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Removing-Unwanted-Components-on-Eyes-Closed-EEG)
 
 - **Part 4 (b):** MATLAB Script that removes unwanted components from the eyes open data: [Mega-Grant Removing Unwanted Components on Eyes Open EEG](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Removing-Unwanted-Components-on-Eyes-Open-EEG)
+
+
+## Running FFT
+
 
 - **Part 5 (a):** MATLAB Script that runs FFT on cleaned eyes closed EEG data: [Mega-Grant Running FFT on Eyes Closed EEG](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Running-FFT-on-Eyes-Closed-EEG)
 
