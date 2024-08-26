@@ -84,6 +84,39 @@ S1 <- S1 %>%
   filter(!(ID %in% Missing.Data.IDs))
 ```
 
+## Had an IQ below 70
+
+We cannot derive an exact IQ score so instead we will remove those who performed 2 or more SD below the mean of raw scores from an IQ test (N= 26). 
+
+
+```
+# Very low IQ
+setwd("Y:/STUDY 1/All Behavioral Data Organized/Usable CFIT Excels")
+
+CFIT <- read_excel("CFIT.xlsx")
+
+# Select the variables of interest
+CFIT2 <- select(CFIT, ID, Sub1Sum:Sub4Sum)
+
+# Drop rows that have NA for any of the columns
+CFIT2 <- drop_na(CFIT2)
+
+# Calculate a raw score of correct responses
+CFIT2<- mutate(CFIT2, Raw.Scores = Sub1Sum + Sub2Sum + Sub3Sum + Sub4Sum)
+
+# Create a variable to Exclude those who 2 or more SD below the mean
+CFIT2$mean.Raw.Scores <- mean(CFIT2$Raw.Scores, na.rm = T)
+CFIT2$SD.Raw.Scores <- sd(CFIT2$Raw.Scores, na.rm = T)
+
+CFIT2 <- mutate(CFIT2, Excluded = ifelse(Raw.Scores < mean.Raw.Scores - 2* SD.Raw.Scores, "Y", "N"))
+
+Low.IQ.IDs <- CFIT2$ID[CFIT2$Excluded == "Y"]
+
+# Remove the IDs with low IQs
+S1 <- S1 %>%
+  filter(!(ID %in% Low.IQ.IDs))
+```
+
 ## Extremely poor spellers
 
 We had zero extremely poor performers (more than 3 SD away from the mean). Those that were 2 SD away from the mean or more were visually examined by Russian speakers and determined to be accurate- aka they were taking the task seriously. 
