@@ -132,7 +132,20 @@ sum(Spelling.Errors$Total_SpellingError_Z < -3)
 
 ## Did not survive EEG cleaning
 
+This applies for both the eyes-open and eyes-closed resting-state EEG. So far every recording had at least 80% of the data remaining after segmentation rejection. 
+
 ```
+## Did not survive EEG cleaning (Both Eyes Open and Eyes Closed)
+setwd("Y:/STUDY 1/All EEG Files Organized/Preprocessed_RAW")
 
+eyes.closed <- read_excel("EEG Raw File Names3 (ready for FFT).xlsx", sheet = "Cleaned.Closed")
+eyes.open <- read_excel("EEG Raw File Names3 (ready for FFT).xlsx", sheet = "Cleaned.Open")
 
+# Create and ID variable
+eyes.closed$ID <- as.numeric(gsub("\\D", "", eyes.closed$FileName))
+eyes.open$ID <- as.numeric(gsub("\\D", "", eyes.open$FileName))
+
+# Had less than 80% of the data remaining
+eyes.closed.did.not.survive <- eyes.closed$ID[eyes.closed$PercentRemaining < 80]
+eyes.open.did.not.survive <- eyes.open$ID[eyes.open$PercentRemaining < 80]
 ```
