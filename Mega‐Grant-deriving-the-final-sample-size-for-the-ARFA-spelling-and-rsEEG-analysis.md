@@ -130,6 +130,11 @@ Spelling.Errors <- read.csv("ARFA.Spelling.Errors.Scored.csv")
 sum(Spelling.Errors$Total_SpellingError_Z < -3)
 ```
 
+## Issues with the EEG recordings
+
+rsEEG data was recorded by presenting some type of 'task' that instructed when participants should open/close their eyes. This information was then sent to the recording as trigger codes to identify when a conditions started or ended [Mega‐Grant Separating Eyes‐Open and Eyes‐Closed EEG (EXCEL)](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Separating-Eyes%E2%80%90Open-and-Eyes%E2%80%90Closed-EEG-(EXCEL)). The problem occurs that some recordings were started late on BrainVision recorder- thus the trigger codes are missing, making the data not usable. These IDs will be identified here. 
+
+
 ## Did not survive EEG cleaning
 
 This applies for both the eyes-open and eyes-closed resting-state EEG. So far every recording had at least 80% of the data remaining after segmentation rejection. 
