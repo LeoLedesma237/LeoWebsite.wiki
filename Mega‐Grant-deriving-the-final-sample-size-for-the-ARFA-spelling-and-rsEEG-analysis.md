@@ -10,6 +10,7 @@ We will be using participants from the 'S 1' registry since they have both behav
 # Load in packages
 library(tidyverse)
 library(readxl)
+library(openxlsx)
 
 # Set working directory
 setwd("Y:/STUDY 1")
@@ -198,4 +199,17 @@ sum(is.na(S1$ID))
 describe(S1$Age)
 
 table(S1$Sex, useNA = "ifany")
+```
+
+## Saving the Final Dataset 
+
+```
+# Set working directory to save the dataset
+setwd("C:/Users/lledesma.TIMES/Documents/Masters Project")
+
+# Select Variables of Interest
+S1.final <- select(S1, ID, `S1 reg-list`, Age, Sex, Group, ARFA, CFIT, RAW, Comments, Decision)
+
+# Save S1
+write.xlsx(list(N = S1.final), file = "Final.Sample.Size.xlsx")
 ```
