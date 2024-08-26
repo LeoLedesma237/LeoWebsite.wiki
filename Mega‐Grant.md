@@ -40,3 +40,7 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 ## Identifying Final Sample
 
 - Deriving the final sample for the ARFA spelling and rsEEG analysis (Master's Proposal): [Mega-Grant deriving the final sample size for the ARFA spelling and rsEEG analysis](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-deriving-the-final-sample-size-for-the-ARFA-spelling-and-rsEEG-analysis)
+
+## Running Preliminary Analyses
+
+- For the Master's Proposal, here we will show ideas for preliminary analyses" [Mega-Grant Preliminary Analyses](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Preliminary-Analyses)
