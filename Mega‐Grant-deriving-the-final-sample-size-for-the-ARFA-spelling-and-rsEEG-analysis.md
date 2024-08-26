@@ -84,7 +84,7 @@ S1 <- S1 %>%
   filter(!(ID %in% Missing.Data.IDs))
 ```
 
-## Had an IQ below 70
+## Had an 'IQ' below 70
 
 We cannot derive an exact IQ score so instead we will remove those who performed 2 or more SD below the mean of raw scores from an IQ test (N= 26). 
 
@@ -132,15 +132,31 @@ sum(Spelling.Errors$Total_SpellingError_Z < -3)
 
 ## Issues with the EEG recordings
 
-rsEEG data was recorded by presenting some type of 'task' that instructed when participants should open/close their eyes. This information was then sent to the recording as trigger codes to identify when a conditions started or ended [Mega‐Grant Separating Eyes‐Open and Eyes‐Closed EEG (EXCEL)](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Separating-Eyes%E2%80%90Open-and-Eyes%E2%80%90Closed-EEG-(EXCEL)). The problem occurs that some recordings were started late on BrainVision recorder- thus the trigger codes are missing, making the data not usable. These IDs will be identified here. 
+rsEEG data was recorded by presenting some type of 'task' that instructed when participants should open/close their eyes. This information was then sent to the recording as trigger codes to identify when a conditions started or ended [Mega‐Grant Separating Eyes‐Open and Eyes‐Closed EEG (EXCEL)](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Separating-Eyes%E2%80%90Open-and-Eyes%E2%80%90Closed-EEG-(EXCEL)). The problem occurs that some recordings were started late on BrainVision recorder- thus the trigger codes are missing, making the data not usable. These IDs will be identified here (N= 78). 
+
+```
+
+# Had Issues with Marker information (aka do not have both rsEEG conditions)
+setwd("Y:/STUDY 1/All EEG Files Organized/Preprocessed_RAW")
+
+Both.Conditions <- read_excel("EEG Raw File Names.xlsx")
+
+# Create an ID variable
+Both.Conditions$ID <- as.numeric(gsub("\\D", "", Both.Conditions$file.name))
+
+# Keep only the IDs that have both trigger codes
+S1 <- S1 %>%
+  filter(ID %in% Both.Conditions$ID)
+
+```
 
 
 ## Did not survive EEG cleaning
 
-This applies for both the eyes-open and eyes-closed resting-state EEG. So far every recording had at least 80% of the data remaining after segmentation rejection. 
+This applies for both the eyes-open and eyes-closed resting-state EEG. So far every recording had at least 80% of the data remaining after segmentation rejection. However, this will also include IDs that did not survive the any of the cleaning preprocessing steps (N=71).
 
 ```
-## Did not survive EEG cleaning (Both Eyes Open and Eyes Closed)
+# Did not survive EEG cleaning (Both Eyes Open and Eyes Closed)
 setwd("Y:/STUDY 1/All EEG Files Organized/Preprocessed_RAW")
 
 eyes.closed <- read_excel("EEG Raw File Names3 (ready for FFT).xlsx", sheet = "Cleaned.Closed")
@@ -150,7 +166,22 @@ eyes.open <- read_excel("EEG Raw File Names3 (ready for FFT).xlsx", sheet = "Cle
 eyes.closed$ID <- as.numeric(gsub("\\D", "", eyes.closed$FileName))
 eyes.open$ID <- as.numeric(gsub("\\D", "", eyes.open$FileName))
 
-# Had less than 80% of the data remaining
-eyes.closed.did.not.survive <- eyes.closed$ID[eyes.closed$PercentRemaining < 80]
-eyes.open.did.not.survive <- eyes.open$ID[eyes.open$PercentRemaining < 80]
+# Keep only IDs that have at least 80% of their data remaining after cleaning
+eyes.closed2 <- filter(eyes.closed, PercentRemaining >= 80)
+eyes.open2 <- filter(eyes.open, PercentRemaining >= 80)
+
+# Keep only variables that are shared between both eyes.open and eyes.closed conditions
+eyes.closed2.df <- data.frame(ID = eyes.closed2$ID,
+                              eyes.closed = "+") %>% tibble()
+
+eyes.open2.df <- data.frame(ID = eyes.open2$ID,
+                            eyes.open = "+") %>% tibble()
+
+# Shared IDs by both conditions
+Both.Coditions.Survived <- eyes.closed2.df %>%
+  left_join(eyes.open2.df, by = "ID")
+
+# Keep these IDs that have both recordings
+S1 <- S1 %>%
+  filter(ID %in% Both.Coditions.Survived$ID)
 ```
