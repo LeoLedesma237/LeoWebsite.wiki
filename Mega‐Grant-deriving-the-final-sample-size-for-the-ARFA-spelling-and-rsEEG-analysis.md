@@ -185,3 +185,17 @@ Both.Coditions.Survived <- eyes.closed2.df %>%
 S1 <- S1 %>%
   filter(ID %in% Both.Coditions.Survived$ID)
 ```
+
+## Descriptives of Final Sample Size for Analysis
+
+
+```
+# Get the descriptives of the new final sample size
+nrow(S1)
+sum(duplicated(S1$ID))
+sum(is.na(S1$ID))
+
+describe(S1$Age)
+
+table(S1$Sex, useNA = "ifany")
+```
