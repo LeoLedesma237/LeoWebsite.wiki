@@ -2,6 +2,20 @@
 
 When writing the methods section, you need to start by reporting the number of participants recruited into a study (the mean age and number of men/women), and then describe your exclusion criteria before the analysis. This exclusion criteria can be poor performers on tasks, subjects with missing data, equipment malfunction, bad EEG recordings, etc. This wiki-page will function to do that for the 'ARFA spelling and rsEEG analysis'.
 
+The following document is broken down into these sections (this is for IDs):
+
+- Initial Sample Size
+- Head self-report injury exclusion (also Epilepsy)
+- Removing Missing Data
+- Had an 'IQ' below 70
+- Extremely poor spellers
+- Issues with the EEG recordings
+- Did not survive EEG cleaning
+- Descriptives of final sample size for analysis
+- Saving the final dataset
+
+
+
 ## Initial Sample Size
 
 We will be using participants from the 'S 1' registry since they have both behavioral and neurophysiological data. Additionally we want to report the mean age and the number of females/or males in this sample. 
@@ -150,7 +164,6 @@ S1 <- S1 %>%
   filter(ID %in% Both.Conditions$ID)
 
 ```
-
 
 ## Did not survive EEG cleaning
 
