@@ -1,1 +1,105 @@
-asdfasdf
+# Overview
+
+When writing the methods section, you need to start by reporting the number of participants recruited into a study (the mean age and number of men/women), and then describe your exclusion criteria before the analysis. This exclusion criteria can be poor performers on tasks, subjects with missing data, equipment malfunction, bad EEG recordings, etc. This wiki-page will function to do that for the 'ARFA spelling and rsEEG analysis'.
+
+## Initial Sample Size
+
+We will be using participants from the 'S 1' registry since they have both behavioral and neurophysiological data. Additionally we want to report the mean age and the number of females/or males in this sample. 
+
+```
+# Load in packages
+library(tidyverse)
+library(readxl)
+
+# Set working directory
+setwd("Y:/STUDY 1")
+
+# Load in the master data file
+Master.dataset <- read_excel("MegaGrant_TBL_Database_Newest_MCh with duration.xlsx")
+
+# Load in all of the files from S1
+S1 <- Master.dataset %>%
+  filter(`S1 reg-list` == "+")
+
+nrow(S1)
+sum(duplicated(S1$ID))
+sum(is.na(S1$ID))
+
+describe(S1$Age)
+S1[is.na(S1$Age),] %>% view()
+
+table(S1$Sex, useNA = "ifany")
+```
+
+## Head self-report injury exclusion
+
+A medical questionnaire was asked that included questions about head injury. Those that marked yes will be excluded from the analysis. Removes 37 participants from analysis. 
+
+```
+# Load in the medical history questionnaire
+setwd("Y:/STUDY 1/All Hand and Med Organized/Usable Med Excels")
+Medical <- read_excel("TBL_WHOQOL_BRIEF_Medical_S1_S3_DM_06.xlsx",  sheet = "med s1")
+
+# Select the variables of interest
+Medical2 <- select(Medical, ID, HeadTrauma, Health2epilepsy, Health2autism)
+
+# Create an exclusion variable
+Medical2 <- Medical2 %>%
+  mutate(Med.Excluded = case_when(
+    HeadTrauma == "Y" | Health2epilepsy == "Y" | Health2autism == "Y" ~ "Y",
+    TRUE ~ "N"
+  ))
+
+Medical.Excluded.IDs <- Medical2$ID[Medical2$Med.Excluded == "Y"]
+
+
+# Remove the medical excluded IDs
+S1 <- S1 %>%
+  filter(!(ID %in% Medical.Excluded.IDs))
+```
+
+## Removes Missing Data
+
+Participants who are missing data need to be removed from the analysis. This will differ based on what analysis is being performed. For 
+our interest, we care for participants that have data for demographics (age and sex), resting-state EEG, and behavioral data. We will figure this out through the Master excel sheet we have. 51 IDs should have been removed. 
+
+- Age
+- Sex
+- ARFA: Spelling subtests
+- CFIT
+- rsEEG
+
+
+```
+# Load in the master excel sheet that keeps track of available data
+Master.Excel2 <- select(Master.Excel, ID, Age, Sex, ARFA, CFIT, RAW)
+
+# Create a variable for missing data
+Master.Excel2$Missing.Data <- rowSums(is.na(Master.Excel2))
+
+Missing.Data.IDs <- Master.Excel2$ID[Master.Excel2$Missing.Data != 0]
+
+# Remove the IDs missing data
+S1 <- S1 %>%
+  filter(!(ID %in% Missing.Data.IDs))
+```
+
+## Extremely poor spellers
+
+We had zero extremely poor performers (more than 3 SD away from the mean). Those that were 2 SD away from the mean or more were visually examined by Russian speakers and determined to be accurate- aka they were taking the task seriously. 
+
+```
+# Extremely poor spellers
+setwd("~/Masters Project/cleaned_predictor_covariates")
+
+Spelling.Errors <- read.csv("ARFA.Spelling.Errors.Scored.csv")
+
+sum(Spelling.Errors$Total_SpellingError_Z < -3)
+```
+
+## Did not survive EEG cleaning
+
+```
+
+
+```
