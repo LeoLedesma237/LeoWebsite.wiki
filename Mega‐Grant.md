@@ -36,3 +36,7 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 - **Part 5 (a):** MATLAB Script that runs FFT on cleaned eyes closed EEG data: [Mega-Grant Running FFT on Eyes Closed EEG](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Running-FFT-on-Eyes-Closed-EEG)
 
 - **Part 5 (b):** MATLAB Script that runs FFT on cleaned eyes open EEG data: [Mega-Grant Running FFT on Eyes Open EEG](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Running-FFT-on-Eyes-Open-EEG)
+
+## Sample
+
+- Deriving the final sample for the ARFA spelling and rsEEG analysis (Master's Proposal): [Mega-Grant deriving the final sample size for the ARFA spelling and rsEEG analysis](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-deriving-the-final-sample-size-for-the-ARFA-spelling-and-rsEEG-analysis)
