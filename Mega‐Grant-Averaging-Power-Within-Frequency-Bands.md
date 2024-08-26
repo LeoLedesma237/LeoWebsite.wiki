@@ -11,7 +11,7 @@ delta_stop = 3.75
 theta_start = 4
 theta_stop = 7.75
 alpha_start = 8
-alpha_stop = 23.75
+alpha_stop = 12.75
 beta_start = 13
 beta_stop = 30
 
