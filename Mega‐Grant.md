@@ -37,7 +37,7 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 
 - **Part 5 (b):** MATLAB Script that runs FFT on cleaned eyes open EEG data: [Mega-Grant Running FFT on Eyes Open EEG](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Running-FFT-on-Eyes-Open-EEG)
 
-## Creating Frequency Bands
+## Creating Frequency Bands (for each topographical location)
 
 - R Script: Taking the outputs from the FFT script to now calculate the average power for each person in each topographical location within specified frequency bands: [Mega-Grant Averaging Power Within Frequency Bands](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Averaging-Power-Within-Frequency-Bands)
 
