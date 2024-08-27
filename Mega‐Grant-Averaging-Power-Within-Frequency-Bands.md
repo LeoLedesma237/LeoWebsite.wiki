@@ -106,13 +106,48 @@ for(ii in 1:length(FileNames)) {
 both.conditions <- do.call(rbind, AllFiles.list)
 ```
 
-## Save the averages for eyes closed and open respectively
+## Add variables that identify FB with powers higher than 3 SD within Topography regions
 
 ```
 # Split by conditions
 eyes.closed <- filter(both.conditions, Condition == "Closed")
 eyes.open <- filter(both.conditions, Condition == "Open")
 
+
+# Introduce variables identifying outliers in power within topographical location
+eyes.closed <- eyes.closed %>%
+  group_by(Topography) %>%
+  mutate(Delta.z = (Delta - mean(Delta))/sd(Delta),
+         Theta.z = (Theta - mean(Theta))/sd(Theta),
+         Alpha.z = (Alpha - mean(Alpha))/sd(Alpha),
+         Beta.z = (Beta - mean(Beta))/sd(Beta),
+         
+         Exclusion = case_when(
+           abs(Delta.z) >= 3 | abs(Theta.z) >=3 | abs(Alpha.z) >=3 | abs(Beta.z) >= 3 ~ "Y",
+           TRUE ~ "N"
+         ))
+
+eyes.open <- eyes.open %>%
+  group_by(Topography) %>%
+  mutate(Delta.z = (Delta - mean(Delta))/sd(Delta),
+         Theta.z = (Theta - mean(Theta))/sd(Theta),
+         Alpha.z = (Alpha - mean(Alpha))/sd(Alpha),
+         Beta.z = (Beta - mean(Beta))/sd(Beta),
+         
+         Exclusion = case_when(
+           abs(Delta.z) >= 3 | abs(Theta.z) >=3 | abs(Alpha.z) >=3 | abs(Beta.z) >= 3 ~ "Y",
+           TRUE ~ "N"
+         ))
+```
+
+## Save the datasets eyes closed and open respectively
+
+```
 # Save this information into an excel
-setwd("Y:/STUDY 1/All EEG Files Organized/Preprocessed_RAW")
+setwd("C:/Users/lledesma.TIMES/Documents/Masters Project/cleaned_dependent_variable")
+
+write.xlsx(list(eyes.closed = eyes.closed,
+                eyes.open = eyes.open),
+           file = "EEG Eyes Open and Closed FB Power.xlsx")
+
 ```
