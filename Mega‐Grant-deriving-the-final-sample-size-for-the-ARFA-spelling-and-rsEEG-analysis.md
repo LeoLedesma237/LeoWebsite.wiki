@@ -101,7 +101,7 @@ S1 <- S1 %>%
 
 ## Had an 'IQ' below 70
 
-We start by removing subjects any data from one of the four subtests (n=9 -should learn to interpolate this in the future). We cannot derive an exact IQ score so instead we will remove those who performed 2 or more SD below the mean of raw scores from an IQ test(N= 17). 
+We start by removing subjects that have partial data for the CFIT since a raw score cannot be calculated (N=9 -should learn to interpolate this in the future). We cannot derive an exact IQ score so instead we will remove those who performed 2 or more SD below the mean of raw scores from an IQ test (N=17). 
 
 
 ```
