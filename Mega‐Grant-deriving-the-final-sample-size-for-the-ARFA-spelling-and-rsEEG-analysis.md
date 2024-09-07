@@ -101,7 +101,7 @@ S1 <- S1 %>%
 
 ## Had an 'IQ' below 70
 
-We cannot derive an exact IQ score so instead we will remove those who performed 2 or more SD below the mean of raw scores from an IQ test (N= 26). 
+We start by removing subjects any data from one of the four subtests (n=9 -should learn to interpolate this in the future). We cannot derive an exact IQ score so instead we will remove those who performed 2 or more SD below the mean of raw scores from an IQ test(N= 17). 
 
 
 ```
@@ -120,8 +120,8 @@ CFIT2 <- drop_na(CFIT2)
 CFIT2<- mutate(CFIT2, Raw.Scores = Sub1Sum + Sub2Sum + Sub3Sum + Sub4Sum)
 
 # Create a variable to Exclude those who 2 or more SD below the mean
-CFIT2$mean.Raw.Scores <- mean(CFIT2$Raw.Scores, na.rm = T)
-CFIT2$SD.Raw.Scores <- sd(CFIT2$Raw.Scores, na.rm = T)
+CFIT2$mean.Raw.Scores <- mean(CFIT2$Raw.Scores)
+CFIT2$SD.Raw.Scores <- sd(CFIT2$Raw.Scores)
 
 CFIT2 <- mutate(CFIT2, Excluded = ifelse(Raw.Scores < mean.Raw.Scores - 2* SD.Raw.Scores, "Y", "N"))
 
