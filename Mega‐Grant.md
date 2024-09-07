@@ -41,6 +41,7 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 
 - R Script: Taking the outputs from the FFT script to now calculate the average power for each person in each topographical location within specified frequency bands: [Mega-Grant Averaging Power Within Frequency Bands](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Averaging-Power-Within-Frequency-Bands)
 
+- R Script: This R script is doing the same as above except it is following the same methods used by Whitford and colleagues: [Mega-Grant Averaging Power Within Frequency Bands (Whitford, 2007)](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-Averaging-Power-Within-Frequency-Bands-(Whitford,-2007))
 
 ## Identifying Final Sample
 
