@@ -1,6 +1,6 @@
 # Overview
 
-To load in the files that contain information from FFT and average them within frequency bands for topographical locations by using the same method used by Whitford and colleagues (2007).
+To load in the files that contain information from FFT and average them within frequency bands for topographical locations by using a similar method reported in Whitford and colleagues (2007).
 
 Here is a screen shot of the frequency bands used and the topography.
 
@@ -8,12 +8,16 @@ Here is a screen shot of the frequency bands used and the topography.
 
 <img width="320" alt="Screenshot 2024-09-07 at 12 14 58 AM" src="https://github.com/user-attachments/assets/3ee49f5d-6473-499b-9171-d0df23426ebd">
 
+- Initially we also used slow waves like this paper mentioned but then revert back to finding delta and theta separately. 
+
 ## Setting Parameters (Frequency Bands and Topography)
 
 ```
 # Set parameters for frequency bands 
-slow.wave_start = 0.5
-slow.wave_stop = 7.75
+delta_start = 0.5
+delta_stop = 3.75
+theta_start = 4
+theta_stop = 7.75
 alpha_start = 8
 alpha_stop = 12.75
 beta_start = 13
@@ -65,8 +69,10 @@ for(ii in 1:length(FileNames)) {
   data <- select(data, ID, Channels, everything())
   
   # Convert frequency band parameters into variable names
-  sw1 <- paste("x", slow.wave_start, sep ="")
-  sw2 <- paste("x", slow.wave_stop, sep="")
+  d1 <- paste("x", delta_start, sep ="")
+  d2 <- paste("x", delta_stop, sep="")
+  t1 <- paste("x", theta_start, sep ="")
+  t2 <- paste("x", theta_stop, sep="")
   a1 <- paste("x", alpha_start, sep ="")
   a2 <- paste("x", alpha_stop, sep="")
   b1 <- paste("x", beta_start, sep ="")
@@ -74,7 +80,8 @@ for(ii in 1:length(FileNames)) {
   
   
   # Calculate the frequencyband power
-  data$slow.wave <- select(data, sw1:sw2) %>% rowMeans()
+  data$delta <- select(data, d1:d2) %>% rowMeans()
+  data$theta <- select(data, t1:t2) %>% rowMeans()
   data$alpha <- select(data, a1:a2) %>% rowMeans()
   data$beta <- select(data, b1:b2) %>% rowMeans()
   
@@ -93,7 +100,8 @@ for(ii in 1:length(FileNames)) {
   # Summarize the data
   AllFiles.list[[ii]] <- data %>%
     group_by(ID, Condition, Topography) %>%
-    summarise(Slow.Wave = mean(slow.wave),
+    summarise(Delta = mean(delta),
+              Theta = mean(theta),
               Alpha = mean(alpha),
               Beta = mean(beta))
   
