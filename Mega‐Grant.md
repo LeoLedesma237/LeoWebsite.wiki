@@ -4,6 +4,8 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 
 - Indepth ARFA spelling scoring: [Mega-Grant ARFA Spelling Scoring](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-ARFA-Spelling-Scoring)
 
+- Indepth CFIT scoring: [Mega-Grant CFIT Scoring](https://github.com/LeoLedesma237/LeoWebsite/wiki/Mega%E2%80%90Grant-CFIT-Scoring)
+
 
 ## Cleaning the rsEEG data
 
