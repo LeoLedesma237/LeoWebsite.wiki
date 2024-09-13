@@ -12,9 +12,9 @@ This section covers all of the scripts used to get through the screening scoring
 
 - A general summary of the scripts below and what they are doing:
 
-- In depth CFM2-4 and Bierbeck Epilepsy Scoring: [KBB CFM2-4 and Birbeck Scoring](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-CFM2%E2%80%904-and-Birbeck-Epilepsy-Scoring)
+- In depth CFM2-4 and Birbeck Epilepsy Scoring: [KBB CFM2-4 and Birbeck Scoring](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-CFM2%E2%80%904-and-Birbeck-Epilepsy-Scoring)
 
-- In depth CFM5-17 and Bierbeck Epilepsy Scoring: [KBB CFM5-17 and Birbeck Scoring](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-CFM5%E2%80%9017-and-Birbeck-Epilepsy-Scoring)
+- In depth CFM5-17 and Birbeck Epilepsy Scoring: [KBB CFM5-17 and Birbeck Scoring](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-CFM5%E2%80%9017-and-Birbeck-Epilepsy-Scoring)
 
 - In depth CFM2-4 and CFM5-17 cleaning before matching: [KBB CFM2-4 and CFM5-17 DD Data WorkFlow Part 1](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-CFM2%E2%80%904-and-CFM5%E2%80%9017-DD-Data-Work%E2%80%90Flow-Part-1)
 
