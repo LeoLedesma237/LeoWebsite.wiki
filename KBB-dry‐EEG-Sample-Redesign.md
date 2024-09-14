@@ -157,6 +157,6 @@ table(CFM5_17.final$EEG.Group, CFM5_17.final$Seeing.Hearing)
 | Group Type | Sensory Difficulties? | n | 
 | ------------- | ------------- | ------------- | 
 | ID | No | 31 | 
-| Other DD (No Epilepsy) | No | 99 |
+| Other CFM DD (No Epilepsy) | No | 99 |
 | No-DD | No  | 631 |
 
