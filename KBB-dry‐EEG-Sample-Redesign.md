@@ -9,8 +9,8 @@ The function of this page is to identify the frequency and proportion of childre
 - We have collected data from 2590 children so far with the CFM5_17 (we are using this screener for children between 5-18 years of age)
 - 14 of these screeners were removed for containing inaccurate information (2576 remaining)
 - 141 children were excluded (blind, deaf, or immobile for DD; hearing, seeing or moving problems for noDD; 2435 remaining)
-- 134 children were removed for potentially having epilepsy (2301 remaining)
-- 1503 children were removed for being under the age of 13 years (798 remaining)
+- 1584 children were removed for being under the age of 13 years (851 remaining)
+- 53 children (13 yrs+) were removed for potentially having epilepsy (2301 remaining). They will take part in a separate analysis.
 
 ```
 # Load in packages
