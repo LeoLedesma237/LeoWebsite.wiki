@@ -114,20 +114,26 @@ data.frame(Frequency= cbind(sort(table(CFM5_17.final$EEG.Group))))
 
 - Since we are collecting EEG data during an MMN (auditory) and CPT (visual) task, we need to know how prevalent seeing and hearing problems are in these subgroups. If they are not too prevalent, then we can exclude individuals with hearing or seeing problems from undergoing dry-EEG testing. However, if there is a large percentage of difficulty in these children, which indicate these problems tend to come with the cognitive difficulties, then we should test them as is.
 
-- Looking at the percentage of seeing difficulties (**Table 1**) and hearing difficulties (**Table 2**), both `ID` and `other-DD` seems to have at least some difficulties for either seeing or hearing ~20% of the time.
+- We created a new variable that indicates whether someone has no difficulty, some difficulty, or a lot of difficulty in either seeing or hearing. 
 
-#### Table 1
-![Table1](https://github.com/user-attachments/assets/a8821c37-a826-446b-871f-a968515258c5)
+```
+# Comorbidity of Seeing or Hearing Problems
+CFM5_17.final <- CFM5_17.final %>%
+  mutate(Seeing.Hearing = case_when(
+    Seeing == "A lot of Difficulty" | Hearing == "A lot of Difficulty" ~ "A lot of Difficulty",
+    Seeing == "Some Difficulty" | Hearing == "Some Difficulty" ~ "Some Difficulty",
+    Seeing == "No difficulty" & Hearing == "No difficulty" ~ "No Difficulty"
+    
+  ))
 
--------------------------------------
+# Create a table for EEG Groups and Seeing/Hearing Difficulties
+table(CFM5_17.final$EEG.Group, CFM5_17.final$Seeing.Hearing)
+```
 
-#### Table 2
-![Table 2](https://github.com/user-attachments/assets/061584c8-8cd3-4e68-8022-13fd4aafb42a)
-
--------------------------------------
-- Additionally, we also need to know how much seeing and hearing problems overlap! In **Table 3** we see that 30% of `ID` children have problems with seeing or hearing and for `other-DD` this is at 20%. 
-
-#### Table 3
-![Table 3](https://github.com/user-attachments/assets/0b2b51c2-9baa-416e-a1a0-1eaa0cad1793)
-
--------------------------------------
+| Group Type  | No Difficulty | Some Difficulty | A lot of Difficulty |
+| ------------- | ------------- |
+| ID & Epilepsy  | 14  | 4  | 3  |
+| Epilepsy   | 28  |2  |2  |
+| ID   | 31  | 7  | 6  |
+| Other DD (No Epilepsy)   | 99  |17  |7  |
+| No-DD   | 631  | 0  | 0   |
