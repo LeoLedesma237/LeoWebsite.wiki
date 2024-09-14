@@ -1,14 +1,14 @@
 # Overview
 
-The function of this page is to report is to identify the number (proportion) of children screened for DD that have ID. Additionally, we are also interested in identifying the proportion of non-cognitive difficulties (visual, hearing, seeing) in this sample. This will help us understand what the expected number for recruitment will be by the end of the study. For right now, we will be using data from the screener (CFM5-17 and Birbeck Epilepsy Screener) to determine dry-EEG eligibility. The CFM responses will inform us who is eligible for rsEEG (eyes-open and eyes-closed), MMN, and CPT, the Birbeck Epilepsy responses will inform us who is eligible for rsEEG only. 
+The function of this page is to identify the frequency and proportion of children screened as having potential developmental disabilities (DD) that have may have intellectual deficits (ID). Additionally, we are interested in identifying the proportion of non-cognitive difficulties (seeing, hearing) in these children. This will help us understand what the expected number of recruited children will be by the end of the study. For right now, we will be using data from two screeners (CFM5-17 and Birbeck Epilepsy Screener) to determine dry-EEG eligibility. The CFM responses will inform us of who is eligible for rsEEG (eyes-open and eyes-closed), MMN, and CPT. The Birbeck Epilepsy responses will inform us of who is eligible for rsEEG only, since we will have an epilepsy sample as well. 
 
-- The following descriptives were collected on *9/13/2024*. Since data collection is still on-going, the numbers may slightly change in script re-runs on a later date. 
+- The following descriptives were analyzed on *9/13/2024*. Since data collection is still on-going, the numbers may slightly change in script re-runs on a later date. 
 
 ## CFM5-17 data cleaning
 
-- We have collected data from 2590 children with the CFM5_17
-- 14 of these screeners were removed for contained inaccurate information (2576 remaining)
-- 141 children were excluded (blind, deaf, or immobile for DD, any hearing, seeing or moving problems for noDD; 2435 remaining)
+- We have collected data from 2590 children so far with the CFM5_17 (we are using this screener for children between 5-18 years of age)
+- 14 of these screeners were removed for containing inaccurate information (2576 remaining)
+- 141 children were excluded (blind, deaf, or immobile for DD; hearing, seeing or moving problems for noDD; 2435 remaining)
 - 134 children were removed for potentially having epilepsy (2301 remaining)
 - 1503 children were removed for being under the age of 13 years (798 remaining)
 
@@ -64,12 +64,11 @@ nrow(CFM5_17.final)
 ## CFM5-17 data scoring
 
 - From the remaining 798 children, 167 have CFM-DD and 631 have no-DD
-- We will now create the following groups: `ID`, `other-DD`, and `no-DD`
-- `ID` will include anyone with at least some difficulty for **two** of the following four questions from the CFM5_17 (CF15_Understood_Inside, CF16_Understood_Outside, CF17_Learning, CF18_Remembering). Additionally, children who have problems with CF15 or CF16 must also have difficulties with CF17 or CF18. 
+- We will now create the following three groups: `ID`, `other-DD`, and `no-DD`
+- `ID` will include anyone with 'at least some difficulty' for **two** of the following four questions from the CFM5_17 (CF15_Understood_Inside, CF16_Understood_Outside, CF17_Learning, CF18_Remembering). Additionally, children who have problems with communication (CF15 or CF16) must also have difficulties with learning (CF17) or remembering (CF18). 
 - Any children with DD that do not meet criteria for `ID` will be labeled as `other-DD`.
-- The data was visually inspected to confirm that the grouping was successful and work as intended.
-- The final numbers for each group are ID (44), other-DD(123), no-DD (631). 
-
+- The data was visually inspected to confirm that the grouping was successful and the code worked as intended.
+- The final numbers for each group are ID (n=44), other-DD(n=123), no-DD (n=631). 
 
 ```
 # Number of DD children from 5_17 screener
@@ -93,15 +92,20 @@ CFM5_17.final <- CFM5_17.final %>%
 table(CFM5_17.final$EEG.Group)
 ```
 
-## Prevalence of physical difficulties comorbid with group
+## Prevalence of physical difficulties comorbid with DD group
 
-- Since we are collecting EEG data during an MMN (auditory) and CPT (visual) task, we need to know how prevalent seeing and hearing problems are in these subgroups. If they are not too prevalent, then we can exclude individuals with hearing or seeing problems from undergoing dry-EEG testing. However, if there is a large percentage of difficulty in these children, then we should test them as is.
-- Looking at the percentage of seeing difficulties (**Table 1**) and hearing difficulties (**Table 2**), both `ID` and `other-DD` seems to have at least some difficulties for either seeing or hearing ~20% of the time. Based on these numbers, I think prioritizing children without seeing or hearing problems would be best.
+- Since we are collecting EEG data during an MMN (auditory) and CPT (visual) task, we need to know how prevalent seeing and hearing problems are in these subgroups. If they are not too prevalent, then we can exclude individuals with hearing or seeing problems from undergoing dry-EEG testing. However, if there is a large percentage of difficulty in these children, which indicate these problems tend to come with the cognitive difficulties, then we should test them as is.
+
+- Looking at the percentage of seeing difficulties (**Table 1**) and hearing difficulties (**Table 2**), both `ID` and `other-DD` seems to have at least some difficulties for either seeing or hearing ~20% of the time.
 
 #### Table 1
 ![Table1](https://github.com/user-attachments/assets/a8821c37-a826-446b-871f-a968515258c5)
 
 #### Table 2
 ![Table 2](https://github.com/user-attachments/assets/061584c8-8cd3-4e68-8022-13fd4aafb42a)
+
+- Additionally, we also need to know how much seeing and hearing problems overlap! In **Table 3** we see that 30% of `ID` children have problems with seeing or hearing and for `other-DD` this is at 20%. 
+
+![Table 3](https://github.com/user-attachments/assets/0b2b51c2-9baa-416e-a1a0-1eaa0cad1793)
 
 
