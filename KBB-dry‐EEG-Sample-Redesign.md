@@ -147,13 +147,13 @@ table(CFM5_17.final$EEG.Group, CFM5_17.final$Seeing.Hearing)
 
 - Thus these tables propose the expected numbers from of different sub-groups eligible for dry-EEG data collection from 2576 screened children. 
 
-#### rsEEG (Only)
+### rsEEG (Only)
 | Group Type | Sensory Difficulties? | n | 
 | ------------- | ------------- | ------------- | 
 | ID & Epilepsy  | No/Some Difficulty  | 18 | 
 | Epilepsy   | No/Some Difficulty  | 30 |
 
-#### All EEG Tasks
+### All EEG Tasks
 | Group Type | Sensory Difficulties? | n | 
 | ------------- | ------------- | ------------- | 
 | ID | No | 31 | 
