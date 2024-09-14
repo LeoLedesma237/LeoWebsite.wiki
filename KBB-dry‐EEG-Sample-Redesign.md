@@ -102,7 +102,7 @@ sum(is.na(CFM5_17.final$EEG.Group))
 data.frame(Frequency= cbind(sort(table(CFM5_17.final$EEG.Group))))
 ```
 
-| Group Type  | n |
+| Group Type  | Total |
 | ------------- | ------------- |
 | ID & Epilepsy  | 21  |
 | Epilepsy   | 32  |
@@ -130,13 +130,13 @@ CFM5_17.final <- CFM5_17.final %>%
 table(CFM5_17.final$EEG.Group, CFM5_17.final$Seeing.Hearing)
 ```
 
-| Group Type  | No Difficulty | Some Difficulty | A lot of Difficulty |
-| ------------- | ------------- | ------------- | ------------- |
-| ID & Epilepsy  | 14  | 4  | 3  |
-| Epilepsy   | 28  |2  |2  |
-| ID   | 31  | 7  | 6  |
-| Other DD (No Epilepsy)   | 99  |17  |7  |
-| No-DD   | 631  | 0  | 0   |
+| Group Type  | No Difficulty | Some Difficulty | A lot of Difficulty | Total |
+| ------------- | ------------- | ------------- | ------------- |------------- |
+| ID & Epilepsy  | 14  | 4  | 3  | 21|
+| Epilepsy   | 28  |2  |2  | 32 |
+| ID   | 31  | 7  | 6  | 44 |
+| Other DD (No Epilepsy)   | 99  |17  |7  | 123|
+| No-DD   | 631  | 0  | 0   |631  |
 
 
 ## Decision for expected sample size
@@ -147,13 +147,14 @@ table(CFM5_17.final$EEG.Group, CFM5_17.final$Seeing.Hearing)
 
 - Thus these tables propose the expected numbers from of different sub-groups eligible for dry-EEG data collection from 2576 screened children. 
 
-| rsEEG (Only) | Sensory Difficulties? | n | 
+#### rsEEG (Only)
+| Group Type | Sensory Difficulties? | n | 
 | ------------- | ------------- | ------------- | 
 | ID & Epilepsy  | No/Some Difficulty  | 18 | 
 | Epilepsy   | No/Some Difficulty  | 30 |
 
-
-| All EEG Tasks | Sensory Difficulties? | n | 
+#### All EEG Tasks
+| Group Type | Sensory Difficulties? | n | 
 | ------------- | ------------- | ------------- | 
 | ID | No | 31 | 
 | Other DD (No Epilepsy) | No | 99 |
