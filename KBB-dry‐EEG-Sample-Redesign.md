@@ -137,3 +137,25 @@ table(CFM5_17.final$EEG.Group, CFM5_17.final$Seeing.Hearing)
 | ID   | 31  | 7  | 6  |
 | Other DD (No Epilepsy)   | 99  |17  |7  |
 | No-DD   | 631  | 0  | 0   |
+
+
+## Decision for expected sample size
+
+- It makes sense that those who have epilepsy or ID with epilepsy will do resting-state EEG (rsEEG) only. Since that records brain activity during lack of stimulus presentation, it may not matter much if they have seeing or hearing problems, with the exception of of extremes ('A lot of Difficulty').
+
+- For the groups that do not have epilepsy, which are ID, Other DD, and No-DD, then it would be best if participants did not have any seeing or hearing impairments.
+
+- Thus these tables propose the expected numbers from of different sub-groups eligible for dry-EEG data collection from 2576 screened children. 
+
+| rsEEG (Only) | Sensory Difficulties? | n | 
+| ------------- | ------------- | ------------- | 
+| ID & Epilepsy  | No/Some Difficulty  | 18 | 
+| Epilepsy   | No/Some Difficulty  | 30 |
+
+
+| All EEG Tasks | Sensory Difficulties? | n | 
+| ------------- | ------------- | ------------- | 
+| ID | No | 31 | 
+| Other DD (No Epilepsy) | No | 99 |
+| No-DD | No  | 631 |
+
