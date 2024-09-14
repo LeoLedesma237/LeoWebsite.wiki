@@ -131,7 +131,7 @@ table(CFM5_17.final$EEG.Group, CFM5_17.final$Seeing.Hearing)
 ```
 
 | Group Type  | No Difficulty | Some Difficulty | A lot of Difficulty |
-| ------------- | ------------- |
+| ------------- | ------------- | ------------- | ------------- |
 | ID & Epilepsy  | 14  | 4  | 3  |
 | Epilepsy   | 28  |2  |2  |
 | ID   | 31  | 7  | 6  |
