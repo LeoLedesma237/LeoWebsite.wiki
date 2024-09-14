@@ -101,11 +101,15 @@ table(CFM5_17.final$EEG.Group)
 #### Table 1
 ![Table1](https://github.com/user-attachments/assets/a8821c37-a826-446b-871f-a968515258c5)
 
+-------------------------------------
+
 #### Table 2
 ![Table 2](https://github.com/user-attachments/assets/061584c8-8cd3-4e68-8022-13fd4aafb42a)
 
+-------------------------------------
 - Additionally, we also need to know how much seeing and hearing problems overlap! In **Table 3** we see that 30% of `ID` children have problems with seeing or hearing and for `other-DD` this is at 20%. 
 
+#### Table 3
 ![Table 3](https://github.com/user-attachments/assets/0b2b51c2-9baa-416e-a1a0-1eaa0cad1793)
 
-
+-------------------------------------
