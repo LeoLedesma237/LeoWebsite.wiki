@@ -8,8 +8,9 @@ The function of this page is to report is to identify the number (proportion) of
 
 - We have collected data from 2590 children with the CFM5_17
 - 14 of these screeners were removed for contained inaccurate information (2576 remaining)
-- 135 children were removed for potentially having epilepsy (2441 remaining)
-- 1583 children were removed for being under the age of 13 years (858 remaining)
+- 141 children were excluded (blind, deaf, or immobile for DD, any hearing, seeing or moving problems for noDD; 2435 remaining)
+- 134 children were removed for potentially having epilepsy (2301 remaining)
+- 1503 children were removed for being under the age of 13 years (798 remaining)
 
 ```
 # Load in packages
@@ -36,12 +37,21 @@ nrow(incorrect.screener)
 CFM5_17.correct <- filter(CFM5_17, !(Child_ID %in% incorrect.screener$Child_ID))
 nrow(CFM5_17.correct)
 
+# Number of children excluded
+CFM5_17.excluded <- filter(CFM5_17.correct, Excluded == "Yes")
+nrow(CFM5_17.excluded)
+
+# Remove excluded children
+CFM5_17.not.excluded <- filter(CFM5_17.correct, !(Child_ID %in% CFM5_17.excluded$Child_ID))
+nrow(CFM5_17.not.excluded)  
+
 # Number of children suspected having epilepsu
-CFM5_17.epilepsy <- filter(CFM5_17.correct, Epilepsy == "Yes")
+CFM5_17.epilepsy <- filter(CFM5_17.not.excluded, Epilepsy == "Yes")
 nrow(CFM5_17.epilepsy)
 
 # Remove number of children with suspected epilepsy
-CFM5_17.noEpilepsy <- filter(CFM5_17.correct, !(Child_ID %in% CFM5_17.epilepsy$Child_ID))
+CFM5_17.noEpilepsy <- filter(CFM5_17.not.excluded, !(Child_ID %in% CFM5_17.epilepsy$Child_ID))
+nrow(CFM5_17.noEpilepsy)
 
 # Number of children younger than the age of 13
 CFM5_17.under13 <- filter(CFM5_17.noEpilepsy, Child_age < 13)
@@ -53,12 +63,12 @@ nrow(CFM5_17.final)
 ```
 ## CFM5-17 data scoring
 
-- From the remaining 858 children, 170 have CFM-DD and 688 have no-DD
+- From the remaining 798 children, 167 have CFM-DD and 631 have no-DD
 - We will now create the following groups: `ID`, `other-DD`, and `no-DD`
 - `ID` will include anyone with at least some difficulty for **two** of the following four questions from the CFM5_17 (CF15_Understood_Inside, CF16_Understood_Outside, CF17_Learning, CF18_Remembering). Additionally, children who have problems with CF15 or CF16 must also have difficulties with CF17 or CF18. 
 - Any children with DD that do not meet criteria for `ID` will be labeled as `other-DD`.
 - The data was visually inspected to confirm that the grouping was successful and work as intended.
-- The final numbers for each group are ID (45), other-DD(125), no-DD (688). 
+- The final numbers for each group are ID (44), other-DD(123), no-DD (631). 
 
 
 ```
@@ -85,7 +95,7 @@ table(CFM5_17.final$EEG.Group)
 
 ## Prevalence of physical difficulties comorbid with group
 
-- Since we are collecting EEG data during an MMN (auditory) and CPT (visual) task, we need to know how prevalent seeing and hearing problems are in these subgroups.
+- Since we are collecting EEG data during an MMN (auditory) and CPT (visual) task, we need to know how prevalent seeing and hearing problems are in these subgroups. If they are not too prevalent, then we can exclude individuals with hearing or seeing problems. However, if it is pretty prevalne
 - 
 
 
