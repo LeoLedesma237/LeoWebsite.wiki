@@ -68,9 +68,14 @@ This section covers all of the scripts used to get through the screening scoring
 - Visualizing the MMN in R: [KBB Visualizing the MMN](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-Visualizing-the-MMN) 
 
 
-## Identifying EEG Sample
+# Identifying EEG Sample
 
 - This is the first attempt to identify who from our recruited subjects is eligible for dry-EEG: [KBB dry-EEG Sample Redesign](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-dry%E2%80%90EEG-Sample-Redesign)
+
+
+# Creating the Parent Reports
+
+- This is a guide for how the parent reports are constructed: [KBB Parent Reports Outlined](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-Parent-Reports-Outlined)
 
 
 # Analyses
