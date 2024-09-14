@@ -96,7 +96,7 @@ table(CFM5_17.final$EEG.Group)
 ## Prevalence of physical difficulties comorbid with group
 
 - Since we are collecting EEG data during an MMN (auditory) and CPT (visual) task, we need to know how prevalent seeing and hearing problems are in these subgroups. If they are not too prevalent, then we can exclude individuals with hearing or seeing problems from undergoing dry-EEG testing. However, if there is a large percentage of difficulty in these children, then we should test them as is.
-- Looking at the percentage of seeing difficulties (Table 1) and hearing difficulties (Table 2), both `ID` and `other-DD` seems to have at least some difficulties for either seeing or hearing ~20% of the time. Based on these numbers, I think prioritizing children without seeing or hearing problems would be best.
+- Looking at the percentage of seeing difficulties (**Table 1**) and hearing difficulties (**Table 2**), both `ID` and `other-DD` seems to have at least some difficulties for either seeing or hearing ~20% of the time. Based on these numbers, I think prioritizing children without seeing or hearing problems would be best.
 
 #### Table 1
 ![Table1](https://github.com/user-attachments/assets/a8821c37-a826-446b-871f-a968515258c5)
