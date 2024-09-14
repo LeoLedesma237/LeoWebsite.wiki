@@ -1,6 +1,6 @@
 # Overview
 
-The function of this page is to identify the frequency and proportion of children screened as having potential developmental disabilities (DD) that have may have intellectual deficits (ID). Additionally, we are interested in identifying the proportion of non-cognitive difficulties (seeing, hearing) in these children. This will help us understand what the expected number of recruited children will be by the end of the study. For right now, we will be using data from two screeners (CFM5-17 and Birbeck Epilepsy Screener) to determine dry-EEG eligibility. The CFM responses will inform us of who is eligible for rsEEG (eyes-open and eyes-closed), MMN, and CPT. The Birbeck Epilepsy responses will inform us of who is eligible for rsEEG only, since we will have an epilepsy sample as well. 
+The function of this page is to identify the frequency and proportion of children screened as having potential developmental disabilities (DD), intellectual disabilities (ID), epilepsy and more. Additionally, we are interested in identifying the proportion of non-cognitive difficulties (seeing, hearing) in these children. This will help us understand what the expected number of recruited children will be by the end of the study. For right now, we will be using data from two screeners (CFM5-17 and Birbeck Epilepsy Screener) to determine dry-EEG eligibility. The CFM responses will inform us of who is eligible for rsEEG (eyes-open and eyes-closed), MMN, and CPT. The Birbeck Epilepsy responses will inform us of who is eligible for rsEEG only, since we will have an epilepsy sample as well. 
 
 - The following descriptives were analyzed on *9/13/2024*. Since data collection is still on-going, the numbers may slightly change in script re-runs on a later date. 
 
@@ -10,7 +10,6 @@ The function of this page is to identify the frequency and proportion of childre
 - 14 of these screeners were removed for containing inaccurate information (2576 remaining)
 - 141 children were excluded (blind, deaf, or immobile for DD; hearing, seeing or moving problems for noDD; 2435 remaining)
 - 1584 children were removed for being under the age of 13 years (851 remaining)
-- 53 children (13 yrs+) were removed for potentially having epilepsy (2301 remaining). They will take part in a separate analysis.
 
 ```
 # Load in packages
@@ -45,52 +44,71 @@ nrow(CFM5_17.excluded)
 CFM5_17.not.excluded <- filter(CFM5_17.correct, !(Child_ID %in% CFM5_17.excluded$Child_ID))
 nrow(CFM5_17.not.excluded)  
 
-# Number of children suspected having epilepsu
-CFM5_17.epilepsy <- filter(CFM5_17.not.excluded, Epilepsy == "Yes")
-nrow(CFM5_17.epilepsy)
-
-# Remove number of children with suspected epilepsy
-CFM5_17.noEpilepsy <- filter(CFM5_17.not.excluded, !(Child_ID %in% CFM5_17.epilepsy$Child_ID))
-nrow(CFM5_17.noEpilepsy)
-
 # Number of children younger than the age of 13
-CFM5_17.under13 <- filter(CFM5_17.noEpilepsy, Child_age < 13)
+CFM5_17.under13 <- filter(CFM5_17.not.excluded, Child_age < 13)
 nrow(CFM5_17.under13)
 
 # Remove the number of children under the age of 13
-CFM5_17.final <-  filter(CFM5_17.noEpilepsy, !(Child_ID %in% CFM5_17.under13$Child_ID))
+CFM5_17.final <-  filter(CFM5_17.not.excluded, !(Child_ID %in% CFM5_17.under13$Child_ID))
 nrow(CFM5_17.final)
 ```
-## CFM5-17 data scoring
+## CFM5-17 Scoring Intellectual Disability (ID)
 
-- From the remaining 798 children, 167 have CFM-DD and 631 have no-DD
-- We will now create the following three groups: `ID`, `other-DD`, and `no-DD`
-- `ID` will include anyone with 'at least some difficulty' for **two** of the following four questions from the CFM5_17 (CF15_Understood_Inside, CF16_Understood_Outside, CF17_Learning, CF18_Remembering). Additionally, children who have problems with communication (CF15 or CF16) must also have difficulties with learning (CF17) or remembering (CF18). 
-- Any children with DD that do not meet criteria for `ID` will be labeled as `other-DD`.
-- The data was visually inspected to confirm that the grouping was successful and the code worked as intended.
-- The final numbers for each group are ID (n=44), other-DD(n=123), no-DD (n=631). 
+- From the remaining 851 children, 154 have CFM-DD only, 12 have epilepsy only, 41 have CFM-DD and epilepsy, and 644 have no-DD. 
+- We will need to create the following five groups: `ID`, `epilepsy`, `ID&epilepsy`,`other-DD`, and `no-DD`.
+- First we will start by creating an intellectual disability `ID` status variable. This will include anyone with 'at least some difficulty' for **two** of the following four questions from the CFM5_17 (CF15_Understood_Inside, CF16_Understood_Outside, CF17_Learning, CF18_Remembering). Children who have problems with communication (CF15 or CF16) must also have difficulties with learning (CF17) or remembering (CF18). 
 
 ```
 # Number of DD children from 5_17 screener
-table(CFM5_17.final$KBB_DD_status)
+addmargins(table(CFM5_17.final$CFM_DD, CFM5_17.final$Epilepsy))
 
 # All possible problems
 sort(unique(do.call(c,str_split(CFM5_17$KBB_CFM_DD_type[!is.na(CFM5_17$KBB_CFM_DD_type)],pattern = "; "))))
 
 # Creating the ID Group 
 CFM5_17.final <- CFM5_17.final %>%
-  mutate(EEG.Group = case_when(
+  mutate(ID.Status = case_when(
     grepl("CF15|CF16", KBB_CFM_DD_type) & grepl("CF17", KBB_CFM_DD_type) ~ "ID",
     grepl("CF15|CF16", KBB_CFM_DD_type) & grepl("CF18", KBB_CFM_DD_type) ~ "ID",
     grepl("CF17", KBB_CFM_DD_type) & grepl("CF18", KBB_CFM_DD_type) ~ "ID",
-    KBB_DD_status == "No" ~ "no-DD",
-    TRUE~ "other-DD"
-    
+    TRUE~ "No-ID"
   ))
 
-# Count the sample size for subgroups
-table(CFM5_17.final$EEG.Group)
+# Count the numbler of ID children
+table(CFM5_17.final$ID.Status)
 ```
+
+# Creating Other Groupings
+
+- Now that we have a variable for ID status, we can use that information to create the five groups of interest.
+- The code below does just that and was visually inspected to determine it works as intended.
+
+```
+# Create a variable for the EEG groups
+CFM5_17.final <- CFM5_17.final %>%
+  mutate(EEG.Group = case_when(
+    ID.Status == "ID" & Epilepsy == "No" ~ "ID",
+    ID.Status == "ID" & Epilepsy == "Yes" ~ "ID&Epilepsy",
+    ID.Status == "No-ID" & Epilepsy == "Yes" ~ "Epilepsy",
+    ID.Status == "No-ID" & Epilepsy == "No" & KBB_DD_status == "Yes" ~ "CFM-DD only",
+    KBB_DD_status == "No" ~ "No-DD",
+    TRUE ~ NA
+  ))
+
+# Check for NA's
+sum(is.na(CFM5_17.final$EEG.Group))
+
+# Check the sample size of each subgroup
+data.frame(Frequency= cbind(sort(table(CFM5_17.final$EEG.Group))))
+```
+
+| Group Type  | n |
+| ------------- | ------------- |
+| ID & Epilepsy  | 21  |
+| Epilepsy   | 32  |
+| ID   | 44  |
+| Other DD (No Epilepsy)   | 123  |
+| No-DD   | 631  |
 
 ## Prevalence of physical difficulties comorbid with DD group
 
