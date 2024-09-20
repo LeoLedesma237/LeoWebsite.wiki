@@ -8,12 +8,15 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 - dry-EEG data collection protocol: [KBB Dry-EEG Data Collection Protocol](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-Dry%E2%80%90EEG-Data-Collection-Protocol)
 
 
-# Data Management System
+---
+
+<img width="1200" alt="Screenshot 2024-09-20 at 12 13 42 AM" src="https://github.com/user-attachments/assets/03afcb51-eb02-48f6-8904-485a9a24ff8d">
 
 ---
-<img width="1200" alt="Screenshot 2024-09-20 at 12 05 04 AM" src="https://github.com/user-attachments/assets/0defce6e-e220-475c-b55b-990791a953bd">
 
----
+- Most behavioral data is collected by tablets and then uploaded to KoboToolBox (cloud)
+- A Script can then be used to download the data directly from KoboToolBox to a TIMES computer
+- These data are then scored or preprocessed for additionally cleaning that requires manual inspection (screener data)
 
 # Screening
 
