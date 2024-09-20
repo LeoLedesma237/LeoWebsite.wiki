@@ -32,9 +32,16 @@ We will need to prepare parent reports for each child recruited into the study. 
 
 ## Receptive Vocabulary
 
-## Reasoning
 
-## Memory 
+## IQ (Reasoning and Memory)
+
+- To measure IQ, we decided to include the scores of triangles, pattern reasoning, and letter and digit span. According to the protocol: 
+
+    - "**Pattern Reasoning** assess nonverbal reasoning and will contribute to an IQ score"
+
+    - "The **Triangle** subtest will be used to measure nonverbal reasoning"
+
+    - "**DLS** is a working memory task that requires participants to remember a list of letters or numbers read to them and repeat them in the same order or backwards."
 
 
 
