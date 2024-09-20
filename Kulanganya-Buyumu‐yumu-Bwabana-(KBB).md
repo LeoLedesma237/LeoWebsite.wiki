@@ -5,6 +5,12 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 
 - dry-EEG data collection protocol: [KBB Dry-EEG Data Collection Protocol](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-Dry%E2%80%90EEG-Data-Collection-Protocol)
 
+
+---
+<img width="1200" alt="Screenshot 2024-09-20 at 12 05 04 AM" src="https://github.com/user-attachments/assets/0defce6e-e220-475c-b55b-990791a953bd">
+
+---
+
 # Screening
 
 This section covers all of the scripts used to get through the screening scoring process. The **WorkFlow Part 2** script calls several of the scripts above, thus you can start at that code and go from there. 
