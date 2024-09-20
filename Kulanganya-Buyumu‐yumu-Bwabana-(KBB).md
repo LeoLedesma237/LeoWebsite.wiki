@@ -10,7 +10,7 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 
 ---
 
-<img width="1200" alt="Screenshot 2024-09-20 at 12 13 42 AM" src="https://github.com/user-attachments/assets/03afcb51-eb02-48f6-8904-485a9a24ff8d">
+<img width="1200" alt="Screenshot 2024-09-20 at 2 23 21 AM" src="https://github.com/user-attachments/assets/f5ed90c6-417d-445a-af5b-d257ef0bd1ac">
 
 ---
 
@@ -21,6 +21,7 @@ This following page is to slowly organize the pages dedicated to KBB related wor
     - Auditory Attention
     - Response Set
     - Narrative Task
+- Receptive Vocabulary is in KoboToolBox, but is unable to be downloaded automatically due to conflicting versions in the questionnaire
 - Additionally, EEG and Genetic data are not save on KoboToolBox
 - The master script above is automatically ran on Sunday night at 1:00 AM CST
 
