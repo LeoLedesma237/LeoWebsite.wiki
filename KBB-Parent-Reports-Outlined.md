@@ -28,8 +28,6 @@ We will need to prepare parent reports for each child recruited into the study. 
 
 - Unsure
 
-## Expressive Vocabulary
-
 ## Receptive Vocabulary
 
 
