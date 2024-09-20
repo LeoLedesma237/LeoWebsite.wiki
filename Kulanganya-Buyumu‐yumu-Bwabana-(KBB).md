@@ -17,10 +17,11 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 - Most behavioral data is collected by tablets and then uploaded to KoboToolBox (cloud)
 - A Script can then be used to download the data directly from KoboToolBox to a TIMES computer
 - These data are then scored or preprocessed for additionally cleaning that requires manual inspection (screener data)
-- The following behavioral data are not available through KoboToolBox
+- The following behavioral data are **not** available through KoboToolBox
     - Auditory Attention
     - Response Set
     - Narrative Task
+- Additionally, EEG and Genetic data are not save on KoboToolBox
 - The master script above is automatically ran on Sunday night at 1:00 AM CST
 
 # Screening
