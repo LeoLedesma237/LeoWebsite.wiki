@@ -22,7 +22,7 @@ This following page is to slowly organize the pages dedicated to KBB related wor
     - Response Set
     - Narrative Task
 - Receptive Vocabulary is in KoboToolBox, but is unable to be downloaded automatically due to conflicting versions in the questionnaire
-- Additionally, EEG and Genetic data are not save on KoboToolBox
+- Additionally, EEG and Genetic data are not saved on KoboToolBox
 - The master script above is automatically ran on Sunday night at 1:00 AM CST
 
 # Screening
