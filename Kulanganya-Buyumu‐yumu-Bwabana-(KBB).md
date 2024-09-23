@@ -45,6 +45,11 @@ This section covers all of the scripts used to get through the screening scoring
 - Incorrect Tester Error: [KBB Screener Tester Error](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-Screener-Tester-Error)
 
 
+# Physical Data
+
+- Scoring Physical Data: [Physical Data Scoring](https://github.com/LeoLedesma237/LeoWebsite/wiki/Physical-Data-Scoring)
+
+
 # Resting State
 
 - To learn an overview of rsEEG [KBB Resting-state EEG](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-Resting%E2%80%90state-EEG)
