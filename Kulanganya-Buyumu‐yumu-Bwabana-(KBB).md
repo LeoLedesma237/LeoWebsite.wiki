@@ -10,7 +10,8 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 
 ---
 
-<img width="1200" alt="Screenshot 2024-09-23 at 11 21 37 PM" src="https://github.com/user-attachments/assets/37c5d702-79d4-479c-b9d8-f665ecaa0af3">
+
+<img width="1200" alt="Screenshot 2024-09-24 at 1 00 58 AM" src="https://github.com/user-attachments/assets/eced5ed8-fd57-478c-aa35-0403bdd30873">
 
 
 ---
