@@ -4,7 +4,7 @@
 
 
 ## [All Private Projects](.)
-* [ONR](https://github.com/GENES-IS-UH/ONR_Wiki/wiki#part-1-adding-markers-to-eeg-data)
+* [ONR](https://github.com/GENES-IS-UH/ONR_Wiki/wiki)
 
 
 ## [Manuscripts](https://github.com/Private-Projects237/Manuscripts/wiki/)
