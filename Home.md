@@ -50,6 +50,14 @@
 - B2: Not flatlined- obvious movement
 - B3: Not flatlined- obvious movement
 
+
+| B2 (R)| 
+| ------ |
+| A2    | 
+| Amp2  | 
+
+- B2: Flatlined 
+
 ## Conclusion
 
 Based on these results we see that adaptor 1 leads to good breathing belt
