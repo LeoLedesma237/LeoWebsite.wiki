@@ -1,3 +1,7 @@
+This is a test
+
+![DJ](https://github.com/user-attachments/assets/21f59eb2-0efc-4b24-adb3-4ecdbe22f951)
+
 
 ## Testing round number 1 (Room 1)
 
