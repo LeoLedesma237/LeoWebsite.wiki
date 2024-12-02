@@ -47,6 +47,12 @@ This section covers all of the scripts used to get through the screening scoring
 - Incorrect Tester Error: [KBB Screener Tester Error](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-Screener-Tester-Error)
 
 
+# Scoring Functions
+
+- Overview of Scoring Function1 [KBB Scoring Function1](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-Scoring-Function1)
+
+
+
 # Behavioral Measures:
 
 - Scoring Pattern Reasoning: [KBB Scoring Pattern Reasoning](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-Scoring-Pattern-Reasoning)
