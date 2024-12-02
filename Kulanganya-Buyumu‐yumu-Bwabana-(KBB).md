@@ -16,16 +16,16 @@ This following page is to slowly organize the pages dedicated to KBB related wor
 
 ---
 
-- Most behavioral data is collected by tablets and then uploaded to KoboToolBox (cloud)
-- A Script can then be used to download the data directly from KoboToolBox to a TIMES computer
-- These data are then scored or preprocessed for additionally cleaning that requires manual inspection (screener data)
+- Most behavioral data is collected through tablets and then uploaded to KoboToolBox (cloud)
+- An R script downloads the data directly from KoboToolBox to a TIMES server
+- These data are then scored/preprocessed, however, some data require manual inspection (screener data)
 - The following behavioral data are **not** available through KoboToolBox:
     - Auditory Attention
     - Response Set
     - Narrative Task
 - Receptive Vocabulary is in KoboToolBox, but is unable to be downloaded automatically due to conflicting versions in the questionnaire
-- Additionally, EEG and Genetic data are not saved on KoboToolBox
-- The master script above is automatically ran on Sunday night at 1:00 AM CST
+- Physical Data is also in KoboToolBox, but is unable to be downloaded automatically as well. 
+- EEG and Genetic data are not saved on KoboToolBox
 
 # Screening
 
@@ -45,6 +45,12 @@ This section covers all of the scripts used to get through the screening scoring
 - Manually matching procedure: [KBB CFM2-4 and CFM5-17 Matching WorkFlow Part 2](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-CFM2%E2%80%904-and-CFM5%E2%80%9017-Matching-Work%E2%80%90Flow-Part-2)
 
 - Incorrect Tester Error: [KBB Screener Tester Error](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-Screener-Tester-Error)
+
+
+# Behavioral Measures:
+
+- Scoring Pattern Reasoning: [KBB Scoring Pattern Reasoning](https://github.com/LeoLedesma237/LeoWebsite/wiki/KBB-Scoring-Pattern-Reasoning)
+
 
 
 # Physical Data
