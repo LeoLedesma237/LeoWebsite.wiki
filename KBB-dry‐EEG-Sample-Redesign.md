@@ -17,7 +17,7 @@ library(tidyverse)
 library(readxl)
 
 # Set the working directory
-setwd("~/KBB_new_2/1_screener/final_data")
+setwd("~/KBB/Data/FINAL_DS/Screener")
 
 # Load in the data
 All_Children <- read_excel("All Children.xlsx")
@@ -130,6 +130,7 @@ CFM5_17.final <- CFM5_17.final %>%
 table(CFM5_17.final$EEG.Group, CFM5_17.final$Seeing.Hearing)
 ```
 
+**Frequency of seeing/hearing difficulties by severity for each group**
 | Group Type  | No Difficulty | Some Difficulty | A lot of Difficulty | Total |
 | ------------- | ------------- | ------------- | ------------- |------------- |
 | ID & Epilepsy  | 14  | 4  | 3  | 21|
@@ -161,3 +162,29 @@ table(CFM5_17.final$EEG.Group, CFM5_17.final$Seeing.Hearing)
 | No-DD | No  | 631 |
 
 - We are aiming for 50 people for each of these groups!
+
+## Takeaway from these preliminary results
+
+We will be collecting dry-EEG data from children that are **13 years and older** that may have difficulties with seeing or hearing depending on which group they are in. We will be creating 5 mutually exclusive groups that must have at least 50 children in them. The groups are as follows:
+
+1. `Epilepsy`: The child has epilepsy only or epilepsy and "at least some difficulties" in one or more domains that do not meet criteria for our definition of ID.
+
+2. `ID`: The child does not have epilepsy and has "at least some difficulties" in **two** of the following domains: communication(CF15_Understood_Inside; CF16_Understood_Outside), learning (CF17_Learning), and remembering (CF18_Remembering).
+
+3. `ID & Epilepsy`; The child does have epilepsy and meets criteria for our definition of ID
+
+4. `Other-CFM DD`: The child does not have epilepsy and has "at least some difficulties" in one or more domains that do not meet criteria for our definition of ID
+
+5. `No-DD`: The child does not have epilepsy and has no reported difficulties for any of the CFM domains.
+
+
+**Final Comprehensive Table of Group Requirements and Tasks**
+
+| Group | Group Requirements |Age | Seeing/Hearing Difficulty | Task | Hair Style |
+|-------|--------------------|----|--------------------|------|------|
+| `Epilepsy` | must have epilepsy and may have at least some difficulties in domains that do not meet ID | 13+| No/Some Difficulty | rsEEG only | Must provide good EEG recording |
+| `ID & Epilepsy` | ID criteria and epilepsy | 13+ | No/Some Difficulty | rsEEG only | Must provide good EEG recording |
+| `ID`  | no epilepsy + at least some difficulties in at least two domains: communication, learning, remembering | 13+ | No Difficulties | rsEEG, MMN, CPT | Must provide good EEG recording |
+| `Other-CFM DD` | no epilepsy + at least some difficulties in domains that do not meet ID | 13+ | No Difficulties | rsEEG, MMN, CPT | Must provide good EEG recording |
+| `No-DD ` | no epilepsy + no difficulties in the CFM domains | 13+ | No Difficulties | rsEEG, MMN, CPT | Must provide good EEG recording |
+
